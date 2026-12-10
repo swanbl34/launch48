@@ -104,6 +104,9 @@
 }
 
 @media (max-width: 34rem) {
+  .consent__inner { gap: 0.75rem; padding: 0.875rem; border-radius: 14px; }
+  .consent__title { font-size: 0.875rem; }
+  .consent__body { font-size: 0.8125rem; line-height: 1.45; }
   .consent {
     right: 0.7rem;
     bottom: 0.7rem;
@@ -119,6 +122,10 @@
   .consent__btn {
     flex: 1 1 0;
     min-width: 0;
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8125rem;
+    touch-action: manipulation;
   }
 }
 

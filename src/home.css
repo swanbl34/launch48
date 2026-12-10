@@ -1485,8 +1485,39 @@
   .pricing-custom:hover { color: var(--cyan); border-color: var(--cyan); }
 }
 
-/* Garder les cartes en pleine largeur sur téléphone : deux colonnes dès
-   480px compriment les descriptions et les boutons de choix. */
+/* Tarifs mobiles : offre principale lisible, formats secondaires en cartes
+   horizontales pour rapprocher les trois choix. */
+@media (max-width: 767px) {
+  .pricing-bento { gap: 0.75rem; }
+  .pricing-offer,
+  .pricing-offer--featured { gap: 0.8rem; padding: 1rem; border-radius: 14px; }
+  .pricing-offer h3 { font-size: 1.1rem; }
+  .pricing-offer--featured h3 { font-size: 1.3rem; }
+  .pricing-offer__description { margin-top: 0.3rem; font-size: 0.875rem; }
+  .pricing-offer__preview img { aspect-ratio: 2.2; max-height: 200px; object-position: center; border-radius: 8px; }
+  .pricing-offer:not(.pricing-offer--featured) { display: grid; grid-template-columns: minmax(0, 1fr) clamp(84px, 24vw, 112px); }
+  .pricing-offer:not(.pricing-offer--featured) .pricing-offer__preview { grid-column: 2; grid-row: 1 / span 2; }
+  .pricing-offer:not(.pricing-offer--featured) .pricing-offer__preview img { aspect-ratio: 4 / 3; }
+  .pricing-offer:not(.pricing-offer--featured) header,
+  .pricing-offer:not(.pricing-offer--featured) > div { grid-column: 1; }
+  .pricing-offer:not(.pricing-offer--featured) header { grid-row: 1; }
+  .pricing-offer:not(.pricing-offer--featured) .pricing-offer__cta { grid-column: 1 / -1; }
+  .pricing-offer__badge { gap: 0.35rem; padding: 0.25rem 0.5rem; font-size: 0.75rem; }
+  .pricing-offer__badge span { font-size: 0.9rem; }
+  .pricing-offer__from { margin-bottom: 0.15rem; font-size: 0.75rem; }
+  .pricing-offer__price { font-size: 1.9rem; }
+  .pricing-offer--featured .pricing-offer__price { font-size: clamp(2.25rem, 9.2vw, 2.65rem); }
+  .pricing-offer__investment { gap: 0.35rem 0.75rem; }
+  .pricing-offer__delivery { font-size: 0.75rem; }
+  .pricing-offer__features { gap: 0.45rem; font-size: 0.875rem; line-height: 1.45; }
+  .pricing-offer__features li { gap: 0.45rem; }
+  .pricing-offer .pricing-offer__cta { min-height: 44px; padding: 0.6rem 0.85rem; font-size: 0.875rem; }
+  .pricing-included { gap: 0.6rem; margin-top: 1.1rem; padding-top: 1rem; }
+  .pricing-included ul { gap: 0.4rem 1rem; }
+  .pricing-included li { font-size: 0.8125rem; }
+  .pricing-footer { gap: 0.5rem; margin-top: 0.9rem; }
+}
+
 @media (min-width: 640px) {
   .pricing-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pricing-offer--featured { grid-column: 1 / -1; }
@@ -1949,9 +1980,8 @@
    comme le contenu garde sa propre largeur, il ne se remet jamais en page —
    seule la boîte du panneau change.
 
-   Actif aussi sur téléphone, avec trois réglages propres (voir plus bas) : une
-   course plus courte, un contenu de largeur figée et un agrandissement plus
-   sobre.                                                                    */
+   Sur téléphone, le même effet garde une carte de départ et une course de
+   défilement plus courtes (réglages mobiles en fin de feuille).              */
 @media (prefers-reduced-motion: no-preference) {
   .final { padding-block: 0; }
 
@@ -2040,12 +2070,12 @@
   }
 }
 
-/* ── L'ouverture sur téléphone ───────────────────────────────────────────
+/* ── L'ouverture sur les petits écrans ───────────────────────────────────
    Trois écarts par rapport au desktop, chacun nécessaire.
 
    1. Le contenu reçoit une largeur figée, exprimée en vw et non en % : sur un
       grand écran, .final__inner est bridé par son max-width de 48ch et ne
-      bouge donc jamais. Sur téléphone il est fluide — il suivrait la largeur du
+      bouge donc jamais. Sur petit écran il est fluide — il suivrait la largeur du
       panneau pendant l'ouverture et le titre se remettrait en page, ligne par
       ligne, en pleine animation. En vw, la largeur ne dépend plus du panneau.
    2. Course ramenée à 240svh : trois écrans de scroll pour un seul bloc, c'est
@@ -2228,19 +2258,12 @@
      affiché dans l'écran et formait une tache noire par-dessus le logo. */
   .phone__island { display: none; }
 
-  /* Le téléphone doit venir mourir contre le bandeau : on supprime le padding
-     bas du hero et on laisse le visuel occuper toute la hauteur restante,
-     c'est son bord inférieur qui fait la coupe. */
-  .hero { padding-bottom: 0; align-content: stretch; }
-
-  /* Le visuel prend sa hauteur propre, et c'est le bloc texte qui récupère la
-     place restante — puis s'y centre. Dans l'autre sens (texte en `auto`,
-     visuel en `1fr`), le texte se collait sous le header, tout en haut. */
-  .hero__inner { grid-template-rows: 1fr auto; }
+  /* Le premier écran suit son contenu ; le téléphone rejoint le bandeau
+     sans réserver la hauteur d'un écran entier à l'introduction. */
+  .hero { min-height: 0; padding-block: clamp(1rem, 3svh, 1.75rem) 0; }
+  .hero__inner { grid-template-rows: auto auto; gap: 1.25rem; }
   .hero__content { align-self: center; }
-  /* Plancher et plafond : sous 200px le téléphone n'est plus qu'un liseré,
-     au-delà de 280px il mange la place du titre. */
-  .hero__visual { height: clamp(200px, 30svh, 280px); }
+  .hero__visual { height: clamp(160px, 24svh, 220px); }
   .scene { height: 100%; min-height: 0; }
 
   /* Les trois arguments du hero disparaissent ici : « livré en 48h », « prix
@@ -2252,12 +2275,12 @@
   .hero .reassurance { display: none; }
 
   /* ── Bloc texte du hero : moins d'objets, plus de hiérarchie ─────────── */
-  .hero h1 { font-size: 2rem; line-height: 1.06; }
-  .hero .lead { font-size: 1rem; margin-top: 0.9rem; max-width: 34ch; }
+  .hero h1 { font-size: clamp(1.75rem, 7.5vw, 2rem); line-height: 1.08; }
+  .hero .lead { font-size: 0.9rem; margin-top: 0.75rem; max-width: 38ch; }
 
   /* Un seul bouton plein. Le second devient un lien : deux gros blocs
      empilés alourdissaient l'entrée de page. */
-  .hero .cta-row { display: grid; gap: 0.9rem; margin-top: 1.5rem; }
+  .hero .cta-row { display: grid; gap: 0.35rem; margin-top: 1.1rem; }
   /* Largeur intrinsèque et calé à gauche : en grid, un item s'étire par défaut,
      et le bouton barrait tout l'écran sous le titre. Il s'aligne maintenant sur
      le bord du texte, comme le lien d'audit juste en dessous.
@@ -2267,8 +2290,8 @@
     width: auto;
     justify-self: start;
     min-height: 46px;
-    padding: 0.7rem 1.3rem;
-    font-size: 0.95rem;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.875rem;
   }
   .hero .cta-row .btn--ghost {
     justify-self: start;
@@ -2279,7 +2302,7 @@
     background: none;
     color: var(--muted);
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 5px;
@@ -2287,7 +2310,7 @@
   }
 
   /* Réassurance : une colonne alignée, plus de retour à la ligne bancal. */
-  .hero__note { margin-top: 0.8rem; font-size: 0.82rem; }
+  .hero__note { margin-top: 0.55rem; font-size: 0.78rem; }
 
   .reassurance {
     flex-direction: column;
@@ -2305,22 +2328,24 @@
 .swipe-hint { display: none; }
 
 @media (max-width: 767px) {
+  .marquee { --band-h: 44px; }
+  .marquee__group { font-size: 0.8125rem; }
   .swipe-hint {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.7rem;
     color: var(--muted);
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
   .swipe-hint span { color: var(--cyan); }
 
-  /* Carrousels : la carte suivante dépasse volontairement de 14 % pour que
-     le geste soit évident sans avoir à l'expliquer. */
+  /* La carte suivante reste visible ; le plafond évite les grandes cartes
+     lorsque le téléphone passe en paysage. */
   .demos {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 78%;
+    grid-auto-columns: min(78%, 320px);
     grid-template-columns: none;
     gap: 0.75rem;
     overflow-x: auto;
@@ -2339,6 +2364,12 @@
   /* En carrousel, toutes les cartes ont la largeur d'une diapo : on annule
      l'agrandissement des cartes mises en avant, sinon elles débordent. */
   .demo--hero { grid-column: auto; }
+  .demo__body { padding: 0.85rem; }
+  .demo__head { flex-wrap: wrap; gap: 0.35rem 0.5rem; }
+  .demo__sector, .demo--hero .demo__sector { min-width: 0; font-size: 1rem; line-height: 1.3; }
+  .demo__badge { margin-left: 0; }
+  .demo__pitch, .demo--hero .demo__pitch { font-size: 0.875rem; line-height: 1.5; }
+  .demo__cta { padding-top: 0.65rem; font-size: 0.8125rem; }
 
   /* Dans un carrousel, l'apparition au scroll n'a pas de sens : les cartes
      hors écran horizontal ne croiseraient jamais le viewport. */
@@ -2351,36 +2382,45 @@
   /* ── Densité : sur mobile, chaque respiration coûte un demi-écran ─────── */
 
   /* Étapes : cartes resserrées, la barre de progression suffit à rythmer. */
-  .step { padding: 1rem 1.1rem; }
-  .step h3 { font-size: 1.05rem; }
-  .step p { font-size: 0.92rem; }
-  .step__label { margin-bottom: 0.55rem; }
-  .steps { gap: 0.7rem; margin-top: 0.9rem; }
-
-
+  .process > .container { min-height: 0; }
+  .process-sticky { position: static; }
+  .process .section__head { margin-bottom: 0.85rem; }
+  .process-progress { --rocket-size: 2rem; height: 6px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin-top: 0.65rem; }
+  .step { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; gap: 0.45rem 0.6rem; padding: 0.85rem 0.9rem; }
+  .step h3 { margin: 0; font-size: 0.95rem; }
+  .step p { grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.5; }
+  .step .step__meta { margin: 0; font-size: 0.8125rem !important; }
+  .step__label { margin: 0; padding: 0.15rem 0.45rem; font-size: 0.7rem; }
 
   /* Comparatif : blocs plus compacts, c'est un tableau de lecture rapide. */
-  .compare tr { padding: 0.85rem 1rem; margin-bottom: 0.65rem; }
-  .compare tbody th { font-size: 0.98rem; margin-bottom: 0.5rem; }
-  .compare td { padding: 0.4rem 0; font-size: 0.88rem; }
-  .compare td::before { font-size: 0.82rem; }
+  .compare tr { padding: 0.75rem 0.875rem; margin-bottom: 0.6rem; }
+  .compare tbody th { font-size: 0.875rem; margin-bottom: 0.4rem; }
+  .compare td { gap: 0.6rem; padding: 0.35rem 0; font-size: 0.8125rem; line-height: 1.45; }
+  .compare td::before { flex-shrink: 0; font-size: 0.75rem; }
 
   /* FAQ et audit : mêmes cibles tactiles, moins de vide. */
-  .faq { gap: 0.6rem; }
-  .faq__q { min-height: 52px; padding: 0.85rem 1.1rem; font-size: 0.95rem; }
-  .faq__a { padding: 0 1.1rem 1rem; }
-  .faq__a p { font-size: 0.92rem; }
-  .audit__top { padding: 1.25rem 1.1rem; gap: 1.25rem; }
-  .audit__pitch { gap: 0.7rem; }
+  .faq { gap: 0.5rem; }
+  .faq__q { min-height: 48px; gap: 0.75rem; padding: 0.75rem 0.875rem; font-size: 0.875rem; line-height: 1.45; touch-action: manipulation; }
+  .faq__a { padding: 0 0.875rem 0.875rem; }
+  .faq__a p { font-size: 0.875rem; line-height: 1.55; }
+  .audit__top { padding: 1rem; gap: 1rem; }
+  .audit__pitch { gap: 0.6rem; }
+  .audit__kicker { padding: 0.25rem 0.6rem; font-size: 0.6875rem; }
   .audit__list { gap: 0.4rem; margin-top: 0.1rem; }
-  .audit__list li { font-size: 0.9rem; }
-  .audit__form { padding: 1.1rem 1rem; gap: 0.7rem; }
+  .audit__list li { padding-left: 1.25rem; font-size: 0.875rem; line-height: 1.5; }
+  .audit__form { padding: 1rem; gap: 0.6rem; }
+  .audit__fields { gap: 0.65rem; }
   .audit__fields .btn { width: 100%; }
-  .audit__sample-card { padding: 0.95rem 1rem 1.05rem; }
-  .audit__scores li { grid-template-columns: 1fr 64px; font-size: 0.86rem; }
-
-
-  /* Footer : deux colonnes dès les petits écrans, ça divise sa hauteur. */
+  .audit .field { gap: 0.25rem; }
+  .audit .field label { font-size: 0.8125rem; }
+  .audit .field input { min-height: 44px; padding: 0.55rem 0.75rem; line-height: 1.4; }
+  .audit__sample-card { gap: 0.6rem; padding: 0.8rem; }
+  .audit__sample-head { gap: 0.35rem; padding-bottom: 0.6rem; }
+  .audit__scores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem 1rem; }
+  .audit__scores li { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; font-size: 0.75rem; line-height: 1.4; }
+  .audit__sample-foot { padding-top: 0.6rem; font-size: 0.75rem; }
+  .audit__sample figcaption { font-size: 0.72rem; }
 }
 
 /* ── prefers-reduced-motion ──────────────────────────────────────────────── */
@@ -2588,17 +2628,21 @@
   .shopx__notif--ship { bottom: 6%; right: -0.35rem; }
 }
 
-@media (max-width: 639px) {
-  .shopx__lockup { margin-bottom: 0.9rem; padding: 0.38rem 0.8rem; font-size: 0.76rem; }
-  .shopx h2 { font-size: clamp(1.95rem, 9.2vw, 2.5rem); }
-  .shopx__lead { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.5; }
+@media (max-width: 767px) {
+  .shopx__ad { gap: 1rem; padding: 1rem; border-radius: 18px; }
+  .shopx__lockup { gap: 0.5rem; margin-bottom: 0.75rem; padding: 0.3rem 0.65rem; font-size: 0.7rem; }
+  .shopx h2 { font-size: clamp(1.65rem, 6.9vw, 2rem); line-height: 1.05; }
+  .shopx__lead { margin-top: 0.65rem; font-size: 0.875rem; line-height: 1.5; }
   /* La seconde phrase du chapô redit les pastilles : on la garde pour les
      grands écrans. */
   .shopx__more { display: none; }
-  .shopx__points { gap: 0.4rem; margin-top: 1rem; }
-  .shopx__points li { padding: 0.3rem 0.65rem; font-size: 0.78rem; }
-  .shopx__cta { margin-top: 1.25rem; }
+  .shopx__points { gap: 0.35rem; margin-top: 0.8rem; }
+  .shopx__points li { gap: 0.3rem; padding: 0.2rem 0.5rem; font-size: 0.72rem; }
+  .shopx__cta { margin-top: 0.9rem; }
   .shopx .shopx__cta .btn.shopx__btn { width: 100%; }
+  .shopx__visual { height: 200px; margin-bottom: -1rem; padding-top: 0.5rem; }
+  .shopx__phone { width: min(180px, 58vw); }
+  .shopx__notif { width: min(235px, 90%); }
   /* Un seul bouton au pouce : l'appel reste proposé dans l'en-tête et dans
      le dernier bloc de la page. */
   .shopx .shopx__cta .btn.shopx__btn-ghost { display: none; }
@@ -2903,3 +2947,49 @@
 .local__text { max-width: 40rem; }
 .local__lead { margin-inline: auto; }
 .local h2 em { display: inline; }
+
+/* Les grands encarts suivent la même échelle que les cartes sur mobile. */
+@media (max-width: 767px) {
+  .local__band { height: 160px; }
+  .local__body { gap: 1rem; padding: 1.1rem 1rem; }
+  .local h2,
+  .vision h2,
+  .final h2 { font-size: clamp(1.5rem, 6vw, 1.8rem); }
+  .local__lead { margin: 0.75rem auto 1rem; font-size: 0.875rem; }
+  .vision__card { padding: 170px 1rem 1rem; border-radius: 18px; }
+  .vision__card::after { background: linear-gradient(180deg, transparent 0, rgba(6, 11, 19, 0.15) 100px, rgba(6, 11, 19, 0.88) 180px, rgba(6, 11, 19, 0.96) 100%); }
+  .vision__lead { margin-top: 0.75rem; font-size: 0.875rem; }
+  .vision__punch { margin: 0.8rem 0 1rem; font-size: 0.9rem; }
+  .final__box { width: min(100% - 2rem, 1160px); margin-inline: auto; }
+  .final__panel { padding: 1.5rem 1rem; border-radius: 18px; }
+  .final .lead { margin-top: 0.8rem; font-size: 0.9rem; }
+  .final .cta-row { margin-top: 1.1rem; }
+  .final__proof { gap: 0.4rem 1rem; margin-top: 1rem; font-size: 0.8125rem; }
+}
+
+/* Même ouverture au scroll sur mobile, avec une carte initiale de 440px
+   maximum et une course de 180svh au lieu des 240svh précédents. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .final__track { height: 180svh; }
+  .final__aura { inset: 0; }
+  .final__box {
+    width: 100%;
+    margin-inline: 0;
+    --fy: calc((100% - min(440px, 100% - 1.5rem)) / 2 * var(--collapse));
+  }
+  .final__panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100svh;
+    border-radius: 0;
+  }
+  .final__content {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    width: calc(100vw - 4rem);
+    transform: scale(calc(1 + 0.04 * var(--expand, 0)));
+  }
+}

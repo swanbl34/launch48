@@ -788,30 +788,55 @@ h1[data-reveal-words] { --reveal-base: 120ms; --reveal-step: 46ms; }
 
 /* ── Mobile ──────────────────────────────────────────────────────────────── */
 @media (max-width: 767px) {
-  .lead { font-size: 0.98rem; line-height: 1.55; }
+  :root {
+    --header-h: 58px;
+    --space-section: clamp(2rem, 6vw, 2.5rem);
+    --space-block: 1.1rem;
+    --radius: 14px;
+  }
+
+  body { font-size: 15px; }
+  h2 { font-size: clamp(1.375rem, 5.6vw, 1.65rem); }
+  .card { padding: 1rem; }
+  .lead { font-size: 0.9rem; line-height: 1.55; }
   .section__head { margin-bottom: 1.1rem; }
+  .section__head .lead { margin-top: 0.65rem; }
+  .btn { min-height: 44px; padding: 0.6rem 1rem; font-size: 0.875rem; }
+  .header { padding-top: 0.35rem; }
+  .header__inner { min-height: 52px; gap: 0.5rem; padding: 3px 4px 3px 0.8rem; }
+  .brand__logo { height: 1.2rem; }
+  .header__actions { gap: 0.35rem; }
+  .header__cta { min-width: 44px; padding-inline: 0; font-size: 0.78rem; }
+  .header.is-past-hero .header__cta { padding-inline: 0.75rem; }
   .btn--shine::after { display: none; }
   /* Grain conservé sur mobile, légèrement atténué. */
   body::after { opacity: 0.065; }
 
-  /* Zone tactile pleine largeur pour les liens du footer : le texte est
-     court, la cible ne doit pas l'être. */
-  .footer__col a,
-  .footer__legal a,
-  .footer__legal-btn { width: 100%; }
+  .menu-mobile a { min-height: 44px; font-size: 0.875rem; }
+  .btn, .burger, .menu-mobile a, .footer a, .footer button { touch-action: manipulation; }
 
   .footer__top {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem 1rem;
-    padding-block: 2rem 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1rem;
+    padding-block: 1.5rem 1.25rem;
   }
-  .footer__brand { grid-column: 1 / -1; gap: 0.7rem; }
-  .footer__cta { grid-column: 1 / -1; }
-  .footer__baseline { font-size: 0.86rem; }
+  .footer__brand { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; }
+  .footer__brand > .brand, .footer__baseline { grid-column: 1 / -1; }
+  .footer__mail { min-width: 0; font-size: 0.875rem; }
+  .footer__socials { gap: 0.4rem; }
+  .footer__cta { grid-column: auto; min-width: 0; }
+  .footer__cta .btn { width: 100%; padding-inline: 0.6rem; font-size: 0.8125rem; line-height: 1.4; white-space: normal; }
+  .footer__cta .btn .arrow { display: none; }
+  .footer__baseline { font-size: 0.8125rem; line-height: 1.5; }
+  .footer__col { min-width: 0; }
   .footer__col ul { gap: 0; }
-  .footer__col a { min-height: 40px; font-size: 0.88rem; }
+  .footer__col a { width: 100%; min-height: 44px; font-size: 0.8125rem; line-height: 1.4; }
   .footer__title { font-size: 0.82rem; }
-  .footer__cta-text { font-size: 0.86rem; }
+  .footer__cta-text { font-size: 0.8125rem; line-height: 1.5; }
+  .footer__bottom { gap: 0.6rem; padding-block: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .footer__copy { font-size: 0.75rem; }
+  .footer__legal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 0.75rem; }
+  .footer__legal a, .footer__legal-btn { min-height: 44px; font-size: 0.75rem; line-height: 1.45; }
   .footer__note { font-size: 0.72rem; }
 }
 

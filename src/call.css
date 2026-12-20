@@ -5,17 +5,6 @@
    hero, en pleine largeur, et tout le reste vient après en soutien.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* Surtitre. Le .kicker de la home vit dans home.css, non chargé ici. */
-.eyebrow {
-  display: inline-flex;
-  margin-bottom: 0.75rem;
-  color: var(--cyan);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 /* ── 1. Hero ─────────────────────────────────────────────────────────────── */
 .booking-hero {
   padding-top: clamp(1.5rem, 4vw, 3rem);

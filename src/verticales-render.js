@@ -39,7 +39,6 @@ const getPreviewCaption = (offer) =>
   offer.preview?.caption || (offer.preview?.href ? 'Ouvrir la preview dans un nouvel onglet' : "Cliquer pour ouvrir l'image");
 const getPreviewNote = (offer) => offer.preview?.note || '';
 const getPreviewSpotlightContent = (offer) => ({
-  kicker: offer.previewSpotlight?.kicker || `Exemple de ${offer.seo?.keyword || 'site internet'}`,
   title: offer.previewSpotlight?.title || `Voir un exemple grand format de ${offer.seo?.keyword || 'site internet'}`,
   text:
     offer.previewSpotlight?.text ||
@@ -53,7 +52,6 @@ const renderPreviewSpotlight = (offer) => `
       const content = getPreviewSpotlightContent(offer);
       return `
     <div class="section-head" data-reveal>
-      <p class="kicker">${content.kicker}</p>
       <h2 data-reveal-words>${content.title}</h2>
       <p>${content.text}</p>
     </div>
@@ -77,7 +75,6 @@ const renderPreviewSpotlight = (offer) => `
         </span>
       </a>
       <div class="vertical-preview-spotlight__content">
-        <p class="vertical-preview-spotlight__eyebrow">Accès direct</p>
         <h3>Ouvrir la page exemple en plein format</h3>
         <p>Cette capture reprend la démo complète de la verticale pour montrer le niveau de direction visuelle, de hiérarchie et de finition attendu sur ce type de site.</p>
         <div class="hero-actions">
@@ -169,7 +166,6 @@ const renderReusableCtaBlock = () => `
   <section class="section cta-inline" data-reveal>
     <div class="container cta-inline__card">
       <div>
-        <p class="kicker">CTA contact</p>
         <h2 data-reveal-words>Un besoin précis ? On vous aide à lancer votre site internet rapidement.</h2>
         <p>Objectif, contexte, budget et timing : vous obtenez une recommandation claire pour créer un site internet professionnel sans agence lourde.</p>
       </div>
@@ -181,10 +177,9 @@ const renderReusableCtaBlock = () => `
   </section>
 `;
 
-const renderContactCard = ({ kicker, title, text, actions }) => `
+const renderContactCard = ({ title, text, actions }) => `
   <div class="contact-card" data-reveal>
     <div class="contact-card__content">
-      <p class="kicker">${kicker}</p>
       <h2 data-reveal-words>${title}</h2>
       <p>${text}</p>
     </div>
@@ -202,7 +197,6 @@ const renderHome = () => {
     ${renderShellHeader()}
     <main id="main">
       <section class="hero section container" data-reveal>
-        <p class="kicker">Sites premium orientés conversion</p>
         <h1 data-reveal-words>Des sites conçus pour votre besoin métier, pas un modèle générique.</h1>
         <p class="lead">Nous structurons des pages claires, crédibles et performantes pour accélérer vos résultats: plus de demandes, plus de réservations, plus d'inscriptions.</p>
         <div class="hero-actions">
@@ -257,7 +251,6 @@ const renderHome = () => {
 
       <section class="section container" id="contact">
         ${renderContactCard({
-          kicker: 'Parlons de votre projet',
           title: 'Vous avez un besoin spécifique ?',
           text: 'Nous pouvons aussi créer une landing page sur-mesure pour votre activité.',
           actions:
@@ -280,7 +273,6 @@ const renderOffersPage = () => {
     ${renderShellHeader()}
     <main id="main">
       <section class="hero section container" data-reveal>
-        <p class="kicker">Sites internet par verticale</p>
         <h1 data-reveal-words>Choisissez le bon format pour créer votre site internet rapidement</h1>
         <p class="lead">Launch48 propose des sites internet professionnels pensés par besoin métier : site internet freelance, site internet événement, site internet restaurant rapide, site internet association rapide ou site vitrine immobilier.</p>
         <p class="lead">Les previews ci-dessous sont des exemples de sites créés par Launch48 pour illustrer chaque expertise. Il ne s'agit pas de sites clients existants.</p>
@@ -297,7 +289,6 @@ const renderOffersPage = () => {
 
       <section class="section container offers-showcase">
         <aside class="offers-showcase__intro" data-reveal>
-          <p class="kicker">Choisir votre format</p>
           <h2 data-reveal-words>Chaque site internet répond à une intention d'achat concrète</h2>
           <p>Au lieu de vendre un site internet générique, Launch48 construit des pages adaptées à des usages réels : vendre des billets, générer des rendez-vous, présenter une expertise, valoriser un bien ou lancer une marque.</p>
           <div class="offers-showcase__legend">
@@ -313,7 +304,6 @@ const renderOffersPage = () => {
 
       <section class="section container" id="contact">
         ${renderContactCard({
-          kicker: 'Projet spécifique',
           title: 'Vous avez un besoin spécifique ?',
           text: 'Nous pouvons aussi créer un site internet professionnel sur-mesure pour votre activité.',
           actions: asLink('Discuter de mon projet', CONTACT.primaryHref, 'btn')
@@ -334,7 +324,6 @@ const pickOtherNeeds = (slug) => {
 const renderOptionsBlock = (offer) => `
   <section class="section container">
     <div class="section-head" data-reveal>
-      <p class="kicker">Options</p>
       <h2 data-reveal-words>Options pour aller plus loin avec votre ${offer.seo?.keyword || 'site internet'}</h2>
       <p>On garde un socle simple et performant, puis on ajoute seulement ce qui sert vraiment votre objectif business et votre référencement.</p>
     </div>
@@ -388,7 +377,6 @@ const renderVerticalPage = (slug) => {
       <section class="vertical-hero section container">
         <div class="vertical-hero__grid">
           <div class="vertical-hero__content" data-reveal>
-            <p class="kicker">${offer.hero.eyebrow}</p>
             <h1 data-reveal-words>${offer.hero.title}</h1>
             <p class="lead">${offer.hero.subtitle}</p>
             <div class="hero-actions">
@@ -436,7 +424,6 @@ const renderVerticalPage = (slug) => {
 
       <section class="section container vertical-signals">
         <div class="section-head" data-reveal>
-          <p class="kicker">Pourquoi cette page fonctionne</p>
           <h2 data-reveal-words>Pourquoi un ${offer.seo?.keyword || 'site internet'} bien structuré convertit mieux</h2>
           <p>Un bon référencement ne suffit pas. Il faut aussi une page claire, crédible et orientée vers l'action pour transformer les visites en demandes.</p>
         </div>
@@ -457,7 +444,6 @@ const renderVerticalPage = (slug) => {
 
       <section class="section container">
         <div class="section-head" data-reveal>
-          <p class="kicker">Ce que la page doit changer</p>
           <h2 data-reveal-words>Ce qu'un ${offer.seo?.keyword || 'site internet'} doit corriger pour mieux convertir</h2>
           <p>Sur ces projets, le vrai sujet n'est pas seulement d'avoir un site. C'est de faire comprendre vite, rassurer au bon moment, puis orienter clairement vers l'action utile.</p>
         </div>
@@ -481,7 +467,6 @@ const renderVerticalPage = (slug) => {
 
       <section class="section container">
         <div class="section-head" data-reveal>
-          <p class="kicker">Architecture recommandée</p>
           <h2 data-reveal-words>La structure recommandée pour un ${offer.seo?.keyword || 'site internet'}</h2>
           <p>Chaque page verticale suit un ordre précis : capter l'attention, clarifier le message, créer la confiance, puis convertir sans friction.</p>
         </div>
@@ -505,7 +490,6 @@ const renderVerticalPage = (slug) => {
       <section class="section container">
         <div class="vertical-included" data-reveal>
           <div class="vertical-included__intro">
-            <p class="kicker">Inclus dans la formule</p>
             <h2 data-reveal-words>Ce que nous mettons dans votre ${offer.seo?.keyword || 'site internet'}</h2>
             <p>Launch48 pose une base volontairement claire : une page forte, un design assumé, un contenu hiérarchisé et des CTA visibles là où ils doivent l'être.</p>
           </div>
@@ -520,7 +504,6 @@ const renderVerticalPage = (slug) => {
 
       <section class="section container">
         ${renderContactCard({
-          kicker: 'CTA final',
           title: offer.finalCta,
           text: `On construit un ${offer.seo?.keyword || 'site internet'} aligne avec vos objectifs business, votre image et votre rythme de mise en ligne.`,
           actions: asLink(offer.finalCta, CONTACT.primaryHref, 'btn')

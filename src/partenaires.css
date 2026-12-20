@@ -90,19 +90,10 @@ body.partners-page.partners-page--locked {
   background: color-mix(in srgb, var(--line), white 12%);
 }
 
-.partners-nav__eyebrow,
 .partners-nav__status {
   display: block;
   line-height: 1;
   white-space: nowrap;
-}
-
-.partners-nav__eyebrow {
-  color: var(--text);
-  font-family: 'Sora', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .partners-nav__status {
@@ -163,15 +154,6 @@ body.partners-page.partners-page--locked {
   margin-bottom: 0.6rem;
   filter: brightness(0) saturate(100%) invert(95%) sepia(12%) saturate(264%)
     hue-rotate(334deg) brightness(101%) contrast(92%);
-}
-
-.partner-gate__eyebrow {
-  margin: 0;
-  color: var(--accent);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .partner-gate__inner h1 {

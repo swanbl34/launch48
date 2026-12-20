@@ -24,7 +24,6 @@ export const OFFERS = [
     benefit: 'Un exemple de site qui montre comment transformer l\'attention en billets, inscriptions ou demandes partenaires.',
     priceFrom: '1 290 €',
     hero: {
-      eyebrow: 'Offre verticale',
       title: 'La page event qui met votre rendez-vous en scène',
       subtitle: 'Cette verticale montre comment Launch48 structure une page festival ou événement avec date, lieu, programmation, ambiance et billetterie visibles immédiatement.',
       primaryCta: 'Créer votre site internet événementel',
@@ -44,7 +43,6 @@ export const OFFERS = [
       note: "Exemple de site créé par Launch48 pour illustrer cette expertise. Il ne s'agit pas d'un site client."
     },
     previewSpotlight: {
-      kicker: 'Exemple de site internet événementel',
       title: 'Voir un exemple grand format de site internet événementel',
       text: "Cette grande preview montre comment une landing page événement peut mettre en avant la date, le lieu, la programmation et la billetterie dans une structure plus claire, plus visuelle et plus orientée conversion.",
       cta: 'Ouvrir cet exemple de site événementiel'
@@ -79,7 +77,6 @@ export const OFFERS = [
     benefit: 'Un exemple de site qui montre comment rendre une expertise complexe lisible, crédible et premium.',
     priceFrom: '990 €',
     hero: {
-      eyebrow: 'Offre verticale',
       title: 'La page consultant qui clarifie votre valeur en quelques secondes',
       subtitle: 'Cette verticale illustre une structure pensée pour le conseil B2B : promesse nette, expertise cadrée, méthode visible et tunnel de contact sans friction.',
       primaryCta: 'Créer votre site internet freelance',
@@ -99,7 +96,6 @@ export const OFFERS = [
       note: "Exemple de site créé par Launch48 pour illustrer cette expertise. Il ne s'agit pas d'un site client."
     },
     previewSpotlight: {
-      kicker: 'Exemple de site internet freelance',
       title: 'Voir un exemple grand format de site internet freelance',
       text: "Cette preview illustre comment un site internet freelance ou consultant peut clarifier l'offre, valoriser l'expertise, structurer les références et orienter vers une prise de rendez-vous qualifiée.",
       cta: 'Ouvrir cet exemple de site consultant'
@@ -134,7 +130,6 @@ export const OFFERS = [
     benefit: 'Une landing page de lancement qui met en scène votre différence et oriente vers l\'action.',
     priceFrom: '1 290 €',
     hero: {
-      eyebrow: 'Offre verticale',
       title: 'La landing page de lancement qui installe votre marque',
       subtitle: 'Nous créons une landing page de lancement en 48h pour lancer une marque, un produit ou une campagne avec une expérience visuelle forte et un CTA net.',
       primaryCta: 'Lancer votre marque avec une landing page premium',
@@ -154,7 +149,6 @@ export const OFFERS = [
       note: "Exemple de site créé par Launch48 pour illustrer cette expertise. Il ne s'agit pas d'un site client."
     },
     previewSpotlight: {
-      kicker: 'Exemple de landing page de lancement de marque',
       title: 'Voir un exemple grand format de landing page de lancement de marque',
       text: "Cette preview montre comment une landing page de lancement de marque ou produit peut installer un univers fort, hiérarchiser le storytelling et guider naturellement vers l'achat, l'inscription ou la prise de contact.",
       cta: 'Ouvrir cet exemple de landing page'
@@ -193,7 +187,6 @@ export const OFFERS = [
     benefit: 'Un exemple de site qui montre comment faire ressentir l\'ambiance et simplifier la réservation.',
     priceFrom: '590 €',
     hero: {
-      eyebrow: 'Offre verticale',
       title: 'La page food qui donne faim avant même la réservation',
       subtitle: 'Cette verticale met en avant une structure pensée pour les concepts food : atmosphère forte, carte lisible, infos utiles et CTA réservation bien placés.',
       primaryCta: 'Créer votre site internet restaurant',
@@ -213,7 +206,6 @@ export const OFFERS = [
       note: "Exemple de site créé par Launch48 pour illustrer cette expertise. Il ne s'agit pas d'un site client."
     },
     previewSpotlight: {
-      kicker: 'Exemple de site internet restaurant rapide',
       title: 'Voir un exemple grand format de site internet restaurant',
       text: "Cette grande capture permet de voir comment un site internet restaurant rapide peut transmettre une ambiance, rendre la carte lisible, afficher les informations utiles et simplifier la réservation sur mobile comme sur desktop.",
       cta: 'Ouvrir cet exemple de site restaurant'
@@ -244,7 +236,6 @@ export const OFFERS = [
     benefit: 'Un exemple de site qui montre comment rendre un portfolio plus désirable, plus net et plus mémorable.',
     priceFrom: '590 €',
     hero: {
-      eyebrow: 'Offre verticale',
       title: 'Le portfolio creatif qui laisse une vraie impression',
       subtitle: 'Cette verticale illustre une page portfolio où la direction artistique, la sélection des travaux et la lecture mobile servent autant l\'image que la prise de contact.',
       primaryCta: 'Créer votre site portfolio professionnel',
@@ -264,7 +255,6 @@ export const OFFERS = [
       note: "Exemple de site créé par Launch48 pour illustrer cette expertise. Il ne s'agit pas d'un site client."
     },
     previewSpotlight: {
-      kicker: 'Exemple de site portfolio professionnel',
       title: 'Voir un exemple grand format de site portfolio professionnel',
       text: "Cette preview met en avant une direction artistique plus immersive pour montrer comment créer un site portfolio professionnel capable de valoriser un univers, une sélection de projets et une image plus premium.",
       cta: 'Ouvrir cet exemple de portfolio créatif'
@@ -299,7 +289,6 @@ export const OFFERS = [
     benefit: 'Un site média professionnel qui valorise vos contenus et vos collaborations.',
     priceFrom: '1 290 €',
     hero: {
-      eyebrow: 'Offre verticale',
       title: 'Le site internet média qui donne du poids à vos contenus',
       subtitle: 'Nous créons un site internet média ou podcast professionnel pour centraliser vos formats, clarifier votre ligne éditoriale et améliorer la conversion.',
       primaryCta: 'Créer votre site média professionnel',
@@ -316,7 +305,6 @@ export const OFFERS = [
       href: 'https://www.tripinculture.fr/'
     },
     previewSpotlight: {
-      kicker: 'Exemple de site internet média',
       title: 'Voir un exemple grand format de site internet média',
       text: "Cette preview montre comment un site internet média ou podcast peut structurer les formats, valoriser les contenus à la une et renforcer la crédibilité d'un projet éditorial auprès du public comme des partenaires.",
       cta: 'Ouvrir cet exemple de site média'
@@ -343,7 +331,6 @@ export const OFFERS = [
     benefit: 'Un exemple de site qui montre comment rendre une mission plus claire, plus crédible et plus mobilisatrice.',
     priceFrom: '990 €',
     hero: {
-      eyebrow: 'Offre verticale',
       title: 'La page à impact qui transforme une mission en engagement',
       subtitle: 'Cette verticale montre comment structurer un site pour raconter une cause, rendre les actions tangibles et guider vers le bon geste: adhérer, donner, participer ou contacter.',
       primaryCta: 'Créer votre site internet association',
@@ -363,7 +350,6 @@ export const OFFERS = [
       note: "Exemple de site créé par Launch48 pour illustrer cette expertise. Il ne s'agit pas d'un site client."
     },
     previewSpotlight: {
-      kicker: 'Exemple de site internet association rapide',
       title: 'Voir un exemple grand format de site internet association',
       text: "Cette grande preview illustre comment un site internet association rapide peut expliquer une mission, mettre en avant des actions concrètes et orienter clairement vers l'adhésion, le don, le bénévolat ou le contact.",
       cta: 'Ouvrir cet exemple de site association'
@@ -398,7 +384,6 @@ export const OFFERS = [
     benefit: 'Un exemple de site qui montre comment vendre l\'expérience du lieu avant même le premier contact.',
     priceFrom: '990 €',
     hero: {
-      eyebrow: 'Offre verticale',
       title: 'La page real estate qui valorise un bien comme une destination',
       subtitle: 'Cette verticale illustre une structure immobilière premium avec storytelling du lieu, galerie forte, prestations lisibles et CTA de demande qualifiée.',
       primaryCta: 'Créer votre site vitrine immobilier',
@@ -418,7 +403,6 @@ export const OFFERS = [
       note: "Exemple de site créé par Launch48 pour illustrer cette expertise. Il ne s'agit pas d'un site client."
     },
     previewSpotlight: {
-      kicker: 'Exemple de site vitrine immobilier',
       title: 'Voir un exemple grand format de site vitrine immobilier',
       text: "Cette preview montre comment un site vitrine immobilier peut valoriser un bien premium, mettre en scène les prestations, rassurer avec les informations clés et générer des demandes plus qualifiées.",
       cta: 'Ouvrir cet exemple de site immobilier'

@@ -51,8 +51,6 @@ export default async function WelcomePage({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="welcome__mark" src="/favicon-fusee.svg" alt="" width={64} height={64} />
 
-        <p className="welcome__eyebrow">Espace client Launch48</p>
-
         <h1 className="welcome__title">{project.company}</h1>
 
         {brief === 'valide' ? (

@@ -1,4 +1,4 @@
-# Launch48 — https://launch48.fr
+# Launch48 — https://www.launch48.fr
 # Le site est public et indexable, à deux exceptions près.
 
 User-agent: *
@@ -12,4 +12,4 @@ Disallow: /partenaires/
 Disallow: /espace/
 Disallow: /admin/
 
-Sitemap: https://launch48.fr/sitemap.xml
+Sitemap: https://www.launch48.fr/sitemap.xml

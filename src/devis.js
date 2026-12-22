@@ -1,13 +1,10 @@
-import './shell.css';
-import './devis.css';
-import { initShell, mountShell } from './shell.js';
+import './pages/devis.css';
+import { initShell } from './shell.js';
 import { initConsent } from './consent.js';
 import { OPTION_GROUPS } from './offers.js';
 
 /* Bannière de consentement : aucune requête vers Google avant un accord. */
 initConsent();
-
-mountShell();
 initShell();
 
 const form = document.querySelector('.quote-form');

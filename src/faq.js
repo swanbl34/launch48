@@ -1,5 +1,3 @@
-import './faq.css';
-
 /* ── FAQ : accordéon accessible ──────────────────────────────────────────── */
 export const setupFaq = () => {
   const questions = Array.from(document.querySelectorAll('.faq__q'));

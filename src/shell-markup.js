@@ -172,9 +172,7 @@ export const renderShellFooter = () => `
         <p class="footer__title">Ressources</p>
         <ul>
           <li><a href="/blog/">Blog</a></li>
-          <li><a href="/quiz/">Quiz : votre site convertit-il ?</a></li>
           <li><a href="/partenaires/">Devenir partenaire</a></li>
-          <li><a href="/call/">Réserver un appel</a></li>
           <li><a href="mailto:contact@launch48.fr">Nous contacter</a></li>
         </ul>
       </nav>

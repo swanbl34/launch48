@@ -9,30 +9,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon-fusee.svg" />
     <title>Politique de confidentialité | Launch48</title>
     <meta name="description" content="Quelles données Launch48 collecte, pourquoi, avec qui elles sont partagées, combien de temps elles sont conservées et comment exercer vos droits." />
-    <link rel="canonical" href="https://launch48.fr/politique-confidentialite.html" />
+    <link rel="canonical" href="https://www.launch48.fr/politique-confidentialite.html" />
   </head>
   <body class="legal-page">
-    <header class="site-header legal-header">
-      <nav class="nav container legal-nav" aria-label="Navigation principale">
-        <a class="brand" href="/">
-          <img class="brand__logo" src="/logo-launch48.svg" alt="Launch48" />
-        </a>
-        <div class="legal-nav__links">
-          <a href="/">Accueil</a>
-          <a href="/projets/">Projets</a>
-          <a href="/devis/">Devis</a>
-          <a href="/call/">Call</a>
-        </div>
-        <div class="legal-nav__actions">
-          <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Basculer thème">
-            <span class="theme-toggle__track" aria-hidden="true">
-              <span class="theme-toggle__thumb"></span>
-            </span>
-          </button>
-          <a class="btn btn--small" href="/devis/">Lancer mon site en 48h →</a>
-        </div>
-      </nav>
-    </header>
+    <!-- gabarit:header -->
 
     <main class="legal-main container">
       <div class="legal-layout">
@@ -81,7 +61,7 @@
               <p>
                 Si vous affichez puis utilisez le calendrier de réservation, les données
                 que vous y saisissez (nom, email, créneau) sont traitées par Google
-                Calendar. Le calendrier ne se charge qu'après un clic de votre part.
+                Calendar. Le calendrier ne se charge qu'après l'envoi du formulaire de devis.
               </p>
               <p><strong>Base légale&nbsp;:</strong> votre consentement, matérialisé par ce clic (art. 6.1.a).</p>
 
@@ -111,7 +91,7 @@
                 publicitaires. Elles sont traitées par Swan Badol et par les prestataires
                 techniques strictement nécessaires au fonctionnement du service&nbsp;:
               </p>
-              <div class="legal-table-wrap">
+              <div class="legal-table-wrap" tabindex="0" role="region" aria-label="Destinataires des données">
                 <table class="legal-table">
                   <caption class="sr-only">Liste des sous-traitants, de leur rôle et du pays d'hébergement</caption>
                   <thead>
@@ -190,7 +170,7 @@
               <ul>
                 <li>
                   <strong>Un stockage local technique</strong> (votre choix sur les cookies,
-                  le thème clair ou sombre). Il ne quitte pas votre navigateur et ne
+                  l'accès au programme partenaire). Il ne quitte pas votre navigateur et ne
                   nécessite pas de consentement.
                 </li>
                 <li>
@@ -199,8 +179,8 @@
                   n'est chargé et aucune donnée ne part.
                 </li>
                 <li>
-                  <strong>Google Calendar</strong>, uniquement quand vous cliquez sur
-                  «&nbsp;Afficher les créneaux&nbsp;». Le widget dépose alors ses propres
+                  <strong>Google Calendar</strong>, uniquement après un clic sur
+                  «&nbsp;Prendre rendez-vous&nbsp;» dans la demande de devis. Le widget dépose alors ses propres
                   cookies, soumis à la politique de confidentialité de Google.
                 </li>
               </ul>
@@ -265,19 +245,7 @@
       </div>
     </main>
 
-    <footer class="site-footer section container legal-footer">
-      <p class="site-footer__name">Launch48</p>
-      <a href="mailto:contact@launch48.fr">contact@launch48.fr</a>
-      <div class="site-footer__legal">
-        <a href="/mentions-legales.html">Mentions légales</a>
-        <a href="/politique-confidentialite.html">Politique de confidentialité</a>
-        <a href="/cgv.html">CGV</a>
-      </div>
-      <a class="site-footer__powered" href="/" aria-label="Accueil Launch48">
-        <span>Propulsé par</span>
-        <img src="/logo-launch48.svg" alt="" aria-hidden="true" />
-      </a>
-    </footer>
+    <!-- gabarit:footer -->
     <script type="module" src="/src/legal.js"></script>
   </body>
 </html>

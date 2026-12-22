@@ -115,7 +115,7 @@ export const renderProjectJsonLd = () =>
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Projets Launch48',
-    url: 'https://launch48.fr/projets/',
+    url: 'https://www.launch48.fr/projets/',
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: PROJECTS.filter((p) => !p.soon).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: p.url })),

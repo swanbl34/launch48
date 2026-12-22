@@ -46,8 +46,6 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         devis: resolve(__dirname, 'devis/index.html'),
-        call: resolve(__dirname, 'call/index.html'),
-        quiz: resolve(__dirname, 'quiz/index.html'),
         blog: resolve(__dirname, 'blog/index.html'),
         blogEvenementGuide: resolve(__dirname, 'blog/creer-site-web-evenement-guide/index.html'),
         blogLancerBlogStackRentable: resolve(__dirname, 'blog/lancer-blog-2026-stack-rentable/index.html'),

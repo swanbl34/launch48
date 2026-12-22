@@ -19,16 +19,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon-fusee.svg" />
     <title>Launch48 | Votre site pro en ligne en 48h, à partir de 590 €</title>
     <meta name="description" content="Un site internet professionnel livré en 48h. Prix fixe tout compris à partir de 590 €. Pour artisans, restaurants, santé et commerces locaux." />
-    <link rel="canonical" href="https://launch48.fr/" />
+    <link rel="canonical" href="https://www.launch48.fr/" />
     <meta property="og:title" content="Launch48 | Votre site pro en ligne en 48h" />
     <meta property="og:description" content="Un site conçu pour vous apporter des clients, pas juste pour faire joli. Prix fixe, tout compris, zéro jargon technique. À partir de 590 €." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://launch48.fr" />
-    <meta property="og:image" content="/opengraph.jpg" />
+    <meta property="og:url" content="https://www.launch48.fr/" />
+    <meta property="og:image" content="https://www.launch48.fr/opengraph.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:locale" content="fr_FR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/opengraph.jpg" />
+    <meta name="twitter:image" content="https://www.launch48.fr/opengraph.jpg" />
     <meta name="theme-color" content="#091019" />
     <link rel="preload" as="image" href="/previews/home/site-photo-wide.webp" fetchpriority="high" />
     <script type="application/ld+json">
@@ -37,9 +37,9 @@
         "@graph": [
           {
             "@type": "ProfessionalService",
-            "@id": "https://launch48.fr/#business",
+            "@id": "https://www.launch48.fr/#business",
             "name": "Launch48",
-            "url": "https://launch48.fr",
+            "url": "https://www.launch48.fr",
             "email": "contact@launch48.fr",
             "description": "Création de sites internet professionnels livrés en 48h, à prix fixe, pour artisans, restaurants, professionnels de santé et commerces locaux.",
             "areaServed": "France",
@@ -47,7 +47,7 @@
           },
           {
             "@type": "FAQPage",
-            "@id": "https://launch48.fr/#faq",
+            "@id": "https://www.launch48.fr/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
@@ -523,7 +523,20 @@
         </div>
       </div>
 
-      <!-- ══ 3. Pourquoi un site : trouvé, cité, choisi ════════════════ -->
+      <!-- ══ 3. Projets clients ═══════════════════════════════════════════
+           Tuiles rendues depuis src/projects.js (vite-plugin-projects.js). -->
+      <section class="section projects" id="projets" aria-labelledby="projets-title">
+        <header class="projects__head">
+          <h2 id="projets-title" data-reveal-words>Ils sont déjà en ligne.</h2>
+          <p class="lead" data-reveal>De vrais sites, pour de vrais clients. Cliquez, visitez, faites-vous votre avis.</p>
+        </header>
+        <!-- gabarit:bento -->
+        <div class="projects__more" data-reveal>
+          <a class="btn btn--ghost" href="/projets/">Voir tous les projets <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- ══ 4. Pourquoi un site : trouvé, cité, choisi ════════════════ -->
       <section class="section local" aria-labelledby="local-title">
         <div class="container">
           <div class="local__card" data-reveal>
@@ -550,7 +563,7 @@
         </div>
       </section>
 
-      <!-- ══ 4. Comment ça marche ═════════════════════════════════════════ -->
+      <!-- ══ 5. Comment ça marche ═════════════════════════════════════════ -->
       <section class="section process" id="methode" aria-labelledby="methode-title">
         <div class="container">
           <div class="process-sticky">
@@ -606,19 +619,6 @@
         </div>
       </section>
 
-      <!-- ══ 5. Projets clients ═══════════════════════════════════════════
-           Tuiles rendues depuis src/projects.js (vite-plugin-projects.js). -->
-      <section class="section projects" id="projets" aria-labelledby="projets-title">
-        <header class="projects__head">
-          <h2 id="projets-title" data-reveal-words>Ils sont déjà en ligne.</h2>
-          <p class="lead" data-reveal>De vrais sites, pour de vrais clients. Cliquez, visitez, faites-vous votre avis.</p>
-        </header>
-        <!-- gabarit:bento -->
-        <div class="projects__more" data-reveal>
-          <a class="btn btn--ghost" href="/projets/">Voir tous les projets <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
       <!-- ══ 5 bis. E-commerce : Shopify x Launch48 ═══════════════════════
            Un seul bloc, traité comme une affiche : fond vif qui tranche avec
            la nuit du site, titre massif, et une boutique mise en scène dans un
@@ -642,7 +642,6 @@
               </ul>
               <div class="shopx__cta">
                 <a class="btn shopx__btn" href="/devis/">Lancer ma boutique <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="btn btn--ghost shopx__btn-ghost" href="/call/">En parler 15 min</a>
               </div>
             </div>
 
@@ -1019,9 +1018,6 @@
                     <a class="btn btn--primary btn--shine" href="/devis/">
                       Lancer mon site <span class="arrow" aria-hidden="true">→</span>
                     </a>
-                    <a class="btn btn--ghost" href="/call/">
-                      Réserver un appel <span class="arrow" aria-hidden="true">→</span>
-                    </a>
                   </div>
                 </div>
 
@@ -1095,9 +1091,7 @@
           <p class="footer__title">Ressources</p>
           <ul>
             <li><a href="/blog/">Blog</a></li>
-            <li><a href="/quiz/">Quiz : votre site convertit-il ?</a></li>
             <li><a href="/partenaires/">Devenir partenaire</a></li>
-            <li><a href="/call/">Réserver un appel</a></li>
             <li><a href="mailto:contact@launch48.fr">Nous contacter</a></li>
           </ul>
         </nav>

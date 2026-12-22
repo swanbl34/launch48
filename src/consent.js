@@ -19,8 +19,6 @@
      — le choix est révocable à tout moment via le lien du pied de page ;
      — la bannière ne bloque pas la lecture et n'a pas de croix ambiguë.
    ═══════════════════════════════════════════════════════════════════════════ */
-import './consent.css';
-
 const GA_ID = 'G-BE27RNS6K0';
 const STORAGE_KEY = 'l48-consent';
 const MAX_AGE_MS = 1000 * 60 * 60 * 24 * 182; // ≈ 6 mois

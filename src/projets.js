@@ -1,5 +1,4 @@
-import './shell.css';
-import './projets.css';
+import './pages/projets.css';
 import { initShell, reduceMotion } from './shell.js';
 import { initConsent } from './consent.js';
 

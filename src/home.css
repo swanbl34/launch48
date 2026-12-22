@@ -200,9 +200,6 @@
   container-type: inline-size;
 }
 
-
-
-
 /* ── Site fictif affiché dans les deux appareils ─────────────────────────
    Même marque, deux mises en page : desktop dans le laptop, mobile first
    dans le téléphone. Tout est en em, l'échelle vient d'une seule règle cqw. */
@@ -638,27 +635,12 @@
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.mini__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em; }
-.mini__grid i {
-  height: 3.2em;
-  border-radius: 0.35em;
-  background: rgba(29, 33, 31, 0.1);
-}
-
-.mini__quote { display: flex; align-items: center; gap: 0.5em; }
 .mini__avatar {
   width: 1.8em;
   height: 1.8em;
   border-radius: 50%;
   background: rgba(183, 82, 47, 0.3);
 }
-.mini__lines { display: grid; gap: 0.3em; flex: 1; }
-.mini__lines i {
-  height: 0.35em;
-  border-radius: 999px;
-  background: rgba(29, 33, 31, 0.16);
-}
-.mini__lines i:last-child { width: 60%; }
 
 .mini__hero { position: relative; height: 30em; overflow: hidden; }
 .mini__hero > img {
@@ -931,8 +913,6 @@
     0 18px 40px rgba(2, 8, 18, 0.6);
   line-height: 1.25;
 }
-
-.scene__card-label { color: var(--muted); font-size: 0.66rem; }
 .scene__card-note { color: var(--muted); font-size: 0.66rem; }
 
 /* Ligne principale des badges : une phrase, pas un chiffre. */
@@ -1079,17 +1059,6 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-
-/* ── 3. Problème ─────────────────────────────────────────────────────────── */
-/* Plus d'air au-dessus : le bloc suit immédiatement le bandeau défilant du
-   hero, et le retrait resserré de .section--tight le collait à lui. On respire
-   avant d'attaquer la promesse. */
-.problem { padding-top: calc(var(--space-section) * 1.3); }
-.problem h2 { max-width: 28ch; }
-.problem .lead { margin-top: 1.2rem; }
-
-.problem h2 { --reveal-step: 42ms; }
-.problem .lead { --reveal-step: 20ms; --reveal-base: 360ms; }
 
 /* ── 4. Étapes ───────────────────────────────────────────────────────────── */
 /* Bloc repris de l'ancienne home : conteneur sticky, barre de progression
@@ -1822,7 +1791,6 @@
     gap: 3.5rem;
   }
 
-
   .process .section__head { margin-bottom: 1.25rem; }
 
   .process > .container { min-height: 140vh; }
@@ -1836,10 +1804,6 @@
   }
 
   .process-progress { --rocket-size: 3.5rem; }
-
-
-
-
 
   /* Desktop : le tableau redevient un vrai tableau. */
   .compare { padding-block: 0.9rem; }
@@ -2036,7 +2000,6 @@
 
 }
 
-
 /* ═══ Version mobile ══════════════════════════════════════════════════════
    Les longues grilles deviennent des carrousels à aimantation : on garde
    tout le contenu accessible sans transformer la page en couloir sans fin. */
@@ -2085,7 +2048,6 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-
   *,
   *::before,
   *::after {
@@ -2107,7 +2069,6 @@
   .mini__track { animation: none !important; }
   .btn--shine::after { display: none; }
 }
-
 
 /* ── E-commerce : Shopify x Launch48 ─────────────────────────────────────
    Le seul bloc clair de la page, et c'est voulu : une affiche qui casse la
@@ -2219,13 +2180,8 @@
   color: #f3efe7;
   box-shadow: 0 14px 30px -10px rgba(7, 16, 25, 0.6);
 }
-.shopx .shopx__cta .btn.shopx__btn-ghost {
-  color: var(--ink);
-  border-color: rgba(7, 16, 25, 0.35);
-}
 @media (hover: hover) {
   .shopx .shopx__cta .btn.shopx__btn:hover { background: #142334; }
-  .shopx .shopx__cta .btn.shopx__btn-ghost:hover { background: rgba(255, 255, 255, 0.35); }
 }
 
 /* ── La mise en scène ── */
@@ -2303,7 +2259,6 @@
   .shopx__notif { width: min(235px, 90%); }
   /* Un seul bouton au pouce : l'appel reste proposé dans l'en-tête et dans
      le dernier bloc de la page. */
-  .shopx .shopx__cta .btn.shopx__btn-ghost { display: none; }
 }
 
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
@@ -2544,31 +2499,6 @@
 .local__body { position: relative; display: grid; gap: 1.75rem; padding: 1.5rem 1.25rem 1.75rem; }
 .local h2 { font-size: clamp(1.9rem, 7vw, 3.1rem); }
 .local__lead { margin: 0.9rem 0 1.4rem; max-width: 46ch; color: var(--muted); line-height: 1.55; }
-.local__punch { margin: 1rem 0 1.4rem; font-family: var(--font-heading); font-weight: 700; }
-
-.local__steps { list-style: none; display: grid; gap: 0.75rem; margin: 0; padding: 0; }
-.local__steps li {
-  display: flex;
-  gap: 0.9rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.02);
-}
-.local__num {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: rgba(70, 228, 255, 0.12);
-  color: var(--cyan);
-  font-family: var(--font-heading);
-  font-weight: 700;
-}
-.local__steps b { display: block; margin-bottom: 0.2rem; font-family: var(--font-heading); }
-.local__steps p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
 
 @media (max-width: 639px) {
   .local__card .btn { width: 100%; }

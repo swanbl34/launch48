@@ -1,0 +1,8 @@
+/* Toutes les feuilles de la page, dans l'ordre où elles doivent l'emporter.
+   Ne pas les importer une à une dans le JS : au build, Vite les répartit en
+   fichiers communs dont l'ordre peut changer, en production seulement. */
+@import '../styles.css';
+@import '../legal.css';
+@import '../partenaires.css';
+@import '../shell.css';
+@import '../consent.css';

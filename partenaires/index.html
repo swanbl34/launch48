@@ -12,7 +12,7 @@
       name="description"
       content="Page partenaire privée Launch48 pour recommander l'offre, comprendre la rétro et demander un lien partenaire."
     />
-    <link rel="canonical" href="https://launch48.fr/partenaires/" />
+    <link rel="canonical" href="https://www.launch48.fr/partenaires/" />
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   </head>
   <body class="legal-page partners-page partners-page--locked">
@@ -72,26 +72,7 @@
       </div>
     </section>
 
-    <header class="site-header legal-header partners-header">
-      <nav class="nav container legal-nav partners-nav" aria-label="Navigation principale">
-        <div class="partners-nav__identity">
-          <a class="brand" href="/">
-            <img class="brand__logo" src="/logo-launch48.svg" alt="Launch48" />
-          </a>
-          <div class="partners-nav__meta">
-            <span class="partners-nav__status">Sur inscription</span>
-          </div>
-        </div>
-        <div class="legal-nav__actions partners-nav__actions">
-          <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Basculer thème">
-            <span class="theme-toggle__track" aria-hidden="true">
-              <span class="theme-toggle__thumb"></span>
-            </span>
-          </button>
-          <a class="btn btn--small" href="/call/">Réserver un échange</a>
-        </div>
-      </nav>
-    </header>
+    <!-- gabarit:header -->
 
     <main class="partners-main">
       <section class="partners-hero section container">
@@ -109,13 +90,14 @@
             </div>
             <div class="partners-hero__actions">
               <a class="btn" href="#retro">Voir les commissions</a>
-              <a class="btn btn--ghost" href="/call/">Réserver un échange</a>
+              <a class="btn btn--ghost" href="/devis/">Réserver un échange</a>
             </div>
           </div>
           <aside class="partners-hero__visual" aria-label="Illustration du programme partenaire">
             <article class="partners-hero__photo-card">
               <img
-                src="/stock/partners-hero-partnership.jpg"
+                src="/stock/partners-hero-partnership.webp"
+                width="1400" height="788"
                 alt="Deux partenaires en train d'échanger autour d'un ordinateur portable"
                 loading="eager"
                 decoding="async"
@@ -242,7 +224,8 @@
         </div>
         <div class="partners-inline-visual">
           <img
-            src="/stock/partners-inline-partnership.jpg"
+            src="/stock/partners-inline-partnership.webp"
+            width="1400" height="935"
             alt="Poignée de main entre deux professionnels pour symboliser un partenariat"
             loading="lazy"
             decoding="async"
@@ -333,7 +316,6 @@
         </div>
         <div class="partners-commission__cta">
           <a class="btn" href="/devis/">Remplir le formulaire</a>
-          <a class="btn btn--ghost" href="/call/">Prendre rendez-vous</a>
         </div>
       </section>
 
@@ -385,7 +367,6 @@
         </div>
         <div class="partners-promo__cta">
           <a class="btn" href="/devis/">Remplir le formulaire</a>
-          <a class="btn btn--ghost" href="/call/">Prendre rendez-vous</a>
         </div>
       </section>
 
@@ -489,34 +470,17 @@
               Rejoignez le programme partenaires Launch48 et transformez vos recommandations en revenus dès ce mois-ci.
             </p>
             <p class="partners-cta__micro">
-              Aucun niveau technique requis. Choisissez simplement le canal qui vous convient pour nous contacter.
+              Aucun niveau technique requis.
             </p>
           </div>
           <div class="partners-cta__actions">
             <a class="btn" href="/devis/">Remplir le formulaire</a>
-            <a class="btn btn--ghost" href="/call/">Prendre rendez-vous</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer section container">
-      <p class="site-footer__name">Launch48</p>
-      <a href="mailto:contact@launch48.fr">contact@launch48.fr</a>
-      <div class="site-footer__socials">
-        <a href="https://www.linkedin.com/company/launch48-fr/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://www.instagram.com/launch48.fr/" target="_blank" rel="noreferrer">Instagram</a>
-      </div>
-      <div class="site-footer__legal">
-        <a href="/mentions-legales.html">Mentions légales</a>
-        <a href="/politique-confidentialite.html">Politique de confidentialité</a>
-        <a href="/cgv.html">CGV</a>
-      </div>
-      <a class="site-footer__powered" href="/" aria-label="Accueil Launch48">
-        <span>Propulsé par</span>
-        <img src="/logo-launch48.svg" alt="" aria-hidden="true" />
-      </a>
-    </footer>
+    <!-- gabarit:footer -->
 
     <script type="module" src="/src/partenaires.js"></script>
   </body>

@@ -507,30 +507,10 @@ const setupWordReveal = () => {
 /* ── Parallaxe lente des halos cyan (desktop uniquement) ─────────────────── */
 
 
-/* ── Gabarits partagés ───────────────────────────────────────────────────
-   La home a son markup en dur dans index.html ; les autres pages passent par
-   ces gabarits, soit à la construction (verticales.js), soit en remplaçant
-   l'ancien header/footer déjà présent dans le HTML (mountShell).          */
-
-/* Les gabarits de l'en-tête et du pied de page vivent dans shell-markup.js :
-   ce sont des fonctions pures, et le build a besoin de les appeler sous Node.
-   On les réexporte ici pour que les modules existants n'aient rien à changer. */
-export { renderShellHeader, renderShellFooter } from './shell-markup.js';
-import { renderShellHeader, renderShellFooter } from './shell-markup.js';
-
-/* Remplace l'ancien header/footer d'une page statique par les nouveaux. */
-export const mountShell = () => {
-  const oldHeader = document.querySelector('.site-header');
-  if (oldHeader) oldHeader.outerHTML = renderShellHeader();
-
-  const oldFooter = document.querySelector('.site-footer');
-  if (oldFooter) oldFooter.outerHTML = renderShellFooter();
-};
-
 /* ── Arrivée sur une ancre (/#faq, /tarifs/#options…) ───────────────────────
    Le navigateur vise la section avant que les polices et les images aient fixé
    la hauteur de la page, et abandonne parfois le défilement quand la page est
-   déjà en cache. On se recale une fois tout chargé, sauf si le visiteur a déjà
+   déjà en cache. On se cale au démarrage, puis une fois tout chargé, sauf si le visiteur a déjà
    bougé, ou s'il revient en arrière (sa position est alors restaurée). */
 const settleAnchor = () => {
   const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
@@ -546,10 +526,11 @@ const settleAnchor = () => {
     if (document.readyState === 'complete') resolve();
     else window.addEventListener('load', resolve, { once: true });
   });
-  Promise.all([loaded, document.fonts?.ready]).then(() =>
-    requestAnimationFrame(() => {
-      if (!moved) target.scrollIntoView({ behavior: 'instant' });
-    }));
+  const settle = () => {
+    if (!moved) target.scrollIntoView({ behavior: 'instant' });
+  };
+  settle();
+  Promise.all([loaded, document.fonts?.ready]).then(settle);
 };
 
 export const initShell = () => {

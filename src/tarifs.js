@@ -1,6 +1,4 @@
-import './shell.css';
-import './projets.css';
-import './tarifs.css';
+import './pages/tarifs.css';
 import { initShell } from './shell.js';
 import { initConsent } from './consent.js';
 import { setupFaq } from './faq.js';

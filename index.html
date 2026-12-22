@@ -72,7 +72,7 @@
               {
                 "@type": "Question",
                 "name": "Il y a des frais cachés ?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Non. Prix fixe, annoncé avant de commencer." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Non. Le prix du site est fixe et annoncé avant de commencer. L'hébergement s'ajoute, son prix est écrit sur votre devis." }
               }
             ]
           }
@@ -88,34 +88,7 @@
     <div class="bg-gradient" id="bg-gradient" aria-hidden="true"></div>
 
     <!-- ══ Header ══════════════════════════════════════════════════════════ -->
-    <header class="header" id="top">
-      <div class="header__inner">
-        <a class="brand" href="/" aria-label="Launch48, accueil">
-          <img class="brand__logo" src="/logo-launch48.svg" alt="Launch48" width="430" height="88" />
-        </a>
-        <nav class="nav" aria-label="Navigation principale">
-          <span class="nav__pill" aria-hidden="true"></span>
-          <a href="#realisations">Réalisations</a>
-          <a href="#tarifs">Tarifs</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <div class="header__actions">
-          <a class="btn btn--primary btn--sm header__cta" href="/devis/"><svg class="header__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.4h3l1.5 3.8-2 1.4a10.8 10.8 0 0 0 5.3 5.3l1.4-2 3.8 1.5v3a1.9 1.9 0 0 1-2.1 1.9A15.6 15.6 0 0 1 4.7 5.5a1.9 1.9 0 0 1 1.9-2.1Z" /></svg><span class="header__cta-label">Lancer mon site</span></a>
-          <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-          </button>
-        </div>
-      </div>
-      <div class="menu-mobile" id="menu-mobile" hidden>
-        <nav aria-label="Navigation mobile">
-          <a href="#realisations"><span>Réalisations</span></a>
-          <a href="#tarifs"><span>Tarifs</span></a>
-          <a href="#faq"><span>FAQ</span></a>
-          <a href="#audit"><span>Audit gratuit</span></a>
-        </nav>
-      </div>
-    </header>
+    <!-- gabarit:header -->
 
     <main id="main">
       <!-- ══ 1. Hero ══════════════════════════════════════════════════════ -->
@@ -123,7 +96,7 @@
         <div class="glow glow--hero" aria-hidden="true" data-parallax="0.12"></div>
         <div class="container hero__inner">
           <div class="hero__content" data-stagger>
-            <h1 id="hero-title" data-reveal-words>Votre site pro,<br />en ligne en <span class="accent">48h.</span></h1>
+            <h1 id="hero-title" class="hero__title" data-reveal>Votre site pro,<br />en ligne en <span class="phrase__keep"><span class="phrase__tag tone-cyan" style="--n: 0">48h</span></span></h1>
             <p class="lead" data-reveal="left">
               Un site conçu pour vous apporter des clients, pas juste pour faire joli.
               Prix fixe, tout compris, zéro jargon technique.
@@ -560,15 +533,15 @@
                 <img class="local__img" src="/images/parcours-client.webp" alt="" width="2400" height="800" loading="lazy" decoding="async" />
               </picture>
               <p class="local__ask" aria-hidden="true">
-                <span class="local__ask-dot"></span>« Un resto créole ouvert ce midi, pas loin ? »
+                <span class="local__ask-dot"></span>« Un resto créole ouvert ce midi, pas loin&nbsp;?&nbsp;»
               </p>
             </div>
             <div class="local__body">
               <div class="local__text">
-                <h2 id="local-title">Avant de vous appeler, <em>vos clients font trois choses.</em></h2>
+                <h2 id="local-title" class="phrase">Avant de vous appeler, vos clients <span class="phrase__keep"><span class="phrase__tag tone-sun" style="--n: 0">cherchent</span>,</span> <span class="phrase__keep"><span class="phrase__tag tone-cyan" style="--n: 1">demandent</span></span> et <span class="phrase__keep"><span class="phrase__tag tone-coral" style="--n: 2">comparent</span>.</span></h2>
                 <p class="local__lead">
-                  Ils vous cherchent, ils demandent, ils comparent. Votre site doit gagner à chacune
-                  de ces étapes : c'est pour ça qu'on le construit, en 48h.
+                  Votre site doit gagner à chacune de ces étapes. C'est pour ça qu'on le
+                  construit, en 48h.
                 </p>
                 <a class="btn btn--primary" href="/devis/">Lancer mon site <span class="arrow" aria-hidden="true">→</span></a>
               </div>
@@ -582,7 +555,7 @@
         <div class="container">
           <div class="process-sticky">
             <header class="section__head">
-              <h2 id="methode-title" data-reveal-words>Simple. Rapide. Sans surprise.</h2>
+              <h2 id="methode-title" class="phrase" data-reveal>Trois étapes, et votre site <span class="phrase__keep"><span class="phrase__tag tone-cyan" style="--n: 0">décolle</span>.</span></h2>
             </header>
 
             <div class="process-progress" aria-hidden="true">
@@ -609,21 +582,20 @@
             </div>
 
             <ol class="steps">
-              <li class="card step">
-                <span class="step__label">Étape 1</span>
-                <h3>On échange (15 min)</h3>
+              <li class="step tint tone-sun">
+                <p class="step__fig">15 min</p>
+                <h3>On échange</h3>
                 <p>Un appel pour comprendre votre activité et vos clients. Pas de réunion, pas de cahier des charges.</p>
               </li>
-              <li class="card step">
-                <span class="step__label">Étape 2</span>
+              <li class="step tint tone-violet">
+                <p class="step__fig">2 retours</p>
                 <h3>Vous validez</h3>
                 <p>On construit votre site. Vous relisez, on ajuste. Deux allers-retours inclus.</p>
               </li>
-              <li class="card step">
-                <span class="step__label">Étape 3</span>
+              <li class="step tint tone-mint">
+                <p class="step__fig">48h</p>
                 <h3>Votre site est en ligne</h3>
-                <p class="step__meta">48h après le lancement</p>
-                <p>Domaine, hébergement, mise en ligne : on s'occupe de tout.</p>
+                <p>48h après le lancement. Domaine, hébergement, mise en ligne : on s'occupe de tout.</p>
               </li>
             </ol>
 
@@ -634,172 +606,16 @@
         </div>
       </section>
 
-      <!-- ══ 5. Démos par secteur ═════════════════════════════════════════ -->
-      <section class="section" id="realisations" aria-labelledby="realisations-title">
-        <div class="container">
-          <header class="section__head">
-            <h2 id="realisations-title" data-reveal-words>Votre secteur. Votre objectif. Votre site.</h2>
-            <p class="lead" data-reveal>
-              Chaque offre est calibrée pour un objectif spécifique. Pas un site générique,
-              mais un site qui fait exactement ce dont vous avez besoin.
-            </p>
-          </header>
-          <p class="swipe-hint" aria-hidden="true">Faites défiler pour voir les 10 réalisations <span>→</span></p>
-          <div class="demos" data-stagger>
-            <article class="card demo demo--hero" data-reveal>
-              <a class="demo__link" href="https://mowata.com/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/client-mowata.webp" alt="Aperçu du site Mowata, excursions en bateau aux îlets du François" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Tourisme &amp; excursions</span>
-                    <span class="demo__badge demo__badge--client">Site client</span>
-                  </span>
-                  <span class="demo__pitch">Mowata : vendre les journées bateau sur les îlets du François, réservation et WhatsApp en un geste.</span>
-                  <span class="demo__cta">Voir le site <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-            <article class="card demo demo--hero" data-reveal>
-              <a class="demo__link" href="https://cej-guyane.com/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/client-cej-guyane.webp" alt="Aperçu du site du Congrès Enfance Jeunesse Guyane 2026" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Congrès &amp; institution</span>
-                    <span class="demo__badge demo__badge--client">Site client</span>
-                  </span>
-                  <span class="demo__pitch">Congrès Enfance Jeunesse Guyane : programme, ateliers et réservation pour six jours d'événement.</span>
-                  <span class="demo__cta">Voir le site <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-            <article class="card demo demo--hero" data-reveal>
-              <a class="demo__link" href="/site-restaurant/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/sector-restaurant.webp" alt="Aperçu du site pour un restaurant" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Restaurant &amp; food</span>
-                    <span class="demo__badge">Démo</span>
-                  </span>
-                  <span class="demo__pitch">Remplir vos tables : carte lisible, ambiance qui donne faim, réservation en un clic.</span>
-                  <span class="demo__cta">Voir l'offre <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-            <article class="card demo demo--hero" data-reveal>
-              <a class="demo__link" href="https://www.aquabatconcept.fr/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/sector-artisan.webp" alt="Aperçu du site pour un artisan du bâtiment" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Artisan &amp; bâtiment</span>
-                    <span class="demo__badge demo__badge--client">Site client</span>
-                  </span>
-                  <span class="demo__pitch">Transformer les visiteurs en demandes de devis, chantiers et avis à l'appui.</span>
-                  <span class="demo__cta">Voir le site <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-            <article class="card demo" data-reveal>
-              <a class="demo__link" href="https://www.cabinet-alma.fr/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/sector-sante.webp" alt="Aperçu du site pour un cabinet de santé" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Santé &amp; bien-être</span>
-                    <span class="demo__badge demo__badge--client">Site client</span>
-                  </span>
-                  <span class="demo__pitch">Rassurer avant le premier rendez-vous et remplir votre agenda sans appels inutiles.</span>
-                  <span class="demo__cta">Voir le site <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-            <article class="card demo" data-reveal>
-              <a class="demo__link" href="https://www.crazyyolestour.fr/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/sector-commerce.webp" alt="Aperçu du site pour un commerce local" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Commerce &amp; activité locale</span>
-                    <span class="demo__badge demo__badge--client">Site client</span>
-                  </span>
-                  <span class="demo__pitch">Être trouvé près de chez vous et déclencher l'appel, la visite ou la réservation.</span>
-                  <span class="demo__cta">Voir le site <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-            <article class="card demo" data-reveal>
-              <a class="demo__link" href="/site-consultant/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/sector-consultant.webp" alt="Aperçu du site pour un consultant indépendant" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Consultant &amp; indépendant</span>
-                    <span class="demo__badge">Démo</span>
-                  </span>
-                  <span class="demo__pitch">Crédibiliser votre expertise et transformer les visiteurs en rendez-vous qualifiés.</span>
-                  <span class="demo__cta">Voir l'offre <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-            <article class="card demo" data-reveal>
-              <a class="demo__link" href="/site-evenementiel/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/sector-evenement.webp" alt="Aperçu du site pour un événement" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Événement &amp; billetterie</span>
-                    <span class="demo__badge">Démo</span>
-                  </span>
-                  <span class="demo__pitch">Donner envie en trois secondes et pousser vers la réservation ou la billetterie.</span>
-                  <span class="demo__cta">Voir l'offre <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-            <article class="card demo" data-reveal>
-              <a class="demo__link" href="/site-immobilier-location/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/sector-immobilier.webp" alt="Aperçu du site pour une agence immobilière" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Immobilier &amp; location</span>
-                    <span class="demo__badge">Démo</span>
-                  </span>
-                  <span class="demo__pitch">Mettre en valeur vos biens et recevoir des demandes de visite déjà qualifiées.</span>
-                  <span class="demo__cta">Voir l'offre <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-            <article class="card demo" data-reveal>
-              <a class="demo__link" href="/site-association/" target="_blank" rel="noopener">
-                <span class="demo__shot">
-                  <img src="/previews/home/sector-association.webp" alt="Aperçu du site pour une association" width="1160" height="725" loading="lazy" decoding="async" />
-                </span>
-                <span class="demo__body">
-                  <span class="demo__head">
-                    <span class="demo__sector">Association &amp; collectif</span>
-                    <span class="demo__badge">Démo</span>
-                  </span>
-                  <span class="demo__pitch">Faire connaître vos actions, recruter des adhérents et faciliter les dons.</span>
-                  <span class="demo__cta">Voir l'offre <span class="sr-only">(nouvel onglet)</span> <span class="arrow" aria-hidden="true">→</span></span>
-                </span>
-              </a>
-            </article>
-          </div>
-          <div class="section__cta" data-reveal>
-            <a class="link-more" href="/offres/">Voir toutes les réalisations <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
+      <!-- ══ 5. Projets clients ═══════════════════════════════════════════
+           Tuiles rendues depuis src/projects.js (vite-plugin-projects.js). -->
+      <section class="section projects" id="projets" aria-labelledby="projets-title">
+        <header class="projects__head">
+          <h2 id="projets-title" data-reveal-words>Ils sont déjà en ligne.</h2>
+          <p class="lead" data-reveal>De vrais sites, pour de vrais clients. Cliquez, visitez, faites-vous votre avis.</p>
+        </header>
+        <!-- gabarit:bento -->
+        <div class="projects__more" data-reveal>
+          <a class="btn btn--ghost" href="/projets/">Voir tous les projets <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </section>
 
@@ -843,69 +659,71 @@
 
       <!-- ══ 6. Tarifs ════════════════════════════════════════════════════ -->
       <section class="section pricing" id="tarifs" aria-labelledby="tarifs-title">
-        <div class="container">
-          <div class="pricing-head" data-reveal>
-            <h2 id="tarifs-title" data-reveal-words>Un site pro. Un prix clair. <span class="accent">Aucune surprise.</span></h2>
-            <p class="lead">Choisissez votre format. On s'occupe du lancement.</p>
-          </div>
+        <header class="projects__head">
+          <h2 id="tarifs-title" data-reveal-words>Un site pro.<br />Un prix clair.<br /><span class="accent">Aucune surprise.</span></h2>
+          <p class="lead" data-reveal>Choisissez votre format. On s'occupe du lancement.</p>
+        </header>
 
-          <div class="pricing-bento" data-stagger>
-            <article class="pricing-offer pricing-offer--featured" aria-labelledby="pricing-three-title" data-reveal="left">
-              <p class="pricing-offer__badge"><span aria-hidden="true">✦</span> Le bon équilibre</p>
-              <header>
-                <h3 id="pricing-three-title">Site 3 pages</h3>
-                <p class="pricing-offer__description">Présenter. Convaincre. Convertir.</p>
-              </header>
-              <figure class="pricing-offer__preview">
-                <img src="/images/pricing-three-pages-caribbean-v2.webp" srcset="/images/pricing-three-pages-caribbean-v2-640.webp 640w, /images/pricing-three-pages-caribbean-v2.webp 1280w" sizes="(min-width: 1200px) 530px, (min-width: 768px) 45vw, calc(100vw - 80px)" alt="Mise en scène d’un site de restaurant sur ordinateur et téléphone, dans un établissement contemporain face à une marina caribéenne" width="1280" height="802" loading="lazy" decoding="async" />
-              </figure>
-              <div>
-                <p class="pricing-offer__from">à partir de</p>
-                <div class="pricing-offer__investment">
-                  <p class="pricing-offer__price">990&nbsp;€</p>
-                  <p class="pricing-offer__delivery">Livré en 48h</p>
-                </div>
-              </div>
-              <ul class="pricing-offer__features">
+        <div class="pbento" data-stagger>
+          <article class="ptile ptile--three" aria-labelledby="pricing-three-title" data-reveal>
+            <header>
+              <h3 id="pricing-three-title">Site 3 pages</h3>
+              <p class="ptile__desc">Présenter. Convaincre. Convertir.</p>
+            </header>
+            <div class="ptile__cost">
+              <p class="ptile__from">à partir de</p>
+              <p class="ptile__price" data-reveal-words>990&nbsp;€</p>
+            </div>
+            <div class="ptile__more">
+              <ul class="ptile__list">
                 <li>Accueil, prestations, contact</li>
                 <li>Un objectif par page</li>
                 <li>Prise de rendez-vous intégrée</li>
               </ul>
-              <a class="pricing-offer__cta" href="/devis/?forfait=3-pages">Lancer mon site <span class="arrow" aria-hidden="true">↗</span></a>
-            </article>
+              <a class="ptile__cta" href="/devis/?forfait=3-pages">Lancer mon site <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg></a>
+            </div>
+            <figure class="ptile__photo">
+              <img src="/images/pricing-three-pages-caribbean-v2.webp" srcset="/images/pricing-three-pages-caribbean-v2-640.webp 640w, /images/pricing-three-pages-caribbean-v2.webp 1280w" sizes="(min-width: 1000px) 38vw, 90vw" alt="Mise en scène d’un site de restaurant sur ordinateur et téléphone, dans un établissement contemporain face à une marina caribéenne" width="1280" height="802" loading="lazy" decoding="async" />
+            </figure>
+            <p class="ptile__sticker">Le bon équilibre</p>
+          </article>
 
-            <article class="pricing-offer" aria-labelledby="pricing-one-title" data-reveal="right">
-              <figure class="pricing-offer__preview">
-                <img src="/images/pricing-one-page-caribbean-v2.webp" srcset="/images/pricing-one-page-caribbean-v2-640.webp 640w, /images/pricing-one-page-caribbean-v2.webp 1280w" sizes="(min-width: 1200px) 200px, (min-width: 768px) 16vw, (min-width: 640px) 40vw, calc(100vw - 72px)" alt="Mise en scène d’un site de designer d’intérieur sur ordinateur portable, dans un studio élégant ouvert sur une baie caribéenne" width="1280" height="802" loading="lazy" decoding="async" />
-              </figure>
-              <header>
-                <h3 id="pricing-one-title">One Page</h3>
-                <p class="pricing-offer__description">L'essentiel de votre activité, en une page efficace.</p>
-              </header>
-              <div>
-                <p class="pricing-offer__from">à partir de</p>
-                <p class="pricing-offer__price">590&nbsp;€</p>
-              </div>
-              <a class="pricing-offer__cta" href="/devis/?forfait=one-page" aria-label="Choisir le format One Page">Choisir ce format <span class="arrow" aria-hidden="true">↗</span></a>
-            </article>
+          <article class="ptile ptile--small ptile--one" aria-labelledby="pricing-one-title" data-reveal>
+            <header>
+              <h3 id="pricing-one-title">One Page</h3>
+              <p class="ptile__desc">L'essentiel de votre activité, en une page efficace.</p>
+            </header>
+            <div class="ptile__cost">
+              <p class="ptile__from">à partir de</p>
+              <p class="ptile__price" data-reveal-words>590&nbsp;€</p>
+            </div>
+            <figure class="ptile__photo">
+              <img src="/images/pricing-one-page-caribbean-v2.webp" srcset="/images/pricing-one-page-caribbean-v2-640.webp 640w, /images/pricing-one-page-caribbean-v2.webp 1280w" sizes="(min-width: 1000px) 22vw, 55vw" alt="Mise en scène d’un site de designer d’intérieur sur ordinateur portable, dans un studio élégant ouvert sur une baie caribéenne" width="1280" height="802" loading="lazy" decoding="async" />
+            </figure>
+            <a class="ptile__go" href="/devis/?forfait=one-page" aria-label="Choisir le format One Page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg></a>
+          </article>
 
-            <article class="pricing-offer" aria-labelledby="pricing-five-title" data-reveal="right">
-              <figure class="pricing-offer__preview">
-                <img src="/images/pricing-five-pages-caribbean-v2.webp" srcset="/images/pricing-five-pages-caribbean-v2-640.webp 640w, /images/pricing-five-pages-caribbean-v2.webp 1280w" sizes="(min-width: 1200px) 200px, (min-width: 768px) 16vw, (min-width: 640px) 40vw, calc(100vw - 72px)" alt="Mise en scène d’un site d’architecture sur écran de bureau, dans un cabinet contemporain avec vue sur la mer des Caraïbes" width="1280" height="802" loading="lazy" decoding="async" />
-              </figure>
-              <header>
-                <h3 id="pricing-five-title">Site 5 pages+</h3>
-                <p class="pricing-offer__description">Une page par service. Plus d'espace pour convaincre.</p>
-              </header>
-              <div>
-                <p class="pricing-offer__from">à partir de</p>
-                <p class="pricing-offer__price">1&nbsp;290&nbsp;€</p>
-              </div>
-              <a class="pricing-offer__cta" href="/devis/?forfait=5-pages" aria-label="Choisir le format Site 5 pages et plus">Choisir ce format <span class="arrow" aria-hidden="true">↗</span></a>
-            </article>
+          <article class="ptile ptile--small ptile--five" aria-labelledby="pricing-five-title" data-reveal>
+            <header>
+              <h3 id="pricing-five-title">Site 5 pages+</h3>
+              <p class="ptile__desc">Une page par service. Plus d'espace pour convaincre.</p>
+            </header>
+            <div class="ptile__cost">
+              <p class="ptile__from">à partir de</p>
+              <p class="ptile__price" data-reveal-words>1&nbsp;290&nbsp;€</p>
+            </div>
+            <figure class="ptile__photo">
+              <img src="/images/pricing-five-pages-caribbean-v2.webp" srcset="/images/pricing-five-pages-caribbean-v2-640.webp 640w, /images/pricing-five-pages-caribbean-v2.webp 1280w" sizes="(min-width: 1000px) 22vw, 55vw" alt="Mise en scène d’un site d’architecture sur écran de bureau, dans un cabinet contemporain avec vue sur la mer des Caraïbes" width="1280" height="802" loading="lazy" decoding="async" />
+            </figure>
+            <a class="ptile__go" href="/devis/?forfait=5-pages" aria-label="Choisir le format Site 5 pages et plus"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg></a>
+          </article>
+
+          <div class="ptile ptile--time" data-reveal>
+            <h3><span class="ptile__big">48h</span> pour être en ligne</h3>
+            <p class="ptile__desc">Dès qu'on a vos textes, vos photos et votre accord.</p>
           </div>
 
-          <div class="pricing-included" data-reveal>
+          <div class="ptile ptile--included" data-reveal>
             <h3>Toujours inclus</h3>
             <ul>
               <li>Design adapté à votre métier</li>
@@ -915,10 +733,18 @@
             </ul>
           </div>
 
-          <div class="pricing-footer" data-reveal>
-            <p class="note">Prix final fixé au devis, avant de commencer.<br />TVA non applicable.</p>
-            <a class="pricing-custom" href="/devis/?forfait=sur-mesure">Un projet sur mesure&nbsp;? <span class="arrow" aria-hidden="true">↗</span></a>
+          <div class="ptile ptile--custom" data-reveal>
+            <div>
+              <h3>Un projet sur&nbsp;mesure&nbsp;?</h3>
+              <p class="ptile__desc">E-commerce, refonte, intégration CRM : on s'adapte.</p>
+            </div>
+            <a class="ptile__go" href="/devis/?forfait=sur-mesure" aria-label="Décrire un projet sur mesure"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg></a>
           </div>
+        </div>
+
+        <p class="pricing-note" data-reveal>Prix final fixé au devis, avant de commencer. TVA non applicable.</p>
+        <div class="projects__more" data-reveal>
+          <a class="btn btn--ghost" href="/tarifs/#options">Voir tout ce qu'on peut ajouter <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </section>
 
@@ -940,11 +766,11 @@
 
             <!-- La question qu'on pose aujourd'hui à Google ou à une IA. -->
             <p class="vision__ask" aria-hidden="true">
-              <span class="vision__ask-dot"></span>« Un plombier dispo ce soir, près de chez moi ? »
+              <span class="vision__ask-dot"></span>« Un plombier dispo ce soir, près de chez moi&nbsp;?&nbsp;»
             </p>
 
             <div class="vision__text">
-              <h2 id="vision-title">Demain, vos clients ne chercheront plus. <em>Ils demanderont.</em></h2>
+              <h2 id="vision-title" class="phrase">Demain, vos clients ne chercheront plus. Ils <span class="phrase__keep"><span class="phrase__tag tone-mint" style="--n: 0">demanderont</span>.</span></h2>
               <p class="vision__lead">
                 Google, ChatGPT et les assistants vocaux répondent avec les entreprises qu'ils
                 connaissent. Un site clair, rapide et ancré dans votre ville, c'est ce qui vous
@@ -960,10 +786,10 @@
       <!-- ══ 7. Audit gratuit ═════════════════════════════════════════════ -->
       <section class="section audit" id="audit" aria-labelledby="audit-title">
         <div class="container">
-          <div class="audit__panel" data-reveal>
+          <div class="audit__panel tint tone-coral" data-reveal>
             <div class="audit__top">
               <div class="audit__pitch">
-                <h2 id="audit-title" data-reveal-words>Vous avez déjà un site&nbsp;? Voyons ce qu'il vaut.</h2>
+                <h2 id="audit-title" class="phrase">Vous avez déjà un site&nbsp;? Voyons <span class="phrase__keep"><span class="phrase__tag tone-ink" style="--n: 0">ce qu'il vaut</span>.</span></h2>
                 <p class="lead">
                   En 24h, on vous envoie un audit clair et gratuit. Sans engagement, sans jargon.
                 </p>
@@ -1054,7 +880,7 @@
       <section class="section" id="comparatif" aria-labelledby="comparatif-title">
         <div class="container">
           <header class="section__head">
-            <h2 id="comparatif-title" data-reveal-words>Ni agence, ni bricolage.</h2>
+            <h2 id="comparatif-title" class="phrase" data-reveal>Ni <span class="phrase__keep"><span class="phrase__tag tone-ink phrase__tag--no" style="--n: 0">agence</span>,</span> ni <span class="phrase__keep"><span class="phrase__tag tone-ink phrase__tag--no" style="--n: 1">bricolage</span>.</span></h2>
           </header>
           <div class="compare" data-reveal="right">
             <table>
@@ -1157,7 +983,7 @@
                 </button>
               </h3>
               <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
-                <p>Non. Prix fixe, annoncé avant de commencer.</p>
+                <p>Non. Le prix du site est fixe et annoncé avant de commencer. L'hébergement s'ajoute, son prix est écrit sur votre devis.</p>
               </div>
             </div>
           </div>
@@ -1175,7 +1001,6 @@
         <div class="final__track">
           <div class="final__stage">
             <div class="final__box" data-reveal>
-            <span class="final__frame" aria-hidden="true"></span>
             <div class="final__panel">
               <!-- Décor : l'aurore lente et le chiffre géant. Le « 48h » est la
                    promesse du site, autant en faire le motif du dernier bloc.
@@ -1186,7 +1011,7 @@
 
               <div class="final__content">
                 <div class="final__inner">
-                  <h2 id="final-title" data-reveal-words>Dans 48h, votre site peut être en ligne.</h2>
+                  <h2 id="final-title" class="phrase" data-reveal>Dans 48h, votre site peut être <span class="phrase__keep"><span class="phrase__tag tone-sun" style="--n: 0">en ligne</span>.</span></h2>
                   <p class="lead" data-reveal>
                     Un appel court suffit pour démarrer. Gratuit et sans engagement.
                   </p>
@@ -1251,7 +1076,7 @@
         <nav class="footer__col" aria-label="L'offre" data-reveal>
           <p class="footer__title">L'offre</p>
           <ul>
-            <li><a href="#tarifs">Tarifs</a></li>
+            <li><a href="/tarifs/">Tarifs</a></li>
             <li><a href="#methode">Comment ça marche</a></li>
             <li><a href="#audit">Audit gratuit</a></li>
             <li><a href="#faq">Questions fréquentes</a></li>
@@ -1259,14 +1084,10 @@
           </ul>
         </nav>
 
-        <nav class="footer__col" aria-label="Secteurs" data-reveal>
-          <p class="footer__title">Secteurs</p>
+        <nav class="footer__col" aria-label="Projets" data-reveal>
+          <p class="footer__title">Projets</p>
           <ul>
-            <li><a href="/site-restaurant/">Restaurant</a></li>
-            <li><a href="/site-consultant/">Consultant</a></li>
-            <li><a href="/site-evenementiel/">Événementiel</a></li>
-            <li><a href="/site-immobilier-location/">Immobilier</a></li>
-            <li><a href="/offres/">Tous les secteurs</a></li>
+            <!-- gabarit:liens -->
           </ul>
         </nav>
 

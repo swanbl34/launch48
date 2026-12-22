@@ -45,90 +45,114 @@ const setupHeader = () => {
 };
 
 /* ── Menu central : indicateur coulissant + section en cours ─────────────── */
-const setupNavPill = () => {
+const setupNav = () => {
+  const header = document.querySelector('.header');
   const nav = document.querySelector('.nav');
   const pill = nav?.querySelector('.nav__pill');
-  const links = Array.from(nav?.querySelectorAll('a') || []);
-  if (!nav || !pill || !links.length) return;
+  const items = Array.from(nav?.querySelectorAll('.nav__item') || []);
+  if (!header || !nav || !pill || !items.length) return;
 
+  /* Page en cours, dans la barre comme dans le menu mobile. */
   let current = null;
+  document.querySelectorAll('.nav a, .menu-mobile nav a').forEach((link) => {
+    if (link.hash || !window.location.pathname.startsWith(link.pathname)) return;
+    link.setAttribute('aria-current', 'page');
+    current = link.closest('.nav__item') || current;
+  });
 
-  const moveTo = (link) => {
-    if (!link || !isDesktop()) {
+  const moveTo = (item) => {
+    if (!item || !isDesktop()) {
       nav.style.setProperty('--pill-o', '0');
       return;
     }
-    nav.style.setProperty('--pill-x', `${link.offsetLeft}px`);
-    nav.style.setProperty('--pill-w', `${link.offsetWidth}px`);
+    nav.style.setProperty('--pill-x', `${item.offsetLeft}px`);
+    nav.style.setProperty('--pill-w', `${item.offsetWidth}px`);
     nav.style.setProperty('--pill-o', '1');
   };
 
-  const reset = () => moveTo(current);
+  /* ── Panneaux ──────────────────────────────────────────────────────────
+     Le lien reste un lien : il mène à la page. Le panneau s'ouvre au survol,
+     ou avec le bouton chevron (clavier, écran tactile large).              */
+  const panelOf = (item) => header.querySelector(`#mega-${item?.dataset.panel}`);
+  let open = null;
+  let timer = null;
 
-  links.forEach((link) => {
-    link.addEventListener('pointerenter', () => moveTo(link));
-    link.addEventListener('focus', () => moveTo(link));
-  });
-  nav.addEventListener('pointerleave', reset);
-  nav.addEventListener('focusout', reset);
-  window.addEventListener('resize', reset);
-
-  // Section en cours : on suit celle qui occupe le haut de l'écran.
-  const sections = links
-    .map((link) => {
-      const id = link.getAttribute('href');
-      const target = id?.startsWith('#') ? document.querySelector(id) : null;
-      return target ? { link, target } : null;
-    })
-    .filter(Boolean);
-
-  if (!sections.length || !('IntersectionObserver' in window)) return;
-
-  // Les liens ne suivent pas l'ordre de la page (Réalisations vient avant
-  // Tarifs dans le document) : on trie pour que « la première trouvée » soit
-  // bien la section la plus haute.
-  sections.sort((a, b) =>
-    a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
-  );
-
-  const setCurrent = (link) => {
-    if (current === link) return;
-    if (!link) {
-      current = null;
-      links.forEach((other) => {
-        other.classList.remove('is-current');
-        other.removeAttribute('aria-current');
-      });
-      reset();
-      return;
-    }
-    current = link;
-    links.forEach((other) => {
-      const active = other === link;
-      other.classList.toggle('is-current', active);
-      if (active) other.setAttribute('aria-current', 'true');
-      else other.removeAttribute('aria-current');
+  const show = (item) => {
+    window.clearTimeout(timer);
+    if (item === open) return;
+    items.forEach((other) => {
+      const panel = panelOf(other);
+      const active = other === item;
+      other.classList.toggle('is-open', active);
+      if (!panel) return;
+      panel.hidden = !active;
+      other.querySelector('.nav__more').setAttribute('aria-expanded', String(active));
     });
-    reset();
+    open = item;
+    header.classList.toggle('is-open', Boolean(item));
+    moveTo(item || current);
+  };
+  const later = (item, delay) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => show(item), delay);
   };
 
-  // On garde la liste des sections dans la bande de lecture et on retient la
-  // plus haute : sinon, deux sections visibles au chargement se disputent
-  // l'état « en cours ».
-  const inBand = new Set();
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) inBand.add(entry.target);
-        else inBand.delete(entry.target);
-      });
-      const active = sections.find(({ target }) => inBand.has(target));
-      setCurrent(active ? active.link : null);
-    },
-    { rootMargin: '-25% 0px -65% 0px' }
-  );
+  items.forEach((item) => {
+    const more = item.querySelector('.nav__more');
+    item.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      moveTo(item);
+      later(more ? item : null, open ? 40 : 110);
+    });
+    item.addEventListener('focusin', () => moveTo(item));
+    more?.addEventListener('click', (event) => {
+      const opening = open !== item;
+      // À la souris, le survol a déjà ouvert : un clic ne doit pas refermer.
+      if (!opening && event.detail > 0 && event.pointerType === 'mouse') return;
+      show(opening ? item : null);
+      // detail vaut 0 au clavier : on entre directement dans le panneau.
+      if (opening && event.detail === 0) panelOf(item).querySelector('a').focus();
+    });
+  });
 
-  sections.forEach(({ target }) => observer.observe(target));
+  nav.addEventListener('pointerleave', () => {
+    if (!open) moveTo(current);
+  });
+  nav.addEventListener('focusout', () => {
+    if (!open) moveTo(current);
+  });
+
+  header.querySelectorAll('.mega').forEach((panel) => {
+    panel.addEventListener('pointerenter', () => window.clearTimeout(timer));
+    panel.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !panel.contains(event.relatedTarget)) show(null);
+    });
+    // Une ancre de la page en cours ne recharge rien : on ferme nous-mêmes.
+    panel.addEventListener('click', (event) => {
+      if (event.target.closest('a')) show(null);
+    });
+  });
+  header.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') later(null, 220);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (open && !header.contains(event.target)) show(null);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !open) return;
+    const more = open.querySelector('.nav__more');
+    const inside = panelOf(open).contains(document.activeElement);
+    show(null);
+    if (inside) more.focus();
+  });
+  window.addEventListener('resize', () => {
+    if (!isDesktop()) show(null);
+    else moveTo(open || current);
+  });
+
+  moveTo(current);
+  // Les largeurs changent quand la police arrive.
+  document.fonts?.ready.then(() => moveTo(open || current));
 };
 
 /* ── Menu mobile ─────────────────────────────────────────────────────────── */
@@ -137,10 +161,20 @@ const setupMobileMenu = () => {
   const menu = document.querySelector('#menu-mobile');
   if (!burger || !menu) return;
 
+  /* Menu plein écran : la page derrière ne défile plus et sort du parcours au
+     clavier. Le verrou est sur <html> : sur <body>, la barre ne collerait plus. */
+  const setLocked = (locked) => {
+    document.documentElement.classList.toggle('menu-open', locked);
+    document.querySelectorAll('main, .footer').forEach((zone) => {
+      zone.inert = locked;
+    });
+  };
+
   const close = () => {
     burger.setAttribute('aria-expanded', 'false');
     burger.setAttribute('aria-label', 'Ouvrir le menu');
     menu.hidden = true;
+    setLocked(false);
   };
 
   burger.addEventListener('click', () => {
@@ -152,6 +186,7 @@ const setupMobileMenu = () => {
     burger.setAttribute('aria-expanded', 'true');
     burger.setAttribute('aria-label', 'Fermer le menu');
     menu.hidden = false;
+    setLocked(true);
   });
 
   menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
@@ -161,14 +196,6 @@ const setupMobileMenu = () => {
       close();
       burger.focus();
     }
-  });
-
-  // Un appui à côté referme le menu : sur mobile, viser la croix n'est pas
-  // toujours le réflexe.
-  document.addEventListener('pointerdown', (event) => {
-    if (menu.hidden) return;
-    if (menu.contains(event.target) || burger.contains(event.target)) return;
-    close();
   });
 
   window.addEventListener('resize', () => {
@@ -500,13 +527,39 @@ export const mountShell = () => {
   if (oldFooter) oldFooter.outerHTML = renderShellFooter();
 };
 
+/* ── Arrivée sur une ancre (/#faq, /tarifs/#options…) ───────────────────────
+   Le navigateur vise la section avant que les polices et les images aient fixé
+   la hauteur de la page, et abandonne parfois le défilement quand la page est
+   déjà en cache. On se recale une fois tout chargé, sauf si le visiteur a déjà
+   bougé, ou s'il revient en arrière (sa position est alors restaurée). */
+const settleAnchor = () => {
+  const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+  const [navigation] = performance.getEntriesByType('navigation');
+  if (!target || ['back_forward', 'reload'].includes(navigation?.type)) return;
+
+  let moved = false;
+  const stop = () => { moved = true; };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) =>
+    window.addEventListener(type, stop, { once: true, passive: true }));
+
+  const loaded = new Promise((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else window.addEventListener('load', resolve, { once: true });
+  });
+  Promise.all([loaded, document.fonts?.ready]).then(() =>
+    requestAnimationFrame(() => {
+      if (!moved) target.scrollIntoView({ behavior: 'instant' });
+    }));
+};
+
 export const initShell = () => {
   setupHeader();
-  setupNavPill();
+  setupNav();
   setupMobileMenu();
   setupReveal();
   setupWordReveal();
   setupCursor();
+  settleAnchor();
 };
 
 export { reduceMotion, isDesktop };

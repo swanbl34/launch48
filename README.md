@@ -45,6 +45,29 @@ Le JS charge `public/content.html`, parse les `data-slot` puis injecte automatiq
 
 Si `content.html` ne charge pas, le site affiche un fallback minimal et un message d'avertissement.
 
+## Projets clients
+
+Le bento de la home, la page `/projets/` et la colonne « Projets » du pied de
+page viennent d'un seul fichier : `src/projects.js`. Son en-tête explique
+comment ajouter un client (trois captures et une entrée).
+
+## Tarifs et options
+
+La page `/tarifs/`, le panneau « Tarifs » de la barre et les options reprises
+dans `/devis/` viennent de `src/offers.js`. Son en-tête explique comment donner
+un prix à une option. La barre et le pied de page de toutes les pages sont dans
+`src/shell-markup.js`.
+
+## Couleurs et titres
+
+Le style commun est dans `src/shell.css` :
+
+- `tone-sun`, `tone-violet`, `tone-coral`, `tone-mint`, `tone-cyan`, `tone-royal`, `tone-sky`, `tone-leaf`, `tone-paper`, `tone-ink` : une couleur de fond et l'encre qui va avec ;
+- `tint` + une couleur : transforme un bloc en tuile pleine ;
+- `phrase` sur un titre, `phrase__keep` > `phrase__tag` + une couleur autour des mots à mettre en étiquette. Ne pas ajouter `data-reveal-words` sur ces titres : l'effet coupe les étiquettes.
+
+`quiz/index.html` et `public/404.html` n'utilisent pas cette feuille : ils ont leur propre copie des étiquettes.
+
 ## Déploiement Vercel
 
 1. Push le dossier sur GitHub.

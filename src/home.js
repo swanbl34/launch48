@@ -1,7 +1,9 @@
 import './shell.css';
 import './home.css';
+import './projets.css';
 import { initShell, reduceMotion } from './shell.js';
 import { initConsent } from './consent.js';
+import { setupFaq } from './faq.js';
 
 /* Bannière de consentement : aucune requête vers Google avant un accord. */
 initConsent();
@@ -184,6 +186,7 @@ const setupProcessProgress = () => {
   const rocket = document.querySelector('.process-progress__rocket');
   const steps = Array.from(document.querySelectorAll('.step'));
   if (!section || !fill || !runner || !rocket || !steps.length) return;
+  const stacked = window.matchMedia('(max-width: 639px)');
 
   // Sans animation : on montre l'état d'arrivée, rien ne bouge au scroll.
   if (reduceMotion.matches) {
@@ -218,7 +221,11 @@ const setupProcessProgress = () => {
       runner.style.transform = `translate3d(${(progress * 96).toFixed(3)}%, 0, 0)`;
     }
 
-    const currentIndex = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+    /* Une tuile s'allume un peu avant que la fusée l'atteigne. Empilées sur
+       téléphone, elles s'allument plus tôt encore : on les lit de haut en bas,
+       la dernière ne doit pas rester éteinte sous les yeux. */
+    const lead = stacked.matches ? 0.6 : 0.15;
+    const currentIndex = Math.min(steps.length - 1, Math.floor(progress * steps.length + lead));
     if (currentIndex !== lastIndex) {
       lastIndex = currentIndex;
       steps.forEach((step, index) => step.classList.toggle('is-active', index <= currentIndex));
@@ -334,27 +341,6 @@ const setupVisionImage = () => {
     const drop = () => img.closest('.vision__media')?.remove();
     if (img.complete && img.naturalWidth === 0 && img.currentSrc) drop();
     else img.addEventListener('error', drop, { once: true });
-  });
-};
-
-/* ── FAQ : accordéon accessible ──────────────────────────────────────────── */
-const setupFaq = () => {
-  const questions = Array.from(document.querySelectorAll('.faq__q'));
-  if (!questions.length) return;
-
-  const setState = (button, open) => {
-    const panel = document.getElementById(button.getAttribute('aria-controls'));
-    button.setAttribute('aria-expanded', String(open));
-    button.closest('.faq__item')?.classList.toggle('is-open', open);
-    if (panel) panel.hidden = !open;
-  };
-
-  questions.forEach((button) => {
-    button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') === 'true';
-      questions.forEach((other) => setState(other, false));
-      setState(button, !open);
-    });
   });
 };
 

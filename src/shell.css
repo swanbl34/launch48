@@ -455,33 +455,110 @@ h2 + .lead { margin-top: 1.1rem; }
 .burger[aria-expanded='true'] span:first-child { transform: translateY(3.5px) rotate(45deg); }
 .burger[aria-expanded='true'] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 
-/* Panneau mobile : même langage que l'îlot, posé juste dessous. */
+/* ── Tuiles du menu ──────────────────────────────────────────────────────
+   Le bento du site, en réduction : panneaux d'ordinateur et menu mobile. */
+.mtile { list-style: none; min-width: 0; }
+.mtile a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  min-height: 7.4rem;
+  padding: 1rem;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  background: var(--m-bg);
+  color: var(--m-fg);
+  transition: scale 0.45s var(--ease-soft);
+}
+.mtile b { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+.mtile span { max-width: 80%; font-size: 0.86rem; font-weight: 500; line-height: 1.3; }
+.mtile svg {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.45s var(--ease-soft);
+}
+.mtile--price b { font-size: 2.1rem; letter-spacing: -0.065em; white-space: nowrap; }
+.mtile--big { grid-column: span 2; grid-row: span 2; }
+.mtile--big b { font-size: 3.3rem; letter-spacing: -0.065em; line-height: 0.9; }
+.mtile--big { container-type: inline-size; }
+.mtile--big.mtile--price b { font-size: 31cqw; }
+.mtile--big a { justify-content: flex-start; }
+.mtile--price.mtile--big a { justify-content: space-between; }
+.mtile--price.mtile--big span { font-size: 1.05rem; }
+.mtile--wide { grid-column: span 2; }
+.mtile--wide b { font-size: 1.7rem; }
+.mtile img {
+  position: absolute;
+  z-index: -1;
+  left: 14%;
+  top: 46%;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  border-radius: 12px;
+  rotate: -4deg;
+  box-shadow: 0 1rem 2.5rem -0.5rem rgba(4, 12, 22, 0.45);
+  transition: rotate 0.6s var(--ease-soft), translate 0.6s var(--ease-soft);
+}
+.mtile a:focus-visible { outline: 3px solid var(--m-fg); outline-offset: -6px; border-radius: 20px; }
+@media (hover: hover) {
+  .mtile a:hover { scale: 1.025; }
+  .mtile a:hover svg { rotate: 45deg; }
+  .mtile a:hover img { rotate: 0deg; translate: 0 -8%; }
+}
+
+.mega { display: none; }
+
+/* ── Menu mobile ─────────────────────────────────────────────────────────
+   Plein écran, posé sous la barre (z-index -1 dans le contexte du header) :
+   logo et bouton de fermeture ne bougent pas. */
 .menu-mobile {
-  width: min(100% - 1.5rem, 1160px);
-  margin: 0.5rem auto 0;
-  padding: 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  background: color-mix(in srgb, var(--bg-soft), transparent 8%);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(243, 239, 231, 0.07),
-    0 20px 44px rgba(2, 8, 18, 0.6);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: calc(var(--header-h) + 1.5rem) 0.9rem max(0.9rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  animation: menu-in 0.5s var(--ease-soft);
 }
 .menu-mobile[hidden] { display: none; }
+@keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 .menu-mobile nav { display: grid; }
-.menu-mobile a {
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 0.9rem;
-  border-radius: 16px;
-  font-weight: 500;
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+.menu-mobile nav a {
+  padding-block: 0.06em;
+  font-family: var(--font-heading);
+  font-size: min(15.2vw, 11.5svh, 6.5rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  animation: menu-word 0.7s var(--ease-soft) backwards;
 }
-.menu-mobile a:hover,
-.menu-mobile a:active { background: rgba(243, 239, 231, 0.05); }
-.menu-mobile a:last-child { color: var(--cyan); }
+.menu-mobile nav a:nth-child(2) { animation-delay: 50ms; }
+.menu-mobile nav a:nth-child(3) { animation-delay: 100ms; }
+.menu-mobile nav a:nth-child(4) { animation-delay: 150ms; }
+@keyframes menu-word { from { opacity: 0; translate: 0 0.5em; } }
+.menu-mobile nav a:active, .menu-mobile nav a[aria-current] { color: var(--cyan); }
+.menu-mobile__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.menu-mobile__tiles b { font-size: 1.5rem; }
+html.menu-open { overflow: hidden; }
+html.menu-open .consent { visibility: hidden; }
 
 /* ── Footer ──────────────────────────────────────────────────────────────── */
 .footer {
@@ -756,6 +833,91 @@ h2 + .lead { margin-top: 1.1rem; }
    et la cadence est un peu plus posée que sur un titre de section. */
 h1[data-reveal-words] { --reveal-base: 120ms; --reveal-step: 46ms; }
 
+/* ── Couleurs d'aplat ───────────────────────────────────────────────────────
+   Un fond et l'encre qui va dessus : la classe pose les deux variables, et
+   l'étiquette de titre ou la tuile (.tint) les consomme. */
+.tone-sun { --g-bg: #ffb71f; --g-fg: #06222f; }
+.tone-leaf { --g-bg: #0c7a60; --g-fg: #fff; }
+.tone-violet { --g-bg: #5b2be0; --g-fg: #fff; }
+.tone-royal { --g-bg: #2f55e8; --g-fg: #fff; }
+.tone-coral { --g-bg: #ff8468; --g-fg: #1b1220; }
+.tone-sky { --g-bg: #b9ccff; --g-fg: #101d45; }
+.tone-cyan { --g-bg: var(--cyan); --g-fg: #04121a; }
+.tone-mint { --g-bg: var(--green); --g-fg: #04211c; }
+.tone-paper { --g-bg: var(--text); --g-fg: #0b1622; }
+.tone-ink { --g-bg: #0f1d2c; --g-fg: var(--text); }
+
+.tint {
+  --g-soft: color-mix(in srgb, var(--g-fg), var(--g-bg) 9%);
+  border-color: transparent;
+  background: var(--g-bg);
+  color: var(--g-fg);
+  box-shadow: none;
+}
+.tint :is(p, li) { color: var(--g-soft); }
+/* Sur un aplat, les boutons prennent l'encre de la tuile : le cyan du bouton
+   principal se perdrait dans la moitié des couleurs. */
+.tint .btn:not(.btn--ghost) { background: var(--g-fg); color: var(--g-bg); box-shadow: none; }
+.tint .btn--ghost { border-color: color-mix(in srgb, var(--g-fg), transparent 55%); color: var(--g-fg); }
+@media (hover: hover) {
+  .tint .btn--ghost:hover { border-color: var(--g-fg); color: var(--g-fg); }
+}
+
+/* ── Phrase-titre ────────────────────────────────────────────────────────
+   Titre des pages Projets, Tarifs et Blog : une phrase où les mots clés sont
+   des étiquettes de couleur cliquables, qui servent aussi de sommaire. */
+h1.phrase {
+  max-width: 25em;
+  font-size: clamp(1.45rem, 7vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.46;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+}
+.phrase__keep { white-space: nowrap; }
+.phrase + .lead { max-width: 60ch; }
+.phrase__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  padding: 0.06em 0.36em 0.12em;
+  border-radius: 0.32em;
+  background: var(--g-bg);
+  color: var(--g-fg);
+  line-height: 1.12;
+  rotate: -1.2deg;
+  transition: rotate 0.45s var(--ease-soft), scale 0.45s var(--ease-soft);
+  animation: phrase-pop 0.7s var(--ease-soft) calc(180ms + var(--n, 0) * 75ms) backwards;
+}
+.phrase__keep:nth-of-type(even) .phrase__tag { rotate: 1.2deg; }
+.phrase__tag img { width: 1.2em; height: 0.8em; object-fit: cover; border-radius: 0.17em; margin-left: -0.12em; translate: 0 0.03em; }
+.phrase__tag:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 0.32em; }
+/* Titre de section : même étiquette, une au plus par titre en général. */
+h2.phrase { font-weight: 700; line-height: 1.32; }
+/* Dans un bloc qui apparaît au défilement, l'étiquette attend son tour. */
+.js [data-reveal]:not(.is-visible) .phrase__tag { opacity: 0; animation: none; }
+/* Étiquette barrée : ce que Launch48 n'est pas. */
+.phrase__tag--no { position: relative; }
+.phrase__tag--no::after {
+  content: '';
+  position: absolute;
+  inset: 52% 0.16em auto;
+  height: 0.1em;
+  border-radius: 1em;
+  background: #ff8468;
+  rotate: -3deg;
+  transform-origin: 0 50%;
+  animation: strike 0.5s var(--ease-soft) calc(620ms + var(--n, 0) * 180ms) backwards;
+}
+@keyframes strike { from { scale: 0 1; } }
+@keyframes phrase-pop { from { opacity: 0; scale: 0.7; translate: 0 0.35em; } }
+@media (hover: hover) {
+  a.phrase__tag:hover { rotate: 0deg; scale: 1.06; }
+}
+@media (min-width: 768px) {
+  h1.phrase { font-size: clamp(2.2rem, 4vw, 4.6rem); line-height: 1.44; }
+}
+
 /* Hauteur de scroll dédiée au bloc process (le sticky se joue dedans). */
 @media (min-width: 640px) {
   .process > .container { min-height: 125vh; }
@@ -812,7 +974,6 @@ h1[data-reveal-words] { --reveal-base: 120ms; --reveal-step: 46ms; }
   /* Grain conservé sur mobile, légèrement atténué. */
   body::after { opacity: 0.065; }
 
-  .menu-mobile a { min-height: 44px; font-size: 0.875rem; }
   .btn, .burger, .menu-mobile a, .footer a, .footer button { touch-action: manipulation; }
 
   .footer__top {
@@ -871,34 +1032,78 @@ h1[data-reveal-words] { --reveal-base: 120ms; --reveal-step: 46ms; }
     pointer-events: none;
   }
 
+  .nav__item { position: relative; z-index: 1; display: inline-flex; align-items: center; }
   .nav a {
-    position: relative;
-    z-index: 1;
     display: inline-flex;
     align-items: center;
-    height: 36px;
+    height: 38px;
     padding-inline: 0.95rem;
     border-radius: 999px;
     color: var(--muted);
     white-space: nowrap;
     transition: color 0.25s var(--ease);
   }
-  .nav a:hover { color: var(--text); }
-
-  /* Section en cours de lecture. */
-  .nav a.is-current { color: var(--text); }
-  .nav a.is-current::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: 2px;
-    width: 3px;
-    height: 3px;
-    margin-left: -1.5px;
-    border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan);
+  .nav__item[data-panel] a { padding-right: 0.3rem; }
+  .nav__more {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 38px;
+    padding-right: 0.45rem;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
   }
+  .nav__more svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.4s var(--ease-soft); }
+  .nav__item:hover :is(a, .nav__more), .nav a[aria-current] { color: var(--text); }
+
+  /* Panneau ouvert : la pastille devient claire, comme un onglet allumé. */
+  .nav__item.is-open :is(a, .nav__more) { color: #091019; }
+  .nav__item.is-open .nav__more svg { rotate: 180deg; }
+  .nav:has(.is-open) .nav__pill { background: var(--text); }
+
+  .header.is-open .header__inner {
+    --nav-w: min(100% - 1.5rem, 1160px);
+    border-color: var(--border);
+    background: #0d1622;
+  }
+  .header.is-open::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(5, 10, 16, 0.62);
+    pointer-events: none;
+    animation: mega-fade 0.3s var(--ease);
+  }
+  @keyframes mega-fade { from { opacity: 0; } }
+
+  .mega:not([hidden]) {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    display: block;
+    width: min(100% - 1.5rem, 1160px);
+    margin-inline: auto;
+    padding: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: #0d1622;
+    box-shadow: 0 2rem 5rem rgba(2, 8, 18, 0.7);
+  }
+  /* Pont entre la barre et le panneau : la souris le traverse sans fermer. */
+  .mega::before { content: ''; position: absolute; inset: -0.9rem 0 auto; height: 0.9rem; }
+  .mega__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(8.6rem, auto); gap: 0.6rem; }
+  .mega .mtile { animation: mega-tile 0.55s var(--ease-soft) backwards; }
+  .mega .mtile:nth-child(2) { animation-delay: 30ms; }
+  .mega .mtile:nth-child(3) { animation-delay: 60ms; }
+  .mega .mtile:nth-child(4) { animation-delay: 90ms; }
+  .mega .mtile:nth-child(5) { animation-delay: 80ms; }
+  .mega .mtile:nth-child(6) { animation-delay: 110ms; }
+  .mega .mtile:nth-child(7) { animation-delay: 140ms; }
+  @keyframes mega-tile { from { opacity: 0; translate: 0 1.1rem; scale: 0.97; } }
 
   .burger, .menu-mobile { display: none !important; }
 
@@ -922,6 +1127,7 @@ h1[data-reveal-words] { --reveal-base: 120ms; --reveal-step: 46ms; }
 /* Si la préférence d'animation change après le montage, les mots déjà découpés
    doivent rester lisibles plutôt que figés hors de leur masque. */
 @media (prefers-reduced-motion: reduce) {
+  .menu-mobile, .menu-mobile nav a, .phrase__tag, .phrase__tag--no::after, .mega .mtile, .header.is-open::before { animation: none !important; }
   [data-reveal-words] .word__inner { transform: none; transition: none; }
 }
 

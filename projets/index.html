@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script>
+      // Même garde-fou que la home : si le module ne démarre pas, tout redevient visible.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        if (!document.documentElement.dataset.pageReady) {
+          document.documentElement.classList.remove('js');
+        }
+      }, 2500);
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-fusee.svg" />
+    <title>Projets : les sites de nos clients | Launch48</title>
+    <meta name="description" content="Tourisme, santé, bâtiment, événement : découvrez les sites que Launch48 crée pour ses clients, et allez les visiter." />
+    <link rel="canonical" href="https://launch48.fr/projets/" />
+    <meta property="og:title" content="Projets : les sites de nos clients | Launch48" />
+    <meta property="og:description" content="Tourisme, santé, bâtiment, événement : les sites que Launch48 crée pour ses clients." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://launch48.fr/projets/" />
+    <meta property="og:image" content="/opengraph.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/opengraph.jpg" />
+    <meta name="theme-color" content="#091019" />
+    <!-- gabarit:jsonld -->
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <!-- gabarit:header -->
+
+    <main id="main">
+      <section class="phero" aria-labelledby="projets-title">
+        <h1 class="phrase" id="projets-title"><!-- gabarit:titreprojets --></h1>
+        <p class="lead" data-reveal>Entrez, cliquez, faites-vous votre avis. D'autres arrivent bientôt.</p>
+      </section>
+
+      <div class="stack">
+        <!-- gabarit:panneaux -->
+      </div>
+
+      <section class="pend" aria-labelledby="pend-title">
+        <a class="pend__link" href="/devis/">
+          <h2 id="pend-title">Le prochain, c'est le vôtre.</h2>
+          <span class="panel__cta">Lancer mon site<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg></span>
+        </a>
+      </section>
+    </main>
+
+    <!-- gabarit:footer -->
+    <script type="module" src="/src/projets.js"></script>
+  </body>
+</html>

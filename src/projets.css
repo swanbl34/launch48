@@ -1,0 +1,308 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Projets clients — bento de la home et page /projets/
+
+   Le reste du site est nocturne ; ici chaque projet apporte la couleur de sa
+   propre marque (--p-bg, --p-fg, posées en ligne depuis src/projects.js). Les
+   écrans sont de vraies captures longues : au survol, elles défilent.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --gutter: clamp(0.75rem, 1.4vw, 1.75rem);
+  --tile-radius: clamp(20px, 2.1vw, 36px);
+}
+
+/* ── Écrans ──────────────────────────────────────────────────────────────── */
+.screen {
+  position: absolute;
+  overflow: hidden;
+  color: #1b2430;
+  background: #fff;
+  box-shadow: 0 1.5rem 3.5rem -0.75rem rgba(4, 12, 22, 0.42);
+  transition: translate 0.7s var(--ease-soft), rotate 0.7s var(--ease-soft);
+}
+.screen--browser { border-radius: clamp(10px, 1vw, 16px); }
+.screen__bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding-inline: 11px;
+  font-size: 11px;
+  line-height: 1;
+}
+.screen__bar i { width: 7px; height: 7px; border-radius: 50%; background: #c9d0d8; }
+.screen__bar span { margin-left: 8px; color: #5a6675; }
+
+/* container-type: size donne 100cqh = hauteur visible de l'écran. La course de
+   la capture se calcule donc seule, quelle que soit la taille de la tuile. */
+.screen__view { container-type: size; overflow: hidden; aspect-ratio: 16 / 10; }
+.screen__view img {
+  --travel: calc(-100% + 100cqh);
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transition: transform 1.1s var(--ease-soft);
+}
+
+.screen--phone {
+  padding: clamp(4px, 0.42vw, 7px);
+  background: #0a0f16;
+  border-radius: clamp(20px, 2.3vw, 38px);
+}
+.screen--phone .screen__view {
+  aspect-ratio: 390 / 820;
+  border-radius: clamp(16px, 1.95vw, 32px);
+}
+/* Second téléphone du même projet : même fichier, calé plus bas dans la page. */
+.screen--offset img { transform: translateY(-46%); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Défilement lent à l'aller, retour rapide : on regarde, puis on repart. */
+  .tile:is(:hover, :focus-visible) .screen__view img,
+  .panel__stage:hover .screen__view img {
+    transform: translateY(var(--travel));
+    transition: transform 7s cubic-bezier(0.45, 0.05, 0.4, 1) 0.12s;
+  }
+  .tile:is(:hover, :focus-visible) .screen--offset img { transform: translateY(0); }
+}
+
+/* Au doigt, pas de survol : la capture avance avec le défilement de la page. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .screen__view img {
+      animation: screen-scroll linear both;
+      animation-timeline: --screen;
+      animation-range: cover 42% cover 100%;
+    }
+    .tile, .panel { view-timeline: --screen block; }
+    .screen--offset img { animation-name: screen-scroll-offset; }
+  }
+}
+@keyframes screen-scroll { to { transform: translateY(calc(var(--travel) * 0.4)); } }
+@keyframes screen-scroll-offset { from { transform: translateY(-34%); } to { transform: translateY(-62%); } }
+
+/* ── Bento ───────────────────────────────────────────────────────────────── */
+.projects__head {
+  display: grid;
+  gap: 1rem;
+  padding-inline: var(--gutter);
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+.projects__head h2 { font-size: clamp(2.1rem, 6.4vw, 6.5rem); line-height: 1; letter-spacing: -0.05em; }
+.projects__head .lead { margin-top: 0; max-width: 40ch; }
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(172px, 48vw, 300px);
+  grid-auto-flow: dense;
+  gap: clamp(0.6rem, 1vw, 1.15rem);
+  padding-inline: var(--gutter);
+  list-style: none;
+}
+.bento__item { grid-column: span 2; }
+.bento__item--xl { grid-row: span 2; }
+.bento__item--tall,
+.bento__item--duo { grid-column: span 1; grid-row: span 2; }
+
+.tile {
+  position: relative;
+  display: block;
+  height: 100%;
+  container-type: size;
+  overflow: hidden;
+  border-radius: var(--tile-radius);
+  background: var(--p-bg);
+  color: var(--p-fg);
+  isolation: isolate;
+}
+.tile:focus-visible { border-radius: var(--tile-radius); outline-offset: 4px; }
+
+.tile__text { position: relative; z-index: 2; padding: clamp(1rem, 1.7vw, 2rem); }
+.tile__name {
+  font-size: clamp(1.3rem, 2.3vw, 2.7rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.tile__line { margin-top: 0.5em; font-size: clamp(0.82rem, 1.05vw, 1.1rem); line-height: 1.35; font-weight: 500; }
+
+.tile__go {
+  position: absolute;
+  z-index: 3;
+  right: clamp(0.8rem, 1.4vw, 1.6rem);
+  bottom: clamp(0.8rem, 1.4vw, 1.6rem);
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 3.7vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--p-fg);
+  color: var(--p-bg);
+  transition: rotate 0.5s var(--ease-soft), scale 0.5s var(--ease-soft);
+}
+.tile__go svg, .panel__cta svg { width: 46%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* XL : le grand écran et son téléphone. */
+.bento__item--xl .tile__name { font-size: clamp(3.2rem, 9.2vw, 11rem); letter-spacing: -0.065em; line-height: 0.86; }
+.bento__item--xl .tile__line { margin-top: 0.8em; }
+.bento__item--xl .screen--browser { left: 5cqw; top: 41cqh; width: 78cqw; }
+.bento__item--xl .screen--phone { right: 5cqw; top: 25cqh; width: 25cqw; }
+
+/* Large : le texte à gauche, l'écran sort par la droite. */
+:is(.bento__item--wide, .bento__item--tilt) .tile__text { width: 44%; padding-right: 0; }
+.bento__item--wide .screen--browser { left: 45cqw; top: 14cqh; width: 88cqw; }
+.bento__item--tilt .screen--browser { left: 47cqw; top: 20cqh; width: 88cqw; rotate: -8deg; }
+:is(.bento__item--wide, .bento__item--tilt) .tile__go { right: auto; left: clamp(1rem, 1.7vw, 2rem); }
+
+/* Haut : le téléphone, seul. */
+.bento__item--tall .screen--phone { left: 17cqw; top: 31cqh; width: 66cqw; }
+
+/* Duo : deux moments du même site. */
+.bento__item--duo .screen--phone { left: 7cqw; top: 42cqh; width: 47cqw; }
+.bento__item--duo .screen--offset { left: 58cqw; top: 29cqh; }
+
+.bento__item--half .screen--browser { left: 28cqw; top: 40cqh; width: 86cqw; }
+.bento__item--half .tile__go { right: auto; left: clamp(1rem, 1.7vw, 2rem); }
+
+.tile--cta { --p-bg: var(--cyan); --p-fg: #04121a; }
+.tile--cta .tile__name { padding: clamp(1rem, 1.7vw, 2rem); font-size: clamp(2rem, 3.3vw, 4.1rem); line-height: 0.98; }
+
+@media (hover: hover) {
+  .tile:is(:hover, :focus-visible) .tile__go { rotate: 45deg; scale: 1.1; }
+  .tile:is(:hover, :focus-visible) .screen--browser { translate: 0 -10px; }
+  .tile:is(:hover, :focus-visible) .screen--phone { translate: 0 -20px; }
+  .bento__item--tilt .tile:is(:hover, :focus-visible) .screen--browser { rotate: -4deg; }
+}
+
+.projects__more { display: flex; justify-content: center; margin-top: clamp(1.5rem, 3vw, 2.75rem); }
+
+@media (min-width: 640px) {
+  .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(230px, 31vw, 320px); }
+  .bento__item--xl { grid-column: span 4; }
+  .bento__item--tall, .bento__item--duo { grid-column: span 2; }
+}
+
+@media (min-width: 1000px) {
+  .projects__head { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
+  .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(290px, 24vw, 560px); }
+  .bento__item--xl { grid-column: span 7; }
+  :is(.bento__item--wide, .bento__item--tilt) { grid-column: span 5; }
+  .bento__item--tall { grid-column: span 3; }
+  .bento__item--duo { grid-column: span 5; }
+  :is(.bento__item--half, .bento__item--cta) { grid-column: span 4; }
+  .bento__item--duo .tile__name { font-size: clamp(2.3rem, 4.4vw, 5.4rem); max-width: 8ch; line-height: 0.92; }
+}
+
+@media (max-width: 639px) {
+  .bento__item--tall .screen--phone { left: 13cqw; top: 33cqh; width: 74cqw; }
+  .bento__item--duo .screen--phone { left: 8cqw; top: 46cqh; width: 56cqw; }
+  .bento__item--duo .screen--offset { left: 58cqw; top: 34cqh; }
+  :is(.bento__item--tall, .bento__item--duo) .tile__go { display: none; }
+}
+
+/* ── Ouverture des pages /projets/ et /tarifs/ : une phrase-titre ────────── */
+.phero { padding: clamp(1.75rem, 4vw, 4rem) var(--gutter) clamp(1.75rem, 3.2vw, 3.25rem); }
+.phero .lead { margin-top: clamp(1rem, 1.8vw, 1.75rem); }
+
+/* ── Page /projets/ : panneaux empilés ───────────────────────────────────── */
+.stack { padding-inline: var(--gutter); }
+.panel { margin-bottom: var(--gutter); }
+.panel__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--tile-radius);
+  background: var(--p-bg);
+  color: var(--p-fg);
+}
+.panel__text { position: relative; z-index: 2; padding: clamp(1.5rem, 3.2vw, 4rem); }
+.panel__name { font-size: clamp(2.5rem, 5.4vw, 6.6rem); line-height: 0.92; letter-spacing: -0.06em; }
+.panel__pitch { margin-top: 1.4rem; max-width: 36ch; font-size: clamp(1.02rem, 1.3vw, 1.4rem); line-height: 1.5; font-weight: 500; }
+.panel__features { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.5rem; list-style: none; }
+.panel__features li { padding: 0.4rem 0.85rem; border: 1.5px solid currentColor; border-radius: 999px; font-size: 0.9rem; font-weight: 500; line-height: 1.3; }
+.panel__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 56px;
+  margin-top: 2rem;
+  padding: 0.5rem 1.6rem;
+  border-radius: 999px;
+  background: var(--p-fg);
+  color: var(--p-bg);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  transition: scale 0.3s var(--ease-soft);
+}
+/* Site pas encore sorti : même gabarit que le bouton, mais ce n'en est pas un. */
+.panel__soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 56px;
+  margin-top: 2rem;
+  padding: 0.5rem 1.6rem;
+  border: 2px dashed color-mix(in srgb, var(--p-fg), transparent 45%);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.panel__cta svg { width: 1.35rem; transition: rotate 0.4s var(--ease-soft); }
+.panel__cta:hover { scale: 1.04; }
+.panel__cta:hover svg { rotate: 45deg; }
+.panel__cta:focus-visible { outline-color: var(--p-fg); border-radius: 999px; }
+
+.panel__stage { position: relative; height: 82vw; max-height: 620px; }
+.panel__stage .screen--browser { left: 6%; top: 8%; width: 104%; }
+.panel__stage .screen--phone { left: 8%; top: 32%; width: 34%; }
+
+@media (min-width: 900px) and (min-height: 620px) {
+  /* Repère dans le flux : une ancre posée sur un élément collant viserait une
+     position qui bouge. On annule aussi le scroll-padding global du header. */
+  .stack__mark { scroll-margin-top: calc(-1 * (var(--header-h) + 12px)); }
+  .panel { position: sticky; top: 0; height: 100vh; height: 100svh; margin: 0; padding-block: var(--gutter); }
+  .panel__card {
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    transform-origin: 50% 0;
+    /* --cover : 0 tant que le panneau est lisible, 1 une fois recouvert. */
+    scale: calc(1 - var(--cover, 0) * 0.07);
+  }
+  .panel__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: var(--bg);
+    opacity: calc(var(--cover, 0) * 0.6);
+  }
+  /* Le haut du panneau passe sous la barre de navigation. */
+  .panel__text { align-self: end; padding-top: calc(var(--header-h) + 1rem); }
+  .panel__name { font-size: clamp(2.5rem, min(5.2vw, 10vh), 6.6rem); }
+  .panel__stage { height: auto; max-height: none; container-type: size; }
+  .panel__stage .screen--browser { left: 7cqw; top: 15cqh; width: max(100cqw, 118cqh); }
+  .panel__stage .screen--phone { left: -2cqw; top: auto; bottom: -7cqh; width: min(25cqw, 34cqh); }
+  .panel--flip .panel__card { grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); }
+  .panel--flip .panel__text { order: 2; }
+  .panel--flip .screen--browser { left: auto; right: 7cqw; }
+  .panel--flip .screen--phone { left: auto; right: -2cqw; }
+}
+
+/* ── Page /projets/ : dernier mot ────────────────────────────────────────── */
+.pend { position: relative; z-index: 1; margin: 0 var(--gutter) var(--gutter); }
+.pend__link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: min(78svh, 46vw);
+  padding: clamp(1.5rem, 3.2vw, 4rem);
+  border-radius: var(--tile-radius);
+  background: var(--cyan);
+  color: #04121a;
+}
+.pend__link:focus-visible { border-radius: var(--tile-radius); }
+.pend h2 { font-size: clamp(3rem, 11.5vw, 14rem); line-height: 0.88; letter-spacing: -0.07em; }
+.pend .panel__cta { --p-bg: var(--cyan); --p-fg: #04121a; align-self: flex-start; margin: 0; }
+.pend__link:hover .panel__cta svg { rotate: 45deg; }

@@ -1189,347 +1189,208 @@
 }
 
 .step {
-  position: relative;
-  transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease),
-    transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-
-.step.is-active {
-  border-color: color-mix(in srgb, var(--cyan), white 12%);
-  background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--cyan), transparent 82%),
-      color-mix(in srgb, var(--blue), transparent 88%)
-    ),
-    var(--bg-soft);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 34px rgba(2, 8, 18, 0.4);
-}
-
-.step__label {
-  display: inline-flex;
-  margin-bottom: 0.75rem;
-  padding: 0.18rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.78rem;
-  transition: color 0.22s var(--ease), border-color 0.22s var(--ease);
-}
-.step.is-active .step__label { color: var(--cyan); border-color: var(--cyan); }
-
-.step h3 { margin-bottom: 0.5rem; }
-.step p { color: var(--muted); font-size: 0.97rem; }
-
-.step__meta {
-  color: var(--cyan) !important;
-  font-weight: 600;
-  font-size: 0.88rem !important;
-  margin-bottom: 0.35rem;
-}
-
-/* ── 5. Démos ────────────────────────────────────────────────────────────── */
-/* Mosaïque plutôt que grille uniforme : les deux premiers secteurs passent en
-   grand format. Huit cartes de poids identique donnaient un catalogue, où
-   aucune réalisation ne ressortait ; la hiérarchie vient ici de la taille, pas
-   d'un traitement graphique à part. Le découpage 2 / 3 / 3 pave exactement la
-   grille de 6 colonnes, sans cellule vide à combler. */
-.demos { display: grid; gap: 1rem; }
-
-.demo { padding: 0; overflow: hidden; display: flex; transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease); }
-
-.demo__link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-/* 16/10 : c'est exactement le cadrage des fichiers sector-*.webp, qui montrent
-   un plein écran du site. Toute autre proportion recadrerait l'image et ferait
-   télécharger des pixels jamais affichés. */
-.demo__shot {
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-soft);
-}
-.demo--hero .demo__shot { aspect-ratio: 16 / 9; }
-.demo__shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  transition: transform 0.4s var(--ease);
-}
-
-.demo__body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 1.15rem 1.25rem 1.3rem;
-}
-
-.demo__head { display: flex; align-items: center; gap: 0.55rem; }
-
-.demo__sector {
-  display: block;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.08rem;
-  letter-spacing: -0.02em;
-}
-.demo--hero .demo__sector { font-size: clamp(1.18rem, 1.6vw, 1.42rem); letter-spacing: -0.03em; }
-
-/* La distinction démo / site client existe déjà dans le discours du site, elle
-   devient explicite sur chaque carte : une preuve vaut mieux qu'un exemple. */
-.demo__badge {
-  flex: none;
-  margin-left: auto;
-  padding: 0.14rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.63rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.demo__badge--client {
-  border-color: color-mix(in srgb, var(--green), transparent 55%);
-  color: var(--green);
-}
-
-.demo__pitch {
-  display: block;
-  margin-top: 0.4rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.demo--hero .demo__pitch { font-size: 1rem; max-width: 46ch; }
-
-.demo__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 0.9rem;
-  color: var(--cyan);
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-
-@media (hover: hover) {
-  .demo:hover {
-    transform: translateY(-4px);
-    border-color: var(--cyan);
-    box-shadow: 0 18px 44px rgba(70, 228, 255, 0.12);
-  }
-  .demo:hover .demo__shot img { transform: scale(1.03); }
-  .demo:hover .demo__cta .arrow { transform: translateX(3px); }
-}
-.demo:focus-within { border-color: var(--cyan); }
-.demo__cta .arrow { transition: transform 0.2s var(--ease); }
-
-/* ── 6. Tarifs : bento signature ─────────────────────────────────────────
-   L'offre 3 pages occupe les deux rangées à gauche. Les deux autres formats
-   restent visibles à droite ; sur téléphone, l'offre principale vient en
-   premier, sans carrousel ni formule cachée hors de l'écran. */
-.pricing-head { margin-bottom: var(--space-block); max-width: 45rem; }
-.pricing-head h2 { margin-top: 0.6rem; max-width: 26ch; }
-
-.pricing-bento {
   display: grid;
-  gap: 0.85rem;
-  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: 1.5rem;
+  border-radius: clamp(18px, 2vw, 26px);
+  transition: background-color 0.45s var(--ease), color 0.45s var(--ease),
+    translate 0.6s var(--ease-soft);
 }
+/* La tuile reste éteinte tant que la fusée n'est pas passée, puis s'allume dans
+   sa couleur. Sans script, elle est allumée d'emblée. */
+.js .step:not(.is-active) { --g-bg: #0f1d2c; --g-fg: var(--text); translate: 0 10px; }
 
-.pricing-offer {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 1.1rem;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--bg-soft), var(--text) 2%);
-}
-
-.pricing-offer__preview { min-width: 0; }
-.pricing-offer__preview img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 10px;
-}
-.pricing-offer h3 {
-  font-size: clamp(1.2rem, 2.3vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.pricing-offer__description {
-  margin-top: 0.45rem;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.5;
-  max-width: 38ch;
-}
-
-.pricing-offer__from {
-  margin-bottom: 0.25rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.pricing-offer__price {
+.step__fig {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3.5vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.08;
+  font-weight: 800;
   letter-spacing: -0.055em;
   white-space: nowrap;
 }
+.steps .step .step__fig { color: inherit; font-size: clamp(2.2rem, 4.1vw, 3.5rem); line-height: 1; }
+.step h3 { margin: clamp(1.6rem, 3vw, 2.75rem) 0 0.45rem; font-size: 1.22rem; }
+/* Encre héritée, et non --g-soft : la teinte calculée restait parfois celle de
+   la tuile éteinte au moment où elle s'allume. */
+.steps .step p { color: inherit; font-size: 0.97rem; line-height: 1.5; }
 
-.pricing-offer__cta {
+/* ── 6. Tarifs ───────────────────────────────────────────────────────────
+   Pendant du bento des projets (projets.css, dont on reprend l'en-tête, la
+   gouttière et le rayon) : pleine largeur, aplats de couleur, et le prix
+   traité comme une affiche. Les tuiles sont des conteneurs en largeur
+   seulement : leur hauteur suit le contenu, rien ne peut être rogné. */
+.pbento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1vw, 1.15rem);
+  padding-inline: var(--gutter);
+}
+
+.ptile {
+  --t-bg: var(--cyan);
+  --t-fg: #04121a;
+  position: relative;
+  grid-column: span 2;
+  min-width: 0;
+  container-type: inline-size;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 48px;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(1rem, 1.7vw, 2rem);
+  border-radius: var(--tile-radius);
+  background: var(--t-bg);
+  color: var(--t-fg);
+}
+.ptile--one { --t-bg: #2f55e8; --t-fg: #fff; }
+.ptile--five { --t-bg: var(--green); --t-fg: #04211c; }
+.ptile--time { --t-bg: #0f1d2c; --t-fg: var(--text); }
+.ptile--included { --t-bg: var(--text); --t-fg: #0b1622; }
+.ptile--custom { --t-bg: #b9ccff; --t-fg: #101d45; }
+
+.ptile h3 { font-size: clamp(1.45rem, 2.5vw, 3rem); line-height: 1; letter-spacing: -0.045em; }
+.ptile__desc { margin-top: 0.6em; max-width: 30ch; font-size: clamp(0.92rem, 1.1vw, 1.2rem); font-weight: 500; line-height: 1.4; }
+.ptile__from { font-size: clamp(0.88rem, 1.05vw, 1.15rem); font-weight: 500; line-height: 1.2; }
+.ptile__price {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  margin-left: -0.04em;
+}
+/* Même remède que le grand titre de /projets/ : à cette taille, le masque de
+   l'arrivée mot à mot rognerait les chiffres. */
+.ptile__price .word { padding: 0.08em 0.08em 0.12em 0.02em; margin: -0.08em -0.08em -0.12em -0.02em; }
+
+.ptile__photo { position: absolute; z-index: -1; }
+.ptile__photo img {
   width: 100%;
-  margin-top: auto;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--bg-soft), var(--text) 4%);
-  font-weight: 600;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease),
-    color 0.2s var(--ease);
-}
-.pricing-offer__cta .arrow { flex-shrink: 0; transition: transform 0.2s var(--ease); }
-
-.pricing-offer--featured {
-  gap: clamp(1.25rem, 2.5vw, 2rem);
-  padding: clamp(1.5rem, 3.3vw, 2.5rem);
-  border-color: color-mix(in srgb, var(--cyan) 52%, var(--border));
-  background: linear-gradient(145deg, #143240, #101b28 72%);
-}
-.pricing-offer--featured h3 { font-size: clamp(1.6rem, 3vw, 2rem); }
-.pricing-offer--featured .pricing-offer__price { font-size: clamp(3.5rem, 7vw, 5.5rem); }
-.pricing-offer--featured .pricing-offer__cta {
-  border-color: var(--cyan);
-  background: var(--cyan);
-  color: #04121a;
-  font-size: 1rem;
-  min-height: 52px;
+  height: auto;
+  border-radius: clamp(12px, 1.3vw, 22px);
+  box-shadow: 0 1.5rem 3.5rem -0.75rem rgba(4, 12, 22, 0.45);
+  transition: rotate 0.8s var(--ease-soft), scale 0.8s var(--ease-soft);
 }
 
-.pricing-offer__badge {
+/* Le lien couvre toute la tuile : on clique où l'on veut. */
+.ptile__go::after, .ptile__cta::after { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: var(--tile-radius); }
+.ptile :is(.ptile__go, .ptile__cta):focus-visible { outline: none; }
+.ptile :is(.ptile__go, .ptile__cta):focus-visible::after { outline: 3px solid var(--t-fg); outline-offset: -8px; }
+.ptile__go {
+  display: grid;
+  place-items: center;
+  align-self: flex-end;
+  width: clamp(44px, 3.7vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--t-fg);
+  color: var(--t-bg);
+}
+.ptile svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.5s var(--ease-soft); }
+.ptile__go svg { width: 46%; }
+.ptile__cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  align-self: flex-start;
-  padding: 0.35rem 0.65rem;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--bg-soft), var(--cyan) 7%);
-  color: var(--cyan);
-  font-size: 0.875rem;
-  font-weight: 500;
+  gap: 0.6rem;
+  min-height: 56px;
+  padding: 0.5rem 1.6rem;
+  border-radius: 999px;
+  background: var(--t-fg);
+  color: var(--t-bg);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  white-space: nowrap;
 }
-.pricing-offer__badge span { font-size: 1.15rem; line-height: 1; }
+.ptile__cta svg { width: 1.35rem; }
 
-.pricing-offer__investment { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1rem; }
-.pricing-offer__delivery { color: var(--muted); font-size: 0.875rem; }
-
-.pricing-offer__features { display: grid; gap: 0.75rem; list-style: none; }
-.pricing-offer__features li { display: flex; align-items: baseline; gap: 0.65rem; }
-.pricing-offer__features li::before { content: '✓'; color: var(--cyan); flex-shrink: 0; }
-
-.pricing-included {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.9rem 1.5rem;
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
+/* L'offre mise en avant : le prix occupe la tuile, la photo déborde. */
+.ptile--three h3 { font-size: clamp(1.7rem, 3.4vw, 4.2rem); }
+.ptile--three .ptile__cost { margin-top: clamp(1.1rem, 2vw, 2.4rem); }
+.ptile--three .ptile__price { margin-top: 0.04em; font-size: 33cqw; }
+.ptile__more { margin-top: 1.4rem; }
+.ptile__list { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; list-style: none; font-size: clamp(1rem, 1.2vw, 1.3rem); font-weight: 500; line-height: 1.35; }
+.ptile :is(.ptile__list, ul) li { display: flex; gap: 0.6em; }
+.ptile :is(.ptile__list, ul) li::before { content: '✓'; font-weight: 700; }
+.ptile--three .ptile__photo { position: relative; width: 104cqw; margin: 1.75rem 0 -9cqw 4cqw; }
+.ptile--three .ptile__photo img { rotate: -4deg; }
+.ptile__sticker {
+  position: absolute;
+  z-index: 2;
+  right: 5cqw;
+  bottom: 38cqw;
+  display: grid;
+  place-items: center;
+  width: clamp(5.6rem, 8.6vw, 10rem);
+  aspect-ratio: 1;
+  padding: 0.8em;
+  border-radius: 50%;
+  background: var(--t-fg);
+  color: var(--t-bg);
+  font-family: var(--font-heading);
+  font-size: clamp(0.85rem, 1.25vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: center;
+  rotate: 12deg;
+  transition: rotate 0.8s var(--ease-soft);
 }
-.pricing-included h3 { font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; letter-spacing: 0; }
-.pricing-included ul { display: flex; flex-wrap: wrap; gap: 0.6rem 1.35rem; list-style: none; }
-.pricing-included li { display: flex; align-items: baseline; gap: 0.45rem; color: var(--muted); font-size: 0.875rem; }
-.pricing-included li::before { content: '✓'; color: var(--cyan); }
 
-.pricing-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; margin-top: 1.25rem; }
-.pricing-footer .note { font-size: 0.8125rem; }
-.pricing-custom { display: inline-flex; align-items: center; gap: 0.5rem; padding-block: 0.6rem; border-bottom: 1px solid var(--border-strong); font-size: 0.875rem; }
+/* One Page et 5 pages+ : photo dans l'angle, prix posé au pied. */
+.ptile--small { min-height: clamp(255px, 68vw, 340px); }
+.ptile--small header { width: 47%; }
+.ptile--small .ptile__cost { margin-top: auto; padding-top: 1.25rem; }
+.ptile--small .ptile__price { margin-top: 0.08em; font-size: 22cqw; }
+.ptile--small .ptile__photo { top: -5cqw; right: -9cqw; width: 57cqw; }
+.ptile--small .ptile__photo img { rotate: 6deg; }
+.ptile--five .ptile__photo img { rotate: -5deg; }
+.ptile--small .ptile__go { position: absolute; right: clamp(0.8rem, 1.4vw, 1.6rem); bottom: clamp(0.8rem, 1.4vw, 1.6rem); }
+/* Le bouton est déjà positionné : son ::after se calerait sur lui. On étend
+   donc la zone cliquable bien au-delà, la tuile la rogne. */
+.ptile--small .ptile__go::after { inset: -200cqw; border-radius: 0; }
+
+.ptile--time, .ptile--custom { grid-column: span 1; justify-content: space-between; min-height: clamp(210px, 56vw, 300px); }
+.ptile--time h3 { font-size: clamp(1.05rem, 1.6vw, 1.9rem); line-height: 1.1; letter-spacing: -0.03em; }
+.ptile__big { display: block; margin: 0 0 0.12em -0.05em; color: var(--cyan); font-size: 47cqw; line-height: 0.85; letter-spacing: -0.075em; }
+.ptile--time .ptile__desc { color: var(--muted); }
+.ptile--custom h3 { font-size: min(clamp(1.55rem, 3.6vw, 4.4rem), 13.5cqw); line-height: 0.96; }
+
+/* order : sous 1000px, 48h et sur mesure se rangent côte à côte avant elle. */
+.ptile--included { order: 2; justify-content: space-between; gap: 1.5rem; }
+.ptile--included ul { list-style: none; font-family: var(--font-heading); font-size: clamp(1.02rem, 1.55vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+.ptile--included li { padding-block: 0.5em; border-top: 1.5px solid color-mix(in srgb, var(--t-fg), transparent 82%); }
+.ptile--included li:last-child { padding-bottom: 0; }
+
+.pricing-note { margin-top: 1.1rem; padding-inline: var(--gutter); color: var(--muted); font-size: 0.9rem; text-align: center; }
 
 @media (hover: hover) {
-  .pricing-offer__cta:hover { border-color: var(--cyan); background: color-mix(in srgb, var(--bg-soft), var(--cyan) 12%); }
-  .pricing-offer--featured .pricing-offer__cta:hover { background: color-mix(in srgb, var(--cyan), var(--text) 18%); color: #04121a; }
-  .pricing-offer__cta:hover .arrow { transform: translate(2px, -2px); }
-  .pricing-custom:hover { color: var(--cyan); border-color: var(--cyan); }
-}
-
-/* Tarifs mobiles : offre principale lisible, formats secondaires en cartes
-   horizontales pour rapprocher les trois choix. */
-@media (max-width: 767px) {
-  .pricing-bento { gap: 0.75rem; }
-  .pricing-offer,
-  .pricing-offer--featured { gap: 0.8rem; padding: 1rem; border-radius: 14px; }
-  .pricing-offer h3 { font-size: 1.1rem; }
-  .pricing-offer--featured h3 { font-size: 1.3rem; }
-  .pricing-offer__description { margin-top: 0.3rem; font-size: 0.875rem; }
-  .pricing-offer__preview img { aspect-ratio: 2.2; max-height: 200px; object-position: center; border-radius: 8px; }
-  .pricing-offer:not(.pricing-offer--featured) { display: grid; grid-template-columns: minmax(0, 1fr) clamp(84px, 24vw, 112px); }
-  .pricing-offer:not(.pricing-offer--featured) .pricing-offer__preview { grid-column: 2; grid-row: 1 / span 2; }
-  .pricing-offer:not(.pricing-offer--featured) .pricing-offer__preview img { aspect-ratio: 4 / 3; }
-  .pricing-offer:not(.pricing-offer--featured) header,
-  .pricing-offer:not(.pricing-offer--featured) > div { grid-column: 1; }
-  .pricing-offer:not(.pricing-offer--featured) header { grid-row: 1; }
-  .pricing-offer:not(.pricing-offer--featured) .pricing-offer__cta { grid-column: 1 / -1; }
-  .pricing-offer__badge { gap: 0.35rem; padding: 0.25rem 0.5rem; font-size: 0.75rem; }
-  .pricing-offer__badge span { font-size: 0.9rem; }
-  .pricing-offer__from { margin-bottom: 0.15rem; font-size: 0.75rem; }
-  .pricing-offer__price { font-size: 1.9rem; }
-  .pricing-offer--featured .pricing-offer__price { font-size: clamp(2.25rem, 9.2vw, 2.65rem); }
-  .pricing-offer__investment { gap: 0.35rem 0.75rem; }
-  .pricing-offer__delivery { font-size: 0.75rem; }
-  .pricing-offer__features { gap: 0.45rem; font-size: 0.875rem; line-height: 1.45; }
-  .pricing-offer__features li { gap: 0.45rem; }
-  .pricing-offer .pricing-offer__cta { min-height: 44px; padding: 0.6rem 0.85rem; font-size: 0.875rem; }
-  .pricing-included { gap: 0.6rem; margin-top: 1.1rem; padding-top: 1rem; }
-  .pricing-included ul { gap: 0.4rem 1rem; }
-  .pricing-included li { font-size: 0.8125rem; }
-  .pricing-footer { gap: 0.5rem; margin-top: 0.9rem; }
+  .ptile:hover .ptile__photo img { rotate: 0deg; scale: 1.06; }
+  .ptile:hover :is(.ptile__go, .ptile__cta) svg { rotate: 45deg; }
+  .ptile:hover .ptile__sticker { rotate: -10deg; }
 }
 
 @media (min-width: 640px) {
-  .pricing-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pricing-offer--featured { grid-column: 1 / -1; }
+  .pbento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ptile--three { grid-column: span 4; }
+  .ptile--small { min-height: clamp(270px, 38vw, 360px); }
+  .ptile--included { grid-column: span 4; }
+  .ptile--time, .ptile--custom { grid-column: span 2; min-height: clamp(230px, 32vw, 320px); }
+  .ptile__big { font-size: 38cqw; }
+
+  /* La grande tuile a la place : photo à droite du détail. */
+  .ptile--three .ptile__price { font-size: 31cqw; }
+  .ptile--three .ptile__more { width: 41cqw; margin-top: auto; padding-top: 1.75rem; }
+  .ptile--three .ptile__photo { position: absolute; right: -7cqw; bottom: -7cqw; width: 57cqw; margin: 0; }
+  .ptile__sticker { right: 5cqw; bottom: auto; top: 5cqw; }
 }
 
-@media (min-width: 768px) {
-  .pricing-bento { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 1rem; }
-  .pricing-offer:not(.pricing-offer--featured) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-    align-content: space-between;
-  }
-  .pricing-offer:not(.pricing-offer--featured) .pricing-offer__preview {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-  }
-  .pricing-offer:not(.pricing-offer--featured) header,
-  .pricing-offer:not(.pricing-offer--featured) > div { grid-column: 1; }
-  .pricing-offer:not(.pricing-offer--featured) .pricing-offer__cta { grid-column: 1 / -1; }
-  .pricing-offer--featured { grid-column: 1; grid-row: 1 / span 2; }
+@media (min-width: 1000px) {
+  .pbento { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(clamp(290px, 24vw, 560px), auto); }
+  .ptile--three { grid-column: span 7; grid-row: span 2; }
+  .ptile--small { grid-column: span 5; min-height: 0; }
+  .ptile--time { grid-column: span 3; min-height: 0; }
+  .ptile--included { grid-column: span 5; order: 0; }
+  .ptile--custom { grid-column: span 4; min-height: 0; }
+  .ptile__big { font-size: 50cqw; }
+  .ptile--three .ptile__photo { right: -9cqw; bottom: -5cqw; width: 63cqw; }
 }
 
 /* ── 7. Audit ────────────────────────────────────────────────────────────
@@ -1538,24 +1399,8 @@
    ne sert qu'aux accents, le bouton reprend le poids des autres CTA.       */
 .audit__panel {
   position: relative;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border-radius: clamp(20px, 3vw, 32px);
   overflow: hidden;
-}
-
-/* Voile vert diffus dans l'angle : la couleur signale le bloc sans passer par
-   un aplat criard. Borné par l'overflow de la carte. */
-.audit__panel::before {
-  content: '';
-  position: absolute;
-  top: -40%;
-  right: -10%;
-  width: 55%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--green), transparent 88%), transparent 68%);
-  pointer-events: none;
 }
 
 /* Le padding est porté par les zones et non par la carte : la bande d'action
@@ -1576,14 +1421,13 @@
 .audit__list li {
   position: relative;
   padding-left: 1.6rem;
-  color: var(--muted);
   font-size: 0.95rem;
 }
 .audit__list li::before {
   content: '✓';
   position: absolute;
   left: 0;
-  color: var(--green);
+  color: var(--g-fg);
   font-weight: 700;
 }
 
@@ -1597,10 +1441,14 @@
   display: grid;
   gap: 0.9rem;
   padding: 1.1rem 1.2rem 1.2rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--bg), transparent 20%);
-  box-shadow: 0 20px 46px rgba(2, 8, 18, 0.42);
+  /* Le rapport est une feuille sombre posée sur l'aplat : il reprend ses
+     propres encres, sinon il hériterait de celles de la tuile. */
+  --g-fg: var(--text);
+  --g-soft: var(--muted);
+  border-radius: 20px;
+  background: #1b1220;
+  color: var(--text);
+  rotate: 1.4deg;
 }
 
 .audit__sample-head {
@@ -1660,7 +1508,7 @@
 /* Mention explicite : ces repères illustrent un format, ils ne prétendent pas
    mesurer quoi que ce soit. */
 .audit__sample figcaption {
-  color: var(--muted);
+  color: var(--g-soft);
   font-size: 0.78rem;
   text-align: center;
 }
@@ -1671,14 +1519,13 @@
   display: grid;
   gap: 0.7rem;
   padding: clamp(1.15rem, 3vw, 1.6rem) clamp(1.5rem, 4vw, 2.75rem);
-  border-top: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg), transparent 30%);
+  background: color-mix(in srgb, var(--g-bg), var(--g-fg) 9%);
 }
 
 .audit__fields { display: grid; gap: 0.75rem; }
 
 .field { display: grid; gap: 0.4rem; }
-.field label { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.field label { font-size: 0.85rem; font-weight: 600; color: var(--g-fg); }
 
 .field input {
   width: 100%;
@@ -1686,23 +1533,28 @@
   padding: 0.7rem 0.9rem;
   /* 16px minimum : évite le zoom automatique iOS au focus. */
   font-size: 16px;
-  background: rgba(9, 16, 25, 0.55);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--g-fg);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 }
-.field input::placeholder { color: rgba(151, 168, 189, 0.6); }
+.field input::placeholder { color: color-mix(in srgb, var(--g-fg), transparent 38%); }
 .field input:focus {
   outline: none;
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green), transparent 86%);
+  background: #fff;
+  border-color: var(--g-fg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--g-fg), transparent 72%);
 }
 
-.audit__note { color: var(--muted); font-size: 0.8rem; }
+.audit__note { font-size: 0.8rem; }
+.audit .form-legal a,
+.audit .form-legal a:hover { color: var(--g-fg); }
 
-.form-status { font-size: 0.88rem; color: var(--green); text-align: center; }
+.form-status { font-size: 0.92rem; font-weight: 600; text-align: center; }
+.audit .form-status { color: var(--g-fg); }
 .form-status:empty { display: none; }
-.form-status.is-error { color: #ff9db1; }
 
 /* ── 8. Comparatif ───────────────────────────────────────────────────────── */
 .compare table { width: 100%; border-collapse: collapse; }
@@ -1744,67 +1596,26 @@
   font-size: 0.86rem;
   text-align: left;
 }
+/* Launch48 en aplat plein : une ligne par critère sur mobile, une colonne
+   entière sur grand écran. */
 .compare td.is-highlight {
-  color: var(--cyan);
-  font-weight: 600;
-}
-.compare td.is-highlight::before { color: var(--cyan); opacity: 0.8; }
-
-/* ── 9. FAQ ──────────────────────────────────────────────────────────────── */
-.faq { display: grid; gap: 0.75rem; }
-
-.faq__item { padding: 0; overflow: hidden; transition: border-color 0.2s var(--ease); }
-.faq__item.is-open { border-color: var(--cyan); }
-
-.faq__item h3 { font-size: inherit; letter-spacing: normal; }
-
-.faq__q {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 56px;
-  padding: 1rem 1.25rem;
-  background: transparent;
+  margin: 0.4rem -0.6rem -0.45rem;
+  padding: 0.6rem;
   border: 0;
-  cursor: pointer;
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-align: left;
-  transition: color 0.2s var(--ease);
-}
-.faq__item.is-open .faq__q { color: var(--cyan); }
-
-.faq__icon {
-  position: relative;
-  flex: 0 0 auto;
-  width: 16px;
-  height: 16px;
-}
-.faq__icon::before,
-.faq__icon::after {
-  content: '';
-  position: absolute;
-  inset: 50% 0 auto 0;
-  height: 2px;
+  border-radius: 12px;
   background: var(--cyan);
-  border-radius: 2px;
-  transition: transform 0.25s var(--ease);
+  color: #04121a;
+  font-weight: 700;
 }
-.faq__icon::after { transform: rotate(90deg); }
-.faq__item.is-open .faq__icon::after { transform: rotate(0); }
+.compare td.is-highlight::before { color: inherit; }
 
-.faq__a { padding: 0 1.25rem 1.15rem; }
-.faq__a p { color: var(--muted); font-size: 0.97rem; }
+/* Titre du hero : interligne ouvert pour loger l'étiquette « 48h ». */
+.hero h1.hero__title { line-height: 1.2; }
 
 /* ── 10. CTA final ───────────────────────────────────────────────────────
    Dernier bloc du site, donc dernière chance de convaincre : il doit avoir une
-   présence que du texte centré sur fond nu n'a pas. Trois éléments portent
-   l'effet, tous en CSS et sans image : une aurore lente, le chiffre 48h en
-   filigrane, et un liseré en dégradé.                                      */
+   présence que du texte centré sur fond nu n'a pas : un grand aplat bleu, une
+   aurore lente et le chiffre 48h en filigrane, tous en CSS et sans image.   */
 .final { position: relative; isolation: isolate; }
 
 /* Par défaut — mobile, ou animations limitées — rien de spécial : le panneau
@@ -1824,37 +1635,7 @@
   align-content: center;
   border-radius: clamp(20px, 3vw, 32px);
   padding: clamp(2.5rem, 6vw, 4.75rem) clamp(1.35rem, 5vw, 3.5rem);
-  background:
-    radial-gradient(
-      130% 100% at 50% 0%,
-      color-mix(in srgb, var(--blue), transparent 88%),
-      transparent 62%
-    ),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg-soft), transparent 15%), var(--bg-soft));
-}
-
-/* Liseré en dégradé. Une bordure ne peut pas recevoir de dégradé directement :
-   on peint le dégradé sur toute la boîte, puis le masque n'en conserve que
-   l'épaisseur du contour — la zone de contenu est exclue. */
-.final__panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    var(--cyan),
-    color-mix(in srgb, var(--blue), transparent 35%) 34%,
-    transparent 58%,
-    color-mix(in srgb, var(--green), transparent 45%)
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
+  background: #2f55e8;
 }
 
 /* Aurore : un dégradé conique flouté qui tourne très lentement. C'est ce
@@ -1867,11 +1648,11 @@
   background: conic-gradient(
     from 0deg,
     transparent 0%,
-    color-mix(in srgb, var(--cyan), transparent 80%) 12%,
+    color-mix(in srgb, var(--cyan), transparent 62%) 12%,
     transparent 32%,
-    color-mix(in srgb, var(--green), transparent 86%) 52%,
+    color-mix(in srgb, #5b2be0, transparent 45%) 52%,
     transparent 72%,
-    color-mix(in srgb, var(--blue), transparent 82%) 88%,
+    color-mix(in srgb, var(--blue), transparent 50%) 88%,
     transparent 100%
   );
   filter: blur(48px);
@@ -1897,11 +1678,9 @@
   line-height: 0.78;
   letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--cyan), transparent 88%);
-  text-stroke: 1px color-mix(in srgb, var(--cyan), transparent 88%);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  text-stroke: 1px rgba(255, 255, 255, 0.16);
 }
-
-.final__frame { display: none; }
 
 .final__inner { max-width: 48ch; margin-inline: auto; text-align: center; }
 
@@ -1921,7 +1700,8 @@
   font-size: 0.92rem;
 }
 .final__proof li { display: inline-flex; align-items: baseline; gap: 0.45rem; }
-.final__proof li::before { content: '✓'; color: var(--green); font-weight: 700; }
+.final__proof li::before { content: '✓'; color: var(--cyan); font-weight: 700; }
+.final :is(.lead, .final__proof) { color: rgba(255, 255, 255, 0.88); }
 
 /* La rotation est réservée au desktop : un dégradé conique flouté de cette
    taille est composité à chaque image, ça n'a pas sa place sur un téléphone.
@@ -1944,7 +1724,7 @@
    positionné en absolu dedans, voit ses quatre retraits fondre vers zéro.
 
    On anime les retraits et non une échelle : un scale déformerait le texte,
-   épaissirait le liseré d'un pixel et arrondirait les angles de travers. Et
+   arrondirait les angles de travers. Et
    comme le contenu garde sa propre largeur, il ne se remet jamais en page —
    seule la boîte du panneau change.
 
@@ -1966,12 +1746,7 @@
      formule qu'avant (1160 × 640 au repos, plein écran une fois ouvert), mais
      la boîte, elle, ne change plus jamais de taille : plus de mise en page, plus
      de flou de l'aurore à recalculer à chaque image. Sur Safari iOS, un
-     clip-path sur un calque composité est appliqué par le GPU, sans redessin.
-
-     Le liseré ne peut plus être un ::before collé aux bords du panneau : ces
-     bords sont ceux de l'écran. Il devient un cadre en dégradé posé derrière,
-     découpé à la même forme ; le panneau, découpé 1px plus court, en laisse
-     dépasser l'épaisseur exacte. */
+     clip-path sur un calque composité est appliqué par le GPU, sans redessin. */
   .final__box {
     position: absolute;
     inset: 0;
@@ -1985,41 +1760,14 @@
     --fr: calc(clamp(20px, 3vw, 32px) * var(--collapse));
   }
 
-  .final__frame {
-    display: block;
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      var(--cyan),
-      color-mix(in srgb, var(--blue), transparent 35%) 34%,
-      transparent 58%,
-      color-mix(in srgb, var(--green), transparent 45%)
-    );
-    clip-path: inset(var(--fy) var(--fx) round var(--fr));
-    -webkit-clip-path: inset(var(--fy) var(--fx) round var(--fr));
-    transform: translateZ(0);
-  }
-
   .final__panel {
     position: absolute;
     inset: 0;
     border-radius: 0;
-    /* Fond rendu opaque : le cadre en dégradé est peint dessous sur toute sa
-       surface, il ne doit transparaître que sur le liseré. */
-    background:
-      radial-gradient(
-        130% 100% at 50% 0%,
-        color-mix(in srgb, var(--blue), transparent 88%),
-        transparent 62%
-      ),
-      linear-gradient(180deg, color-mix(in srgb, var(--bg-soft), transparent 15%), var(--bg-soft)),
-      var(--bg);
-    clip-path: inset(calc(var(--fy) + 1px) calc(var(--fx) + 1px) round max(0px, var(--fr) - 1px));
-    -webkit-clip-path: inset(calc(var(--fy) + 1px) calc(var(--fx) + 1px) round max(0px, var(--fr) - 1px));
+    clip-path: inset(var(--fy) var(--fx) round var(--fr));
+    -webkit-clip-path: inset(var(--fy) var(--fx) round var(--fr));
     transform: translateZ(0);
   }
-  .final__panel::before { display: none; }
 
   /* Le contenu grandit un peu, en une seule transformation : sans reprise de
      mise en page, et le texte ne saute pas d'une ligne à l'autre. */
@@ -2063,20 +1811,6 @@
 /* ── Tablette ────────────────────────────────────────────────────────────── */
 @media (min-width: 640px) {
   .steps { grid-template-columns: repeat(3, 1fr); }
-  .demos { grid-template-columns: repeat(2, 1fr); }
-  .demo--hero { grid-column: 1 / -1; }
-
-}
-
-/* ── Réalisations : la mosaïque a son propre palier ──────────────────────
-   Elle ne démarre pas à 900px comme le reste du desktop : à cette largeur, les
-   trois colonnes de cartes secondaires ramènent les aperçus à ~275px et on ne
-   lit plus les sites. Entre 640 et 1000px on reste donc sur deux colonnes, avec
-   les cartes mises en avant sur toute la largeur. */
-@media (min-width: 1000px) {
-  .demos { grid-template-columns: repeat(6, 1fr); gap: 1.1rem; }
-  .demo { grid-column: span 2; }
-  .demo--hero { grid-column: span 3; }
 }
 
 /* ── Desktop ─────────────────────────────────────────────────────────────── */
@@ -2108,12 +1842,8 @@
 
 
   /* Desktop : le tableau redevient un vrai tableau. */
-  .compare {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--surface);
-  }
+  .compare { padding-block: 0.9rem; }
+  .compare table { border-collapse: separate; border-spacing: 0; }
   .compare thead { display: table-header-group; }
   .compare tbody { display: table-row-group; }
   .compare tr { display: table-row; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
@@ -2127,12 +1857,29 @@
     color: var(--muted);
     border-bottom: 1px solid var(--border);
   }
+  .compare .is-highlight { position: relative; isolation: isolate; padding-inline: 1.75rem; }
   .compare thead th.is-highlight {
-    color: var(--cyan);
-    background: rgba(70, 228, 255, 0.07);
-    border-left: 1px solid var(--cyan);
-    border-right: 1px solid var(--cyan);
-    border-top: 1px solid var(--cyan);
+    border-color: rgba(4, 18, 26, 0.16);
+    border-radius: 26px 26px 0 0;
+    background: var(--cyan);
+    color: #04121a;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  /* La colonne dépasse du tableau en haut et en bas. */
+  .compare thead th.is-highlight::before,
+  .compare tbody tr:last-child td.is-highlight::before {
+    content: '';
+    position: absolute;
+    inset: -0.9rem 0 50%;
+    z-index: -1;
+    border-radius: 26px 26px 0 0;
+    background: var(--cyan);
+  }
+  .compare tbody tr:last-child td.is-highlight::before {
+    inset: 50% 0 -0.9rem;
+    border-radius: 0 0 26px 26px;
   }
   .compare tbody th {
     width: 20%;
@@ -2151,15 +1898,17 @@
   }
   .compare tbody td::before { content: none; }
   .compare tbody td.is-highlight {
-    background: rgba(70, 228, 255, 0.07);
-    border-left: 1px solid var(--cyan);
-    border-right: 1px solid var(--cyan);
+    margin: 0;
+    padding: 1.05rem 1.75rem;
+    border-bottom: 1px solid rgba(4, 18, 26, 0.16);
+    border-radius: 0;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
   }
-  .compare tbody tr:last-child td.is-highlight { border-bottom: 1px solid var(--cyan); }
-  .compare tbody tr:last-child th,
-  .compare tbody tr:last-child td { border-bottom: 0; }
-  .compare tbody tr:last-child td.is-highlight { border-bottom: 1px solid var(--cyan); }
-
+  .compare tbody tr:last-child :is(th, td) { border-bottom: 0; }
+  /* Même arrondi que le débord posé dessous, sinon ses angles pointent. */
+  .compare tbody tr:last-child td.is-highlight { border-radius: 0 0 26px 26px; }
 
   .audit__top {
     grid-template-columns: 1.05fr 0.95fr;
@@ -2176,8 +1925,6 @@
   }
   .audit__fields .btn { white-space: nowrap; }
 
-  .faq__q { font-size: 1.08rem; padding: 1.15rem 1.5rem; }
-  .faq__a { padding: 0 1.5rem 1.35rem; }
 }
 
 /* ── Économie d'effets sur petit écran ───────────────────────────────────── */
@@ -2293,60 +2040,9 @@
 /* ═══ Version mobile ══════════════════════════════════════════════════════
    Les longues grilles deviennent des carrousels à aimantation : on garde
    tout le contenu accessible sans transformer la page en couloir sans fin. */
-.swipe-hint { display: none; }
-
 @media (max-width: 767px) {
   .marquee { --band-h: 44px; }
   .marquee__group { font-size: 0.8125rem; }
-  .swipe-hint {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 0.7rem;
-    color: var(--muted);
-    font-size: 0.78rem;
-  }
-  .swipe-hint span { color: var(--cyan); }
-
-  /* La carte suivante reste visible ; le plafond évite les grandes cartes
-     lorsque le téléphone passe en paysage. */
-  .demos {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: min(78%, 320px);
-    grid-template-columns: none;
-    gap: 0.75rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1rem;
-    padding-inline: 1rem;
-    padding-bottom: 0.35rem;
-    /* Pleine largeur d'écran, on annule la gouttière du conteneur. */
-    margin-inline: calc(50% - 50vw);
-    scrollbar-width: none;
-  }
-  .demos::-webkit-scrollbar { display: none; }
-
-  .demo { scroll-snap-align: start; }
-  /* En carrousel, toutes les cartes ont la largeur d'une diapo : on annule
-     l'agrandissement des cartes mises en avant, sinon elles débordent. */
-  .demo--hero { grid-column: auto; }
-  .demo__body { padding: 0.85rem; }
-  .demo__head { flex-wrap: wrap; gap: 0.35rem 0.5rem; }
-  .demo__sector, .demo--hero .demo__sector { min-width: 0; font-size: 1rem; line-height: 1.3; }
-  .demo__badge { margin-left: 0; }
-  .demo__pitch, .demo--hero .demo__pitch { font-size: 0.875rem; line-height: 1.5; }
-  .demo__cta { padding-top: 0.65rem; font-size: 0.8125rem; }
-
-  /* Dans un carrousel, l'apparition au scroll n'a pas de sens : les cartes
-     hors écran horizontal ne croiseraient jamais le viewport. */
-  .js .demos [data-reveal] {
-    opacity: 1;
-    transform: none;
-    scale: 1;
-  }
-
   /* ── Densité : sur mobile, chaque respiration coûte un demi-écran ─────── */
 
   /* Étapes : cartes resserrées, la barre de progression suffit à rythmer. */
@@ -2355,11 +2051,10 @@
   .process .section__head { margin-bottom: 0.85rem; }
   .process-progress { --rocket-size: 2rem; height: 6px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; margin-top: 0.65rem; }
-  .step { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; gap: 0.45rem 0.6rem; padding: 0.85rem 0.9rem; }
-  .step h3 { margin: 0; font-size: 0.95rem; }
-  .step p { grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.5; }
-  .step .step__meta { margin: 0; font-size: 0.8125rem !important; }
-  .step__label { margin: 0; padding: 0.15rem 0.45rem; font-size: 0.7rem; }
+  .step { padding: 1rem 1.05rem 1.1rem; }
+  .step h3 { margin: 0.7rem 0 0.25rem; font-size: 1.05rem; }
+  .steps .step p { font-size: 0.875rem; }
+  .steps .step .step__fig { font-size: 1.9rem; }
 
   /* Comparatif : blocs plus compacts, c'est un tableau de lecture rapide. */
   .compare tr { padding: 0.75rem 0.875rem; margin-bottom: 0.6rem; }
@@ -2368,10 +2063,6 @@
   .compare td::before { flex-shrink: 0; font-size: 0.75rem; }
 
   /* FAQ et audit : mêmes cibles tactiles, moins de vide. */
-  .faq { gap: 0.5rem; }
-  .faq__q { min-height: 48px; gap: 0.75rem; padding: 0.75rem 0.875rem; font-size: 0.875rem; line-height: 1.45; touch-action: manipulation; }
-  .faq__a { padding: 0 0.875rem 0.875rem; }
-  .faq__a p { font-size: 0.875rem; line-height: 1.55; }
   .audit__top { padding: 1rem; gap: 1rem; }
   .audit__pitch { gap: 0.6rem; }
   .audit__list { gap: 0.4rem; margin-top: 0.1rem; }
@@ -2723,15 +2414,6 @@
 
 .vision h2 {
   font-size: clamp(1.9rem, 8vw, 3.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-}
-.vision h2 em {
-  font-style: normal;
-  background: linear-gradient(90deg, var(--cyan), var(--green));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .vision__lead {
@@ -2860,8 +2542,7 @@
 .local__ask-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 
 .local__body { position: relative; display: grid; gap: 1.75rem; padding: 1.5rem 1.25rem 1.75rem; }
-.local h2 { font-size: clamp(1.9rem, 7vw, 3.1rem); line-height: 1.04; letter-spacing: -0.04em; }
-.local h2 em { font-style: normal; background: linear-gradient(90deg, var(--cyan), var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.local h2 { font-size: clamp(1.9rem, 7vw, 3.1rem); }
 .local__lead { margin: 0.9rem 0 1.4rem; max-width: 46ch; color: var(--muted); line-height: 1.55; }
 .local__punch { margin: 1rem 0 1.4rem; font-family: var(--font-heading); font-weight: 700; }
 
@@ -2901,9 +2582,8 @@
 
 /* Bloc du haut : texte seul, centré sous le bandeau. */
 .local__body { justify-items: center; text-align: center; }
-.local__text { max-width: 40rem; }
+.local__text { max-width: 46rem; }
 .local__lead { margin-inline: auto; }
-.local h2 em { display: inline; }
 
 /* Les grands encarts suivent la même échelle que les cartes sur mobile. */
 @media (max-width: 767px) {

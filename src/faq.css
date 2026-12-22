@@ -1,0 +1,72 @@
+/* ── FAQ, partagée par la home et la page Tarifs ─────────────────────────── */
+.faq { display: grid; gap: 0.75rem; }
+
+.faq__item {
+  padding: 0;
+  overflow: hidden;
+  border-color: transparent;
+  background: #0f1d2c;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+/* La question ouverte devient une feuille claire : on sait où l'on lit. */
+.faq__item.is-open { background: var(--text); color: #0b1622; }
+.faq__item.is-open .faq__a p { color: #33445a; }
+
+.faq__item h3 { font-size: inherit; letter-spacing: normal; }
+
+.faq__q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.faq__icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(70, 228, 255, 0.13);
+  color: var(--cyan);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.faq__item.is-open .faq__icon { background: #0b1622; color: var(--text); }
+.faq__icon::before,
+.faq__icon::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 10px auto;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.25s var(--ease);
+}
+.faq__icon::after { transform: rotate(90deg); }
+.faq__item.is-open .faq__icon::after { transform: rotate(0); }
+
+.faq__a { padding: 0 1.25rem 1.15rem; }
+.faq__a p { color: var(--muted); font-size: 0.97rem; }
+
+@media (min-width: 768px) {
+  .faq__q { font-size: 1.08rem; padding: 1.15rem 1.5rem; }
+  .faq__a { padding: 0 1.5rem 1.35rem; }
+}
+
+@media (max-width: 767px) {
+  .faq { gap: 0.5rem; }
+  .faq__q { min-height: 48px; gap: 0.75rem; padding: 0.75rem 0.875rem; font-size: 0.875rem; line-height: 1.45; touch-action: manipulation; }
+  .faq__a { padding: 0 0.875rem 0.875rem; }
+  .faq__a p { font-size: 0.875rem; line-height: 1.55; }
+}

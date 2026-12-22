@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script>
+      // Même garde-fou que la home : si le module ne démarre pas, tout redevient visible.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        if (!document.documentElement.dataset.pageReady) {
+          document.documentElement.classList.remove('js');
+        }
+      }, 2500);
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-fusee.svg" />
+    <title>Tarifs : site internet dès 590 € | Launch48</title>
+    <meta name="description" content="One Page dès 590 €, 3 pages dès 990 €, 5 pages et plus dès 1 290 €. Réservation, paiement, boutique, langues : composez votre site et demandez votre devis." />
+    <link rel="canonical" href="https://launch48.fr/tarifs/" />
+    <meta property="og:title" content="Tarifs : site internet dès 590 € | Launch48" />
+    <meta property="og:description" content="Trois formules, et tout ce qu'on peut y ajouter. Composez votre site, le prix final est fixé avant de commencer." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://launch48.fr/tarifs/" />
+    <meta property="og:image" content="/opengraph.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/opengraph.jpg" />
+    <meta name="theme-color" content="#091019" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <!-- gabarit:header -->
+
+    <main id="main">
+      <section class="phero" aria-labelledby="tarifs-title">
+        <h1 class="phrase" id="tarifs-title"><!-- gabarit:titretarifs --></h1>
+        <p class="lead" data-reveal>Choisissez un format, ajoutez ce qu'il vous faut. Le prix final est fixé avant de commencer.</p>
+      </section>
+
+      <!-- Simple formulaire GET : forfait et options cochées arrivent dans
+           l'adresse de /devis/, avec ou sans JavaScript. -->
+      <form class="builder" action="/devis/" method="get">
+        <fieldset class="builder__formulas" id="formules">
+          <legend class="sr-only">Votre formule</legend>
+          <div class="formulas">
+            <!-- gabarit:formules -->
+          </div>
+        </fieldset>
+
+        <section class="always" aria-labelledby="always-title">
+          <h2 id="always-title">Compris dans les trois</h2>
+          <ul>
+            <li>Un design adapté à votre métier</li>
+            <li>Un site pensé pour le téléphone</li>
+            <li>Le référencement Google de base</li>
+            <li>Un formulaire de contact</li>
+          </ul>
+        </section>
+
+        <section class="options" id="options" aria-labelledby="options-title">
+          <header class="projects__head">
+            <h2 id="options-title" data-reveal-words>Tout ce qu'on<br />peut ajouter.</h2>
+            <p class="lead" data-reveal>Cochez ce qui vous tente. On chiffre chaque option sur votre devis, vous gardez ce que vous voulez.</p>
+          </header>
+          <div class="ogrid">
+            <!-- gabarit:options -->
+            <div class="idea" data-reveal>
+              <div>
+                <h3>Une autre idée&nbsp;?</h3>
+                <p>Racontez-la-nous. Si c'est faisable, on vous dit comment et à quel prix. Sinon, on vous le dit aussi.</p>
+              </div>
+              <a class="btn btn--ghost" href="/devis/?forfait=sur-mesure">Parler de mon idée <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="sum">
+          <p aria-live="polite"><b data-sum-what>Site 3 pages</b><span data-sum-price>dès 990&nbsp;€</span></p>
+          <button type="submit">Mon devis</button>
+        </div>
+      </form>
+
+      <section class="after" aria-labelledby="after-title">
+        <header class="projects__head">
+          <h2 id="after-title" data-reveal-words>Et une fois en ligne&nbsp;?</h2>
+        </header>
+        <ol>
+          <li data-reveal>
+            <h3>2 séries d'ajustements</h3>
+            <p>Vous relisez, vous demandez, on corrige. C'est inclus.</p>
+          </li>
+          <li data-reveal>
+            <h3>30 jours de garantie</h3>
+            <p>Quelque chose ne marche pas comme prévu au devis&nbsp;? On répare sans frais.</p>
+          </li>
+          <li data-reveal>
+            <h3>Zéro technique</h3>
+            <p>Domaine, hébergement, mises à jour&nbsp;: on s'en occupe, vous ne touchez jamais au code. L'hébergement est facturé en plus du site.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="tfaq" id="faq" aria-labelledby="faq-title">
+        <div class="container narrow">
+          <header class="section__head">
+            <h2 id="faq-title" data-reveal-words>Les questions d'argent, sans détour.</h2>
+          </header>
+          <div class="faq">
+            <div class="faq__item card">
+              <h3>
+                <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+                  Pourquoi «&nbsp;à partir de&nbsp;»&nbsp;?
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1" hidden>
+                <p>Parce que le prix dépend de ce que vous ajoutez. Le montant définitif est écrit sur votre devis, avant de commencer. Ensuite, il ne bouge plus.</p>
+              </div>
+            </div>
+            <div class="faq__item card">
+              <h3>
+                <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+                  L'hébergement est-il compris&nbsp;?
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+                <p>Non, il s'ajoute au prix du site. Son montant est écrit sur votre devis, vous le connaissez avant de vous décider.</p>
+              </div>
+            </div>
+            <div class="faq__item card">
+              <h3>
+                <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+                  Comment sont chiffrées les options&nbsp;?
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+                <p>Une par une, sur le devis. Vous voyez ce que coûte chaque option et vous gardez celles qui valent le coup.</p>
+              </div>
+            </div>
+            <div class="faq__item card">
+              <h3>
+                <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+                  Le site est-il toujours livré en 48h&nbsp;?
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+                <p>48h, c'est le délai de nos sites vitrines, dès qu'on a vos éléments. Avec des options, le délai exact est écrit sur votre devis.</p>
+              </div>
+            </div>
+            <div class="faq__item card">
+              <h3>
+                <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+                  Les prix sont-ils hors taxes&nbsp;?
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+                <p>La TVA ne s'applique pas à nos prestations (article 293&nbsp;B du CGI). Il n'y a donc pas de taxe à ajouter au prix affiché.</p>
+              </div>
+            </div>
+            <div class="faq__item card">
+              <h3>
+                <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+                  Quand est-ce que je paie&nbsp;?
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
+                <p>L'acompte et le solde sont précisés sur le devis. Rien n'est dû avant votre accord écrit.</p>
+              </div>
+            </div>
+            <div class="faq__item card">
+              <h3>
+                <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
+                  Je peux commencer petit et ajouter des options plus tard&nbsp;?
+                  <span class="faq__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden>
+                <p>Oui. Dites-nous ce qui vous manque, on vous fait un devis pour cet ajout seulement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pend" aria-labelledby="pend-title">
+        <a class="pend__link" href="/devis/">
+          <h2 id="pend-title">On chiffre le vôtre&nbsp;?</h2>
+          <span class="panel__cta">Demander mon devis<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg></span>
+        </a>
+      </section>
+    </main>
+
+    <!-- gabarit:footer -->
+    <script type="module" src="/src/tarifs.js"></script>
+  </body>
+</html>

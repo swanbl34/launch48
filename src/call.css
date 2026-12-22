@@ -14,7 +14,6 @@
   padding-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
 }
 .booking-section { padding-top: 0; }
-.booking-hero h1 { max-width: 20ch; }
 .booking-hero .lead { margin-top: 1.1rem; max-width: 56ch; }
 
 .booking-hero__points {
@@ -61,14 +60,6 @@
   justify-content: space-between;
   gap: 1rem 2rem;
   padding: 1.15rem clamp(1.1rem, 3vw, 1.6rem);
-  border-bottom: 1px solid var(--border);
-  /* Un souffle cyan depuis l'angle : le bandeau sombre fait la transition
-     entre le fond de page et le panneau clair du widget, en dessous. */
-  background: linear-gradient(
-    112deg,
-    color-mix(in srgb, var(--cyan), transparent 90%),
-    transparent 58%
-  );
 }
 
 .booking__intro h2 {
@@ -77,7 +68,6 @@
 }
 .booking__intro p {
   margin-top: 0.35rem;
-  color: var(--muted);
   font-size: 0.92rem;
 }
 
@@ -89,11 +79,8 @@
 }
 .booking__meta li { display: grid; gap: 0.12rem; }
 .booking__meta span {
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  color: var(--g-soft);
+  font-size: 0.82rem;
 }
 .booking__meta b {
   font-family: var(--font-heading);
@@ -134,6 +121,7 @@
   color: #4a5a6e;
   font-size: 0.95rem;
 }
+.booking__loading[hidden] { display: none; }
 .booking__loading.is-stalled { color: #1f2937; }
 .booking__loading a { color: #0b6cbf; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -170,7 +158,7 @@
   padding: 0.7rem 1.3rem;
   border: 0;
   border-radius: 999px;
-  background: #0b6cbf;
+  background: #2f55e8;
   color: #fff;
   font-family: var(--font-heading);
   font-size: 0.92rem;
@@ -178,7 +166,7 @@
   cursor: pointer;
   transition: background-color 0.18s ease;
 }
-.booking__consent-btn:hover { background: #085595; }
+.booking__consent-btn:hover { background: #2445c4; }
 .booking__consent-btn:focus-visible { outline: 2px solid #0b6cbf; outline-offset: 3px; }
 .booking__consent-alt { margin: 0.15rem 0 0; color: #6b7a8d; font-size: 0.82rem; }
 .booking__consent-alt a { color: #0b6cbf; text-decoration: underline; text-underline-offset: 3px; }
@@ -202,21 +190,22 @@
   gap: 1rem;
   counter-reset: none;
 }
-.booking-step { display: grid; gap: 0.5rem; align-content: start; }
-.booking-step__n {
+.booking-step {
   display: grid;
-  place-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  border: 1px solid color-mix(in srgb, var(--cyan), transparent 55%);
-  border-radius: 50%;
-  color: var(--cyan);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.9rem;
+  gap: 0.45rem;
+  align-content: start;
+  padding: 1.4rem;
+  border-radius: clamp(18px, 2vw, 26px);
 }
-.booking-step h3 { font-size: 1.05rem; }
-.booking-step p { color: var(--muted); font-size: 0.94rem; }
+.booking-step__n {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.booking-step h3 { margin-top: clamp(1rem, 2.4vw, 2rem); font-size: 1.15rem; }
+.booking-step p { font-size: 0.94rem; line-height: 1.5; }
 
 /* ── 4. Ce que vous en retirez ───────────────────────────────────────────── */
 .booking-outcome { display: grid; gap: 1rem; }
@@ -237,7 +226,6 @@
 .booking-checklist li::before {
   content: '✓';
   flex: none;
-  color: var(--green);
   font-weight: 700;
 }
 
@@ -246,10 +234,8 @@
   align-content: start;
   gap: 0.8rem;
   padding: clamp(1.35rem, 3vw, 2rem);
-  background: var(--surface-2);
 }
-.booking-outcome__aside p { color: var(--muted); }
-.booking-outcome__sign {
+.booking-outcome__aside .booking-outcome__sign {
   color: var(--text);
   font-family: var(--font-heading);
   font-weight: 700;
@@ -262,10 +248,11 @@
   display: grid;
   justify-items: center;
   gap: 0.7rem;
+  padding: clamp(2.25rem, 6vw, 4.5rem) 1.25rem;
+  border-radius: clamp(20px, 3vw, 32px);
   text-align: center;
 }
-.booking-final__inner h2 { max-width: 24ch; }
-.booking-final__inner p { color: var(--muted); }
+.booking-final__inner h2 { font-size: clamp(1.7rem, 5vw, 3rem); }
 .booking-final__inner .btn { margin-top: 0.9rem; }
 
 /* ── Tablette ────────────────────────────────────────────────────────────── */
@@ -302,7 +289,6 @@
   .booking-hero__actions .btn { display: none; }
   .booking-hero__actions { margin-top: 1.25rem; }
 
-  .booking-hero h1 { max-width: none; }
   .booking__bar { align-items: flex-start; }
   .booking__meta { gap: 0.5rem 1.1rem; }
   /* Le widget bascule en colonne unique sous ~600px : il lui faut alors près

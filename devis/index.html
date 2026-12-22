@@ -37,14 +37,10 @@
       <section class="section quote-top">
         <div class="quote-flow">
           <header class="quote-head">
-            <p class="quote-badge" data-reveal>
-              <span class="quote-badge__dot" aria-hidden="true"></span>
-              Appel de 30 min · en visio · sans engagement
-            </p>
-            <h1 data-reveal-words>Lançons votre site.</h1>
+            <h1 class="phrase">Racontez-nous <span class="phrase__keep"><span class="phrase__tag tone-sun" style="--n: 0">votre site</span>,</span> on en parle <span class="phrase__keep"><span class="phrase__tag tone-cyan" style="--n: 1">30&nbsp;min en visio</span>.</span></h1>
             <p class="lead" data-reveal>
-              Deux étapes : vous décrivez votre projet, puis vous choisissez votre créneau.
-              Les tarifs sont déjà affichés, l'appel sert à cadrer, pas à négocier.
+              Vous décrivez votre projet, puis vous choisissez votre créneau. Sans engagement :
+              les tarifs sont déjà affichés, l'appel sert à cadrer, pas à négocier.
             </p>
           </header>
 
@@ -110,6 +106,12 @@
                   <span>Je ne sais pas encore</span>
                 </label>
               </div>
+            </fieldset>
+
+            <!-- Rempli par devis.js quand on arrive de /tarifs/ avec des options. -->
+            <fieldset class="quote-field" data-options hidden>
+              <legend>Vos options</legend>
+              <div class="chips"></div>
             </fieldset>
 
             <div class="quote-field quote-field--pair">
@@ -195,7 +197,7 @@
                chargé qu'en arrivant ici, pas pour tous les visiteurs de la
                page. -->
           <section class="quote-slot" data-step="2" hidden aria-labelledby="slot-title">
-            <header class="quote-slot__head">
+            <header class="quote-slot__head tint tone-cyan">
               <div>
                 <h2 id="slot-title">Choisissez votre créneau</h2>
                 <p data-slot-intro>Vos réponses sont bien arrivées. Reste à fixer l'appel.</p>

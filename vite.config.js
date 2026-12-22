@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
-import prerenderVerticals from './vite-plugin-prerender.js';
+import projectsPlugin from './vite-plugin-projects.js';
 
 /* Les en-têtes de sécurité vivent dans vercel.json, donc ils ne s'appliquent
    qu'en production. On les relit ici pour les rejouer en dev : sans ça, une
@@ -30,9 +30,8 @@ const productionHeaders = () => {
 };
 
 export default defineConfig({
-  /* Écrit le contenu de /offres/ et des 8 pages sectorielles dans le HTML au
-     moment du build, au lieu de le laisser construire par le navigateur. */
-  plugins: [prerenderVerticals()],
+  /* Écrit la barre, le bento, /projets/ et /tarifs/ depuis src/*.js. */
+  plugins: [projectsPlugin()],
 
   server: {
     headers: productionHeaders(),
@@ -54,15 +53,8 @@ export default defineConfig({
         blogLancerBlogStackRentable: resolve(__dirname, 'blog/lancer-blog-2026-stack-rentable/index.html'),
         blogRestaurantConversion: resolve(__dirname, 'blog/site-internet-restaurant-sections-conversion/index.html'),
         partenaires: resolve(__dirname, 'partenaires/index.html'),
-        offres: resolve(__dirname, 'offres/index.html'),
-        siteEvenementiel: resolve(__dirname, 'site-evenementiel/index.html'),
-        siteConsultant: resolve(__dirname, 'site-consultant/index.html'),
-        siteLancementMarque: resolve(__dirname, 'site-lancement-marque/index.html'),
-        siteRestaurant: resolve(__dirname, 'site-restaurant/index.html'),
-        siteArtiste: resolve(__dirname, 'site-artiste/index.html'),
-        siteMediaPodcast: resolve(__dirname, 'site-media-podcast/index.html'),
-        siteAssociation: resolve(__dirname, 'site-association/index.html'),
-        siteImmobilierLocation: resolve(__dirname, 'site-immobilier-location/index.html'),
+        projets: resolve(__dirname, 'projets/index.html'),
+        tarifs: resolve(__dirname, 'tarifs/index.html'),
         mentionsLegales: resolve(__dirname, 'mentions-legales.html'),
         politiqueConfidentialite: resolve(__dirname, 'politique-confidentialite.html'),
         cgv: resolve(__dirname, 'cgv.html')

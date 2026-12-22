@@ -1,5 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/offres{/}?",
+      "destination": "/tarifs/",
+      "permanent": true
+    },
+    {
+      "source": "/:old(site-artiste|site-association|site-consultant|site-evenementiel|site-immobilier-location|site-lancement-marque|site-media-podcast|site-restaurant){/}?",
+      "destination": "/projets/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

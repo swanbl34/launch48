@@ -2,6 +2,7 @@ import './shell.css';
 import './devis.css';
 import { initShell, mountShell } from './shell.js';
 import { initConsent } from './consent.js';
+import { OPTION_GROUPS } from './offers.js';
 
 /* Bannière de consentement : aucune requête vers Google avant un accord. */
 initConsent();
@@ -26,6 +27,18 @@ if (form && slot) {
   if (forfait) {
     const target = form.querySelector(`input[name="forfait"][value="${CSS.escape(forfait)}"]`);
     if (target) target.checked = true;
+  }
+
+  /* Options cochées sur /tarifs/ : ?options=reservation,langues. On ne reprend
+     que des identifiants connus, et on peut encore en décocher ici. */
+  const wanted = new URLSearchParams(window.location.search).getAll('options').join(',').split(',');
+  const chosen = OPTION_GROUPS.flatMap((group) => group.options).filter(({ id }) => wanted.includes(id));
+  const optionsField = form.querySelector('[data-options]');
+  if (chosen.length && optionsField) {
+    optionsField.querySelector('.chips').innerHTML = chosen
+      .map(({ name }) => `<label class="chip"><input type="checkbox" name="options" value="${name}" checked /><span>${name}</span></label>`)
+      .join('');
+    optionsField.hidden = false;
   }
 
   const setStep = (step) => {

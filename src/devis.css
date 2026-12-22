@@ -17,7 +17,7 @@
 .quote-flow { width: min(100% - 2rem, 880px); margin-inline: auto; }
 
 .quote-head { text-align: center; margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
-.quote-head h1 { font-size: clamp(2rem, 6vw, 3.1rem); }
+.quote-head h1.phrase { margin-inline: auto; font-size: clamp(1.5rem, 5.4vw, 3.2rem); }
 .quote-head .lead { margin-top: 1rem; margin-inline: auto; max-width: 52ch; }
 
 /* ── Fil des deux étapes ─────────────────────────────────────────────────── */
@@ -62,52 +62,19 @@
     color 0.25s var(--ease);
 }
 .stepper__item.is-current { color: var(--text); }
-.stepper__item.is-current .stepper__n { border-color: var(--cyan); color: var(--cyan); }
+.stepper__item.is-current .stepper__n { border-color: var(--cyan); background: var(--cyan); color: #04121a; }
 .stepper__item.is-done .stepper__n {
   border-color: var(--green);
-  background: color-mix(in srgb, var(--green), transparent 85%);
-  color: var(--green);
+  background: var(--green);
+  color: #04211c;
 }
 .stepper__item.is-current + .stepper__item::before,
 .stepper__item.is-done + .stepper__item::before { background: var(--cyan); }
 
-/* ── Bandeau de disponibilité ───────────────────────────────────────────── */
-.quote-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1.1rem;
-  padding: 0.34rem 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--green), transparent 60%);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--green), transparent 92%);
-  color: var(--green);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.quote-badge__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  /* Pulsation lente, purement décorative. Le libellé du bandeau reste factuel
-     — durée, format, engagement — et ne prétend rien sur les disponibilités
-     du moment, qui ne sont pas mesurées ici. */
-  animation: quote-pulse 2.4s var(--ease) infinite;
-}
-@keyframes quote-pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--green), transparent 40%); }
-  50% { opacity: 0.65; box-shadow: 0 0 0 5px color-mix(in srgb, var(--green), transparent 100%); }
-}
-
 /* ── Formulaire ─────────────────────────────────────────────────────────── */
 .quote-form {
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) + 4px);
-  background: var(--surface);
-  box-shadow: 0 26px 70px rgba(2, 8, 18, 0.45);
+  border-radius: clamp(20px, 3vw, 32px);
+  background: #0f1d2c;
 }
 
 /* [hidden] vient d'une règle de la feuille par défaut du navigateur, avec une
@@ -206,10 +173,11 @@
 
 .chip input:checked + span {
   border-color: var(--cyan);
-  background: color-mix(in srgb, var(--cyan), transparent 88%);
-  color: var(--text);
+  background: var(--cyan);
+  color: #04121a;
+  font-weight: 700;
 }
-.chip input:checked + span b { color: var(--cyan); }
+.chip input:checked + span b { color: inherit; }
 .chip input:focus-visible + span {
   outline: 2px solid var(--cyan);
   outline-offset: 2px;
@@ -291,24 +259,15 @@
   justify-content: space-between;
   gap: 1rem 2rem;
   padding: 1.15rem clamp(1.1rem, 3vw, 1.6rem);
-  border-bottom: 1px solid var(--border);
-  background: linear-gradient(
-    112deg,
-    color-mix(in srgb, var(--cyan), transparent 90%),
-    transparent 58%
-  );
 }
 .quote-slot__head h2 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); letter-spacing: -0.03em; }
-.quote-slot__head p { margin-top: 0.35rem; color: var(--muted); font-size: 0.92rem; max-width: 46ch; }
+.quote-slot__head p { margin-top: 0.35rem; font-size: 0.92rem; max-width: 46ch; }
 
 .quote-slot__meta { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .quote-slot__meta li { display: grid; gap: 0.12rem; }
 .quote-slot__meta span {
-  color: var(--muted);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  color: var(--g-soft);
+  font-size: 0.82rem;
 }
 .quote-slot__meta b {
   font-family: var(--font-heading);
@@ -373,3 +332,5 @@
      créneaux doivent tenir sans avoir à le faire glisser. */
   .quote-slot__frame { height: clamp(700px, 170vw, 1000px); }
 }
+
+.quote-field[hidden] { display: none; }

@@ -3,19 +3,83 @@
 
    Séparés de shell.js parce que ce sont des fonctions pures : elles rendent des
    chaînes, sans toucher au DOM ni à `window`. C'est ce qui permet de les appeler
-   côté Node, au moment du build, pour pré-rendre les pages verticales
-   (voir vite-plugin-prerender.js). shell.js, lui, lit `window.matchMedia` dès
+   côté Node, au moment du build, pour écrire la page /projets/
+   (voir vite-plugin-projects.js). shell.js, lui, lit `window.matchMedia` dès
    son chargement et ne peut pas être importé hors navigateur.
 
    Toute modification ici change l'en-tête et le pied de page de TOUTES les
    pages du site, statiques comme pré-rendues.
    ═══════════════════════════════════════════════════════════════════════════ */
 
+import { PROJECTS } from './projects.js';
+import { FORMULAS, euros } from './offers.js';
+
+const ARROW =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg>';
+const CHEVRON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5" /></svg>';
+
+/* Le même menu sur toutes les pages. `panel` relie un lien à son panneau. */
 const NAV_LINKS = [
-  { label: 'Réalisations', href: '/offres/' },
-  { label: 'Tarifs', href: '/#tarifs' },
+  { label: 'Projets', href: '/projets/', panel: 'projets', panelLabel: 'Aperçu des projets' },
+  { label: 'Tarifs', href: '/tarifs/', panel: 'tarifs', panelLabel: 'Aperçu des tarifs' },
   { label: 'Blog', href: '/blog/' },
+  { label: 'Audit gratuit', href: '/#audit' },
 ];
+
+const tile = ({ href, title, line, bg, fg, modifier = '', extra = '' }) => `
+  <li class="mtile${modifier}" style="--m-bg:${bg};--m-fg:${fg}">
+    <a href="${href}"><b>${title}</b><span>${line}</span>${extra}</a>
+  </li>`;
+
+const [FIRST_PROJECT, ...OTHER_PROJECTS] = PROJECTS;
+
+const projectsPanel = () => `
+  <ul class="mega__grid">
+    ${tile({
+      href: `/projets/#${FIRST_PROJECT.slug}`,
+      title: FIRST_PROJECT.name,
+      line: FIRST_PROJECT.line,
+      bg: FIRST_PROJECT.colors.bg,
+      fg: FIRST_PROJECT.colors.fg,
+      modifier: ' mtile--big',
+      extra: `<img src="/projets/${FIRST_PROJECT.slug}-800.webp" alt="" width="1440" height="3300" loading="lazy" decoding="async" />`,
+    })}
+    ${OTHER_PROJECTS.slice(0, 5)
+      .map((p) => tile({ href: `/projets/#${p.slug}`, title: p.name, line: p.line, bg: p.colors.bg, fg: p.colors.fg }))
+      .join('')}
+    ${tile({ href: '/projets/', title: 'Tous les projets', line: 'Entrez, visitez', bg: '#46e4ff', fg: '#04121a', extra: ARROW })}
+  </ul>`;
+
+const pricingPanel = () => {
+  const featured = FORMULAS.find((f) => f.featured);
+  const formula = (f, modifier = '') =>
+    tile({
+      href: `/tarifs/?forfait=${f.id}#formules`,
+      title: euros(f.price),
+      line: f.name,
+      bg: f.colors.bg,
+      fg: f.colors.fg,
+      modifier: ` mtile--price${modifier}`,
+    });
+  return `
+  <ul class="mega__grid">
+    ${formula(featured, ' mtile--big')}
+    ${FORMULAS.filter((f) => f !== featured).map((f) => formula(f)).join('')}
+    ${tile({ href: '/devis/?forfait=sur-mesure', title: 'Sur mesure', line: 'Parlons-en', bg: '#b9ccff', fg: '#101d45' })}
+    ${tile({ href: '/tarifs/#options', title: "Tout ce qu'on peut ajouter", line: 'Réservation, paiement, langues, galerie…', bg: '#f3efe7', fg: '#0b1622', modifier: ' mtile--wide', extra: ARROW })}
+    ${tile({ href: '/#e-commerce', title: 'Boutique', line: 'Avec Shopify', bg: '#5b2be0', fg: '#ffffff' })}
+  </ul>`;
+};
+
+const PANELS = { projets: projectsPanel, tarifs: pricingPanel };
+
+/** Quatre premiers projets, puis la page complète. Sert aussi au pied de la home. */
+export const renderProjectLinks = () =>
+  [
+    ...PROJECTS.slice(0, 4).map((p) => `<li><a href="/projets/#${p.slug}">${p.name}</a></li>`),
+    '<li><a href="/projets/">Tous les projets</a></li>',
+  ].join('');
 
 export const renderShellHeader = () => `
   <header class="header" id="top">
@@ -25,7 +89,11 @@ export const renderShellHeader = () => `
       </a>
       <nav class="nav" aria-label="Navigation principale">
         <span class="nav__pill" aria-hidden="true"></span>
-        ${NAV_LINKS.map((l) => `<a href="${l.href}">${l.label}</a>`).join('')}
+        ${NAV_LINKS.map((l) =>
+          l.panel
+            ? `<span class="nav__item" data-panel="${l.panel}"><a href="${l.href}">${l.label}</a><button class="nav__more" type="button" aria-expanded="false" aria-controls="mega-${l.panel}" aria-label="${l.panelLabel}">${CHEVRON}</button></span>`
+            : `<span class="nav__item"><a href="${l.href}">${l.label}</a></span>`,
+        ).join('')}
       </nav>
       <div class="header__actions">
         <a class="btn btn--primary btn--sm header__cta" href="/devis/"><svg class="header__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.4h3l1.5 3.8-2 1.4a10.8 10.8 0 0 0 5.3 5.3l1.4-2 3.8 1.5v3a1.9 1.9 0 0 1-2.1 1.9A15.6 15.6 0 0 1 4.7 5.5a1.9 1.9 0 0 1 1.9-2.1Z" /></svg><span class="header__cta-label">Lancer mon site</span></a>
@@ -35,11 +103,17 @@ export const renderShellHeader = () => `
         </button>
       </div>
     </div>
+    ${NAV_LINKS.filter((l) => l.panel)
+      .map((l) => `<div class="mega" id="mega-${l.panel}" hidden>${PANELS[l.panel]()}</div>`)
+      .join('')}
     <div class="menu-mobile" id="menu-mobile" hidden>
       <nav aria-label="Navigation mobile">
-        ${NAV_LINKS.map((l) => `<a href="${l.href}"><span>${l.label}</span></a>`).join('')}
-        <a href="/#audit"><span>Audit gratuit</span></a>
+        ${NAV_LINKS.map((l) => `<a href="${l.href}">${l.label}</a>`).join('')}
       </nav>
+      <ul class="menu-mobile__tiles">
+        ${tile({ href: `/projets/#${FIRST_PROJECT.slug}`, title: FIRST_PROJECT.name, line: FIRST_PROJECT.line, bg: FIRST_PROJECT.colors.bg, fg: FIRST_PROJECT.colors.fg })}
+        ${tile({ href: '/devis/', title: 'Lancer mon site', line: 'En ligne en 48h', bg: '#46e4ff', fg: '#04121a', extra: ARROW })}
+      </ul>
     </div>
   </header>
 `;
@@ -79,7 +153,7 @@ export const renderShellFooter = () => `
       <nav class="footer__col" aria-label="L'offre">
         <p class="footer__title">L'offre</p>
         <ul>
-          <li><a href="/#tarifs">Tarifs</a></li>
+          <li><a href="/tarifs/">Tarifs</a></li>
           <li><a href="/#methode">Comment ça marche</a></li>
           <li><a href="/#audit">Audit gratuit</a></li>
           <li><a href="/#faq">Questions fréquentes</a></li>
@@ -87,14 +161,10 @@ export const renderShellFooter = () => `
         </ul>
       </nav>
 
-      <nav class="footer__col" aria-label="Secteurs">
-        <p class="footer__title">Secteurs</p>
+      <nav class="footer__col" aria-label="Projets">
+        <p class="footer__title">Projets</p>
         <ul>
-          <li><a href="/site-restaurant/">Restaurant</a></li>
-          <li><a href="/site-consultant/">Consultant</a></li>
-          <li><a href="/site-evenementiel/">Événementiel</a></li>
-          <li><a href="/site-immobilier-location/">Immobilier</a></li>
-          <li><a href="/offres/">Tous les secteurs</a></li>
+          ${renderProjectLinks()}
         </ul>
       </nav>
 

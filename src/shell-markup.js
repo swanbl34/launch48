@@ -179,7 +179,7 @@ export const renderShellFooter = () => `
 
       <div class="footer__cta">
         <p class="footer__title">Votre site en 48h</p>
-        <p class="footer__cta-text">15 minutes d'appel suffisent pour démarrer.</p>
+        <p class="footer__cta-text">30 minutes d'appel suffisent pour démarrer.</p>
         <a class="btn btn--primary btn--sm btn--block" href="/devis/">Lancer mon site <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>

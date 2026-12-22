@@ -29,7 +29,7 @@ export const FORMULAS = [
     name: 'Site 3 pages',
     price: 990,
     pitch: 'Présenter. Convaincre. Convertir.',
-    points: ['Accueil, prestations, contact', 'Un objectif par page', 'Prise de rendez-vous intégrée'],
+    points: ['Accueil, prestations, contact', 'Un objectif par page', 'Idéal pour un cabinet, un artisan ou un commerce'],
     colors: { bg: '#46e4ff', fg: '#04121a' },
     featured: true,
   },

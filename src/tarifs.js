@@ -31,7 +31,8 @@ const setupBuilder = () => {
     what.textContent = options.length
       ? `${formula.dataset.name} + ${options.length} option${options.length > 1 ? 's' : ''}`
       : formula.dataset.name;
-    price.textContent = `dès ${euros(total)}${quoted ? ', options sur devis' : ''}`;
+    const extra = formula.dataset.extra ? ` + ${formula.dataset.extra}` : '';
+    price.textContent = `dès ${euros(total)}${extra}${quoted ? ', options sur devis' : ''}`;
   };
 
   form.addEventListener('change', update);

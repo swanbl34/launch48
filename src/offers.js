@@ -47,7 +47,9 @@ export const FORMULAS = [
     // `shop` : la boutique a son propre bandeau, sous les formats vitrines.
     id: 'e-commerce',
     name: 'E-commerce × Shopify',
+    short: 'E-commerce', // nom dans la barre du total, où la place manque
     price: 1990,
+    extra: 'abonnement Shopify', // « … en plus » au-dessus du prix, « + … » dans le total
     pitch: 'Votre boutique en ligne. Prête à vendre.',
     points: ['Un design sur mesure, une boutique à votre nom', 'Paiement, TVA et livraisons gérés par Shopify', 'Vos produits, vous les ajoutez seul'],
     colors: { bg: '#5b2be0', fg: '#ffffff' },

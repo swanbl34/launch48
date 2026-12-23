@@ -42,7 +42,7 @@
 .formula :is(svg), .opt svg { fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .formula:has(:checked) .formula__state { background: var(--f-fg); border-color: var(--f-fg); color: var(--f-bg); }
 .formula:has(:checked) .formula__state svg { scale: 1; }
-.formula__from { display: block; font-weight: 500; font-size: clamp(0.9rem, 1.05 * var(--u), 1.15rem); }
+.formula__from { display: block; text-wrap: balance; font-weight: 500; font-size: clamp(0.9rem, 1.05 * var(--u), 1.15rem); }
 .formula__price { display: block; margin-left: -0.04em; font-family: var(--font-heading); font-size: 30cqw; font-weight: 800; line-height: 0.95; letter-spacing: -0.065em; white-space: nowrap; }
 .formula__more { display: grid; align-content: start; gap: 0.5rem; font-size: clamp(0.98rem, 1.1 * var(--u), 1.2rem); font-weight: 500; line-height: 1.35; }
 .formula__pitch { margin-bottom: 0.4rem; font-family: var(--font-heading); font-size: 1.15em; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; text-wrap: balance; }

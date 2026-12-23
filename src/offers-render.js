@@ -20,13 +20,13 @@ const shopPhone = `
 
 const formula = (f) => `
   <label class="formula${f.shop ? ' formula--shop' : ''}" id="formule-${f.id}" style="--f-bg:${f.colors.bg};--f-fg:${f.colors.fg}">
-    <input type="radio" name="forfait" value="${f.id}" data-name="${f.name}" data-price="${f.price}"${f.featured ? ' checked' : ''} />
+    <input type="radio" name="forfait" value="${f.id}" data-name="${f.short ?? f.name}" data-price="${f.price}"${f.extra ? ` data-extra="${f.extra}"` : ''}${f.featured ? ' checked' : ''} />
     <span class="formula__head">
       <span class="formula__name">${f.name}</span>
       <span class="formula__state" aria-hidden="true">${CHECK}</span>
     </span>
     <span class="formula__cost">
-      <span class="formula__from">à partir de</span>
+      <span class="formula__from">à partir de${f.extra ? `, ${f.extra} en plus` : ''}</span>
       <span class="formula__price">${euros(f.price)}</span>
     </span>
     <span class="formula__more">

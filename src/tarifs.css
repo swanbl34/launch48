@@ -49,6 +49,15 @@
 .formula__point { display: flex; gap: 0.6em; }
 .formula__point::before { content: '✓'; font-weight: 700; }
 
+/* La boutique : un bandeau sur toute la grille, le téléphone sort par le bas. */
+.formula--shop { margin-top: var(--grid-gap); scroll-margin-top: calc(var(--header-h) + 1rem); isolation: isolate; }
+.formula__phone { position: absolute; z-index: -1; height: auto; right: 5cqw; bottom: -42cqw; width: 34cqw; rotate: 6deg; }
+.formula--shop .formula__more { padding-right: 36cqw; }
+
+.ogroup__formula { margin-top: 1.1rem; font-size: 0.98rem; font-weight: 500; line-height: 1.4; }
+.ogroup__formula a { font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.ogroup__formula a:hover { text-decoration-thickness: 2px; }
+
 /* ── Toujours compris ────────────────────────────────────────────────────── */
 .always { width: var(--wrap); margin-inline: auto; padding-block: var(--space-section) calc(1.5 * var(--space-section)); }
 .always h2 { font-size: clamp(1.4rem, 2.2 * var(--u), 2.4rem); }
@@ -159,11 +168,20 @@ body:has(.consent) .sum { visibility: hidden; }
   .sum b { font-size: 1.2rem; }
 }
 
+@media (min-width: 760px) {
+  .formula--shop { display: grid; grid-template-columns: 1.25fr 1fr 24%; gap: 1.5rem var(--grid-gap); align-items: end; min-height: calc(21 * var(--u)); }
+  .formula--shop .formula__head { grid-column: 1 / -1; align-self: start; }
+  .formula--shop .formula__price { font-size: min(10.5cqw, 11 * var(--u)); }
+  .formula--shop .formula__more { padding-right: 0; }
+  .formula__phone { right: 9cqw; top: 12%; bottom: auto; width: 16cqw; }
+}
+
 @media (min-width: 900px) {
   .formulas { flex-direction: row; min-height: clamp(520px, 43 * var(--u), 820px); }
   .formula { flex: 1 1 0; transition: flex-grow 0.7s var(--ease-soft); }
   .formula:has(:checked) { flex-grow: 1.75; }
   .formula__cost { margin-top: auto; }
+  .formula--shop .formula__more { min-height: 0; }
   /* Hauteur réservée : le texte se recompose pendant l'élargissement sans que
      les prix voisins ne montent ou ne descendent. */
   .formula__more { min-height: 13.5rem; }
@@ -173,7 +191,9 @@ body:has(.consent) .sum { visibility: hidden; }
   /* 3 + 6 + 3 colonnes : la formule choisie prend la moitié de la grille. */
   .formula { flex: 0 0 calc((100% - 11 * var(--grid-gap)) / 4 + 2 * var(--grid-gap)); transition: flex-basis 0.7s var(--ease-soft); }
   .formula:has(:checked) { flex: 0 0 calc((100% - 11 * var(--grid-gap)) / 2 + 5 * var(--grid-gap)); }
-  .formula__price { font-size: min(30cqw, 14.5 * var(--u)); }
+  /* Boutique choisie : les trois formats se partagent la rangée. */
+  .formulas:not(:has(:checked)) .formula { flex-basis: calc((100% - 11 * var(--grid-gap)) / 3 + 3 * var(--grid-gap)); }
+  .formulas .formula__price { font-size: min(30cqw, 14.5 * var(--u)); }
   .ogrid { grid-template-columns: var(--cols); }
   .ogroup { grid-column: span 4; }
   .ogroup--visual { grid-column: span 7; }

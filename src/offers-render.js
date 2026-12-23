@@ -15,10 +15,11 @@ export const renderPricingTitle = () =>
     { last: ' ou ' },
   )} Dès\u00a0${euros(Math.min(...FORMULAS.map((f) => f.price)))}.`;
 
-export const renderFormulas = () =>
-  FORMULAS.map(
-    (f) => `
-  <label class="formula" style="--f-bg:${f.colors.bg};--f-fg:${f.colors.fg}">
+const shopPhone = `
+    <img class="formula__phone" src="/images/shopify-iphone.webp" alt="" width="720" height="1486" loading="lazy" decoding="async" />`;
+
+const formula = (f) => `
+  <label class="formula${f.shop ? ' formula--shop' : ''}" id="formule-${f.id}" style="--f-bg:${f.colors.bg};--f-fg:${f.colors.fg}">
     <input type="radio" name="forfait" value="${f.id}" data-name="${f.name}" data-price="${f.price}"${f.featured ? ' checked' : ''} />
     <span class="formula__head">
       <span class="formula__name">${f.name}</span>
@@ -31,9 +32,12 @@ export const renderFormulas = () =>
     <span class="formula__more">
       <span class="formula__pitch">${f.pitch}</span>
       ${f.points.map((point) => `<span class="formula__point">${point}</span>`).join('')}
-    </span>
-  </label>`,
-  ).join('');
+    </span>${f.shop ? shopPhone : ''}
+  </label>`;
+
+export const renderFormulas = () => `
+  <div class="formulas">${FORMULAS.filter((f) => !f.shop).map(formula).join('')}
+  </div>${FORMULAS.filter((f) => f.shop).map(formula).join('')}`;
 
 /* Tant qu'aucune option n'a de prix, la page le dit une fois dans son
    introduction. Dès qu'une seule en a un, chaque ligne affiche le sien. */
@@ -48,6 +52,13 @@ const seenAt = (slug) => {
   return `<a class="opt__seen" href="/projets/#${slug}">Vu chez ${project.name}</a>`;
 };
 
+const formulaLink = (id) => {
+  if (!id) return '';
+  const target = FORMULAS.find((f) => f.id === id);
+  if (!target) throw new Error(`Groupe relié à une formule inconnue : ${id}`);
+  return `<p class="ogroup__formula">Des produits à vendre&nbsp;? <a href="#formule-${id}">${target.name}, dès ${euros(target.price)}</a></p>`;
+};
+
 const phone = (slug) => `
   <div class="screen screen--phone" aria-hidden="true">
     <div class="screen__view"><img src="/projets/${slug}-mobile.webp" alt="" width="520" height="2533" loading="lazy" decoding="async" /></div>
@@ -59,6 +70,7 @@ export const renderOptions = () =>
   <fieldset id="${g.id}" class="ogroup${g.visual ? ' ogroup--visual' : ''}" style="--o-bg:${g.colors.bg};--o-fg:${g.colors.fg}" data-reveal>
     <legend>${g.name}</legend>
     <p class="ogroup__line">${g.line}</p>
+    ${formulaLink(g.formula)}
     <ul>
       ${g.options
         .map(

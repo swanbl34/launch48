@@ -1217,6 +1217,7 @@
 }
 .ptile--one { --t-bg: #2f55e8; --t-fg: #fff; }
 .ptile--five { --t-bg: var(--green); --t-fg: #04211c; }
+.ptile--shop { --t-bg: #5b2be0; --t-fg: #fff; }
 .ptile--time { --t-bg: #0f1d2c; --t-fg: var(--text); }
 .ptile--included { --t-bg: var(--text); --t-fg: #0b1622; }
 .ptile--custom { --t-bg: #b9ccff; --t-fg: #101d45; }
@@ -1322,6 +1323,17 @@
    donc la zone cliquable bien au-delà, la tuile la rogne. */
 .ptile--small .ptile__go::after { inset: -200cqw; border-radius: 0; }
 
+/* La boutique : un bandeau sur toute la grille, avec le téléphone du bloc
+   Shopify à la place d'une photo. */
+.ptile--shop { min-height: clamp(330px, 88vw, 440px); }
+.ptile--shop header { width: 52%; }
+.ptile--shop .ptile__cost { margin-top: auto; padding-top: 1.25rem; }
+.ptile--shop .ptile__price { margin-top: 0.08em; font-size: 22cqw; }
+.ptile--shop .ptile__photo { top: -8cqw; right: 6cqw; width: 33cqw; }
+.ptile--shop .ptile__photo img { rotate: 6deg; box-shadow: none; }
+.ptile--shop .ptile__go { position: absolute; right: clamp(0.8rem, 1.4 * var(--u), 1.6rem); bottom: clamp(0.8rem, 1.4 * var(--u), 1.6rem); }
+.ptile--shop .ptile__go::after { inset: -200cqw; border-radius: 0; }
+
 .ptile--time, .ptile--custom { grid-column: span 1; justify-content: space-between; min-height: clamp(210px, 56 * var(--u), 300px); }
 .ptile--time h3 { font-size: clamp(1.05rem, 1.6 * var(--u), 1.9rem); line-height: 1.1; letter-spacing: -0.03em; }
 .ptile__big { display: block; margin: 0 0 0.12em -0.05em; color: var(--cyan); font-size: 47cqw; line-height: 0.85; letter-spacing: -0.075em; }
@@ -1346,6 +1358,9 @@
   .pbento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ptile--three { grid-column: span 4; }
   .ptile--small { min-height: clamp(270px, 38 * var(--u), 360px); }
+  .ptile--shop { grid-column: 1 / -1; min-height: clamp(270px, 38 * var(--u), 360px); }
+  .ptile--shop .ptile__price { font-size: min(15cqw, 13 * var(--u)); }
+  .ptile--shop .ptile__photo { top: 9%; right: 14cqw; width: 21cqw; }
   .ptile--included { grid-column: span 4; }
   .ptile--time, .ptile--custom { grid-column: span 2; min-height: clamp(230px, 32 * var(--u), 320px); }
   .ptile__big { font-size: 38cqw; }
@@ -1361,11 +1376,15 @@
   .pbento { grid-template-columns: var(--cols); grid-auto-rows: minmax(clamp(240px, 24 * var(--u), 560px), auto); }
   .ptile--three { grid-column: span 7; grid-row: span 2; }
   .ptile--small { grid-column: span 5; min-height: 0; }
+  .ptile--shop { min-height: 0; }
   .ptile--time { grid-column: span 3; min-height: 0; }
   .ptile--included { grid-column: span 5; order: 0; }
   .ptile--custom { grid-column: span 4; min-height: 0; }
   .ptile__big { font-size: min(50cqw, 12 * var(--u)); }
   .ptile--small .ptile__price { font-size: min(22cqw, 9 * var(--u)); }
+  .ptile--shop h3 { font-size: calc(3.4 * var(--u)); }
+  .ptile--shop .ptile__price { font-size: calc(12.5 * var(--u)); }
+  .ptile--shop .ptile__photo { width: calc(17 * var(--u)); }
   .ptile--three .ptile__photo { right: -9cqw; bottom: -5cqw; width: 63cqw; }
 }
 
@@ -2185,9 +2204,12 @@
 .shopx__cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
   margin-top: 1.75rem;
 }
+.shopx__price { font-weight: 500; }
+.shopx__price b { font-family: var(--font-heading); font-size: 1.45em; font-weight: 800; letter-spacing: -0.045em; white-space: nowrap; }
 .shopx .shopx__cta .btn.shopx__btn {
   background: var(--ink);
   color: #f3efe7;

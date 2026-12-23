@@ -11,8 +11,10 @@
    minuscules et tirets. `seen` (facultatif) est le slug d'un client de
    projects.js chez qui l'option est visible en ligne.
 
-   Les prix des formules sont aussi écrits dans index.html (bento de la home)
-   et dans devis/index.html : les changer aux trois endroits.
+   Les prix des formules sont aussi écrits dans index.html (bento et bloc
+   Shopify de la home, données structurées), devis/index.html,
+   partenaires/index.html et la description de tarifs/index.html : les changer
+   partout.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 export const FORMULAS = [
@@ -41,6 +43,16 @@ export const FORMULAS = [
     points: ['Une page dédiée à chaque service', 'De la place pour vos preuves et vos photos', 'Idéal quand vous avez plusieurs métiers'],
     colors: { bg: '#63ffe0', fg: '#04211c' },
   },
+  {
+    // `shop` : la boutique a son propre bandeau, sous les formats vitrines.
+    id: 'e-commerce',
+    name: 'E-commerce × Shopify',
+    price: 1990,
+    pitch: 'Votre boutique en ligne. Prête à vendre.',
+    points: ['Un design sur mesure, une boutique à votre nom', 'Paiement, TVA et livraisons gérés par Shopify', 'Vos produits, vous les ajoutez seul'],
+    colors: { bg: '#5b2be0', fg: '#ffffff' },
+    shop: true,
+  },
 ];
 
 /* `name` et `colors` servent aussi au titre de la page, `id` à y mener. */
@@ -62,8 +74,8 @@ export const OPTION_GROUPS = [
     name: 'Vendre',
     line: 'Encaissez sans être au comptoir.',
     colors: { bg: '#5b2be0', fg: '#ffffff' },
+    formula: 'e-commerce', // renvoie vers la formule quand l'option ne suffit pas
     options: [
-      { id: 'boutique', name: 'Boutique Shopify', text: 'Paiement, TVA et livraisons gérés pour vous.', price: null },
       { id: 'paiement', name: 'Paiement en ligne', text: 'Votre client règle au moment de réserver.', price: null },
       { id: 'billetterie', name: 'Billetterie', text: 'Vos places en vente, le lien partout.', price: null },
     ],

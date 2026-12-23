@@ -68,7 +68,6 @@ const pricingPanel = () => {
     ${FORMULAS.filter((f) => f !== featured).map((f) => formula(f)).join('')}
     ${tile({ href: '/devis/?forfait=sur-mesure', title: 'Sur mesure', line: 'Parlons-en', bg: '#b9ccff', fg: '#101d45' })}
     ${tile({ href: '/tarifs/#options', title: "Tout ce qu'on peut ajouter", line: 'Réservation, paiement, langues, galerie…', bg: '#f3efe7', fg: '#0b1622', modifier: ' mtile--wide', extra: ARROW })}
-    ${tile({ href: '/#e-commerce', title: 'Boutique', line: 'Avec Shopify', bg: '#5b2be0', fg: '#ffffff' })}
   </ul>`;
 };
 

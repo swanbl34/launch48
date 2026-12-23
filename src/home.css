@@ -99,6 +99,11 @@
 }
 
 .hero__inner { display: grid; gap: clamp(1.5rem, 5vw, 3.5rem); }
+/* Le hero n'a pas de carte autour de lui : il se cale en retrait, sur l'axe des
+   textes posés dans les grands encarts. */
+@media (min-width: 900px) {
+  .hero__inner { padding-inline: var(--card-pad); }
+}
 
 .hero .lead { margin-top: 1.1rem; font-size: clamp(1.03rem, 3vw, 1.2rem); }
 
@@ -1153,7 +1158,7 @@
 .steps {
   list-style: none;
   display: grid;
-  gap: 1rem;
+  gap: var(--grid-gap);
   margin-top: 1.1rem;
 }
 
@@ -1183,14 +1188,15 @@
 
 /* ── 6. Tarifs ───────────────────────────────────────────────────────────
    Pendant du bento des projets (projets.css, dont on reprend l'en-tête, la
-   gouttière et le rayon) : pleine largeur, aplats de couleur, et le prix
+   grille et le rayon) : aplats de couleur, et le prix
    traité comme une affiche. Les tuiles sont des conteneurs en largeur
    seulement : leur hauteur suit le contenu, rien ne peut être rogné. */
 .pbento {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.6rem, 1vw, 1.15rem);
-  padding-inline: var(--gutter);
+  gap: var(--grid-gap);
+  width: var(--wrap);
+  margin-inline: auto;
 }
 
 .ptile {
@@ -1204,7 +1210,7 @@
   flex-direction: column;
   overflow: hidden;
   isolation: isolate;
-  padding: clamp(1rem, 1.7vw, 2rem);
+  padding: clamp(1rem, 1.7 * var(--u), 2rem);
   border-radius: var(--tile-radius);
   background: var(--t-bg);
   color: var(--t-fg);
@@ -1215,9 +1221,9 @@
 .ptile--included { --t-bg: var(--text); --t-fg: #0b1622; }
 .ptile--custom { --t-bg: #b9ccff; --t-fg: #101d45; }
 
-.ptile h3 { font-size: clamp(1.45rem, 2.5vw, 3rem); line-height: 1; letter-spacing: -0.045em; }
-.ptile__desc { margin-top: 0.6em; max-width: 30ch; font-size: clamp(0.92rem, 1.1vw, 1.2rem); font-weight: 500; line-height: 1.4; }
-.ptile__from { font-size: clamp(0.88rem, 1.05vw, 1.15rem); font-weight: 500; line-height: 1.2; }
+.ptile h3 { font-size: clamp(1.45rem, 2.5 * var(--u), 3rem); line-height: 1; letter-spacing: -0.045em; }
+.ptile__desc { margin-top: 0.6em; max-width: 30ch; font-size: clamp(0.92rem, 1.1 * var(--u), 1.2rem); font-weight: 500; line-height: 1.4; }
+.ptile__from { font-size: clamp(0.88rem, 1.05 * var(--u), 1.15rem); font-weight: 500; line-height: 1.2; }
 .ptile__price {
   font-family: var(--font-heading);
   font-weight: 800;
@@ -1234,7 +1240,7 @@
 .ptile__photo img {
   width: 100%;
   height: auto;
-  border-radius: clamp(12px, 1.3vw, 22px);
+  border-radius: clamp(12px, 1.3 * var(--u), 22px);
   box-shadow: 0 1.5rem 3.5rem -0.75rem rgba(4, 12, 22, 0.45);
   transition: rotate 0.8s var(--ease-soft), scale 0.8s var(--ease-soft);
 }
@@ -1247,7 +1253,7 @@
   display: grid;
   place-items: center;
   align-self: flex-end;
-  width: clamp(44px, 3.7vw, 64px);
+  width: clamp(44px, 3.7 * var(--u), 64px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--t-fg);
@@ -1271,11 +1277,11 @@
 .ptile__cta svg { width: 1.35rem; }
 
 /* L'offre mise en avant : le prix occupe la tuile, la photo déborde. */
-.ptile--three h3 { font-size: clamp(1.7rem, 3.4vw, 4.2rem); }
-.ptile--three .ptile__cost { margin-top: clamp(1.1rem, 2vw, 2.4rem); }
+.ptile--three h3 { font-size: clamp(1.7rem, 3.4 * var(--u), 4.2rem); }
+.ptile--three .ptile__cost { margin-top: clamp(1.1rem, 2 * var(--u), 2.4rem); }
 .ptile--three .ptile__price { margin-top: 0.04em; font-size: 33cqw; }
 .ptile__more { margin-top: 1.4rem; }
-.ptile__list { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; list-style: none; font-size: clamp(1rem, 1.2vw, 1.3rem); font-weight: 500; line-height: 1.35; }
+.ptile__list { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; list-style: none; font-size: clamp(1rem, 1.2 * var(--u), 1.3rem); font-weight: 500; line-height: 1.35; }
 .ptile :is(.ptile__list, ul) li { display: flex; gap: 0.6em; }
 .ptile :is(.ptile__list, ul) li::before { content: '✓'; font-weight: 700; }
 .ptile--three .ptile__photo { position: relative; width: 104cqw; margin: 1.75rem 0 -9cqw 4cqw; }
@@ -1287,14 +1293,14 @@
   bottom: 38cqw;
   display: grid;
   place-items: center;
-  width: clamp(5.6rem, 8.6vw, 10rem);
+  width: clamp(5.6rem, 8.6 * var(--u), 10rem);
   aspect-ratio: 1;
   padding: 0.8em;
   border-radius: 50%;
   background: var(--t-fg);
   color: var(--t-bg);
   font-family: var(--font-heading);
-  font-size: clamp(0.85rem, 1.25vw, 1.45rem);
+  font-size: clamp(0.85rem, 1.25 * var(--u), 1.45rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -1304,31 +1310,31 @@
 }
 
 /* One Page et 5 pages+ : photo dans l'angle, prix posé au pied. */
-.ptile--small { min-height: clamp(255px, 68vw, 340px); }
+.ptile--small { min-height: clamp(255px, 68 * var(--u), 340px); }
 .ptile--small header { width: 47%; }
 .ptile--small .ptile__cost { margin-top: auto; padding-top: 1.25rem; }
 .ptile--small .ptile__price { margin-top: 0.08em; font-size: 22cqw; }
 .ptile--small .ptile__photo { top: -5cqw; right: -9cqw; width: 57cqw; }
 .ptile--small .ptile__photo img { rotate: 6deg; }
 .ptile--five .ptile__photo img { rotate: -5deg; }
-.ptile--small .ptile__go { position: absolute; right: clamp(0.8rem, 1.4vw, 1.6rem); bottom: clamp(0.8rem, 1.4vw, 1.6rem); }
+.ptile--small .ptile__go { position: absolute; right: clamp(0.8rem, 1.4 * var(--u), 1.6rem); bottom: clamp(0.8rem, 1.4 * var(--u), 1.6rem); }
 /* Le bouton est déjà positionné : son ::after se calerait sur lui. On étend
    donc la zone cliquable bien au-delà, la tuile la rogne. */
 .ptile--small .ptile__go::after { inset: -200cqw; border-radius: 0; }
 
-.ptile--time, .ptile--custom { grid-column: span 1; justify-content: space-between; min-height: clamp(210px, 56vw, 300px); }
-.ptile--time h3 { font-size: clamp(1.05rem, 1.6vw, 1.9rem); line-height: 1.1; letter-spacing: -0.03em; }
+.ptile--time, .ptile--custom { grid-column: span 1; justify-content: space-between; min-height: clamp(210px, 56 * var(--u), 300px); }
+.ptile--time h3 { font-size: clamp(1.05rem, 1.6 * var(--u), 1.9rem); line-height: 1.1; letter-spacing: -0.03em; }
 .ptile__big { display: block; margin: 0 0 0.12em -0.05em; color: var(--cyan); font-size: 47cqw; line-height: 0.85; letter-spacing: -0.075em; }
 .ptile--time .ptile__desc { color: var(--muted); }
-.ptile--custom h3 { font-size: min(clamp(1.55rem, 3.6vw, 4.4rem), 13.5cqw); line-height: 0.96; }
+.ptile--custom h3 { font-size: min(clamp(1.55rem, 3.6 * var(--u), 4.4rem), 13.5cqw); line-height: 0.96; }
 
 /* order : sous 1000px, 48h et sur mesure se rangent côte à côte avant elle. */
 .ptile--included { order: 2; justify-content: space-between; gap: 1.5rem; }
-.ptile--included ul { list-style: none; font-family: var(--font-heading); font-size: clamp(1.02rem, 1.55vw, 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+.ptile--included ul { list-style: none; font-family: var(--font-heading); font-size: clamp(1.02rem, 1.55 * var(--u), 1.9rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
 .ptile--included li { padding-block: 0.5em; border-top: 1.5px solid color-mix(in srgb, var(--t-fg), transparent 82%); }
 .ptile--included li:last-child { padding-bottom: 0; }
 
-.pricing-note { margin-top: 1.1rem; padding-inline: var(--gutter); color: var(--muted); font-size: 0.9rem; text-align: center; }
+.pricing-note { width: var(--wrap); margin: 1.1rem auto 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
 
 @media (hover: hover) {
   .ptile:hover .ptile__photo img { rotate: 0deg; scale: 1.06; }
@@ -1339,26 +1345,27 @@
 @media (min-width: 640px) {
   .pbento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ptile--three { grid-column: span 4; }
-  .ptile--small { min-height: clamp(270px, 38vw, 360px); }
+  .ptile--small { min-height: clamp(270px, 38 * var(--u), 360px); }
   .ptile--included { grid-column: span 4; }
-  .ptile--time, .ptile--custom { grid-column: span 2; min-height: clamp(230px, 32vw, 320px); }
+  .ptile--time, .ptile--custom { grid-column: span 2; min-height: clamp(230px, 32 * var(--u), 320px); }
   .ptile__big { font-size: 38cqw; }
 
   /* La grande tuile a la place : photo à droite du détail. */
-  .ptile--three .ptile__price { font-size: 31cqw; }
+  .ptile--three .ptile__price { font-size: min(31cqw, 17.5 * var(--u)); }
   .ptile--three .ptile__more { width: 41cqw; margin-top: auto; padding-top: 1.75rem; }
   .ptile--three .ptile__photo { position: absolute; right: -7cqw; bottom: -7cqw; width: 57cqw; margin: 0; }
   .ptile__sticker { right: 5cqw; bottom: auto; top: 5cqw; }
 }
 
 @media (min-width: 1000px) {
-  .pbento { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(clamp(290px, 24vw, 560px), auto); }
+  .pbento { grid-template-columns: var(--cols); grid-auto-rows: minmax(clamp(240px, 24 * var(--u), 560px), auto); }
   .ptile--three { grid-column: span 7; grid-row: span 2; }
   .ptile--small { grid-column: span 5; min-height: 0; }
   .ptile--time { grid-column: span 3; min-height: 0; }
   .ptile--included { grid-column: span 5; order: 0; }
   .ptile--custom { grid-column: span 4; min-height: 0; }
-  .ptile__big { font-size: 50cqw; }
+  .ptile__big { font-size: min(50cqw, 12 * var(--u)); }
+  .ptile--small .ptile__price { font-size: min(22cqw, 9 * var(--u)); }
   .ptile--three .ptile__photo { right: -9cqw; bottom: -5cqw; width: 63cqw; }
 }
 
@@ -1712,7 +1719,7 @@
 
   /* Le panneau occupe tout l'écran en permanence et on n'en montre qu'une
      partie, découpée par un clip-path arrondi. Ses retraits suivent la même
-     formule qu'avant (1160 × 640 au repos, plein écran une fois ouvert), mais
+     formule qu'avant (la grille × 640 au repos, plein écran une fois ouvert), mais
      la boîte, elle, ne change plus jamais de taille : plus de mise en page, plus
      de flou de l'aurore à recalculer à chaque image. Sur Safari iOS, un
      clip-path sur un calque composité est appliqué par le GPU, sans redessin. */
@@ -1722,7 +1729,7 @@
     /* Dans inset(), les pourcentages horizontaux se lisent sur la largeur de la
        boîte et les verticaux sur sa hauteur : mêmes bases que left/top avant. */
     --collapse: calc(1 - var(--expand, 0));
-    --fx: calc((100% - min(1160px, 100% - 3rem)) / 2 * var(--collapse));
+    --fx: calc((100% - var(--wrap)) / 2 * var(--collapse));
     --fy: calc((100% - min(640px, 100% - 3rem)) / 2 * var(--collapse));
     /* Les angles s'équerrent en s'ouvrant : c'est ce détail qui fait lire
        « plein écran » plutôt que « grande carte ». */
@@ -1771,7 +1778,7 @@
   .final__track { height: 240svh; }
 
   .final__content {
-    width: calc(100vw - 3rem - 2 * clamp(1.35rem, 5vw, 3.5rem));
+    width: calc(100vw - 2 * var(--page-margin) - 2 * clamp(1.35rem, 5vw, 3.5rem));
     margin-inline: auto;
     transform: scale(calc(1 + 0.06 * var(--expand, 0)));
   }
@@ -1786,10 +1793,12 @@
 @media (min-width: 900px) {
 
   .hero__inner {
-    grid-template-columns: 1.05fr 1fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 3.5rem;
+    gap: var(--grid-gap);
   }
+  /* Tient sur deux lignes dans ses six colonnes, dès 900px. */
+  .hero h1.hero__title { font-size: min(4rem, 5.4 * var(--u)); }
 
   .process .section__head { margin-bottom: 1.25rem; }
 
@@ -1845,9 +1854,11 @@
     inset: 50% 0 -0.9rem;
     border-radius: 0 0 26px 26px;
   }
+  /* Quatre colonnes de trois, et le critère part du bord de la grille. */
+  .compare table { table-layout: fixed; }
+  .compare tr > :first-child { padding-left: 0; }
   .compare tbody th {
-    width: 20%;
-    padding: 1.05rem 1.25rem;
+    padding: 1.05rem 1.25rem 1.05rem 0;
     margin: 0;
     font-size: 0.98rem;
     border-bottom: 1px solid var(--border);
@@ -1877,9 +1888,9 @@
   .audit__top {
     grid-template-columns: 1.05fr 0.95fr;
     align-items: center;
-    padding: clamp(2rem, 4vw, 3rem);
+    padding: var(--card-pad);
   }
-  .audit__form { padding-inline: clamp(2rem, 4vw, 3rem); }
+  .audit__form { padding-inline: var(--card-pad); }
   /* Une seule ligne : deux champs et le bouton. Le bouton s'aligne en bas
      pour se caler sur les champs, dont le libellé occupe la première ligne. */
   .audit__fields {
@@ -2046,6 +2057,8 @@
 
 /* ── prefers-reduced-motion ──────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  /* Sans l'ouverture au défilement, le panneau reste une carte de la grille. */
+  .final__box { width: var(--wrap); margin-inline: auto; }
   html { scroll-behavior: auto; }
 
   *,
@@ -2271,10 +2284,12 @@
     grid-template-columns: 1.08fr 0.92fr;
     align-items: center;
     gap: 2rem;
-    min-height: 600px;
+    padding: var(--card-pad);
+    min-height: min(600px, 78svh);
   }
-  .shopx__visual { min-height: 520px; }
-  .shopx__phone { width: 250px; }
+  .shopx h2 { font-size: min(4.6rem, 5.4 * var(--u)); }
+  .shopx__visual { min-height: min(520px, 66svh); }
+  .shopx__phone { width: min(250px, 17.4 * var(--u)); }
   .shopx__notif--order { left: -4%; }
   .shopx__notif--ship { right: -2%; }
 }
@@ -2416,10 +2431,12 @@
 @media (min-width: 900px) {
   .vision__card {
     align-content: center;
-    min-height: clamp(540px, 48vw, 620px);
-    padding: clamp(2.5rem, 5vw, 4rem);
+    min-height: min(620px, 48vw, 78svh);
+    padding: var(--card-pad);
   }
   .vision__img { object-position: 70% 50%; }
+  /* S'arrête avant l'épingle dessinée dans la photo. */
+  .vision h2 { font-size: calc(3.7 * var(--u)); }
   .vision__card::after {
     /* Voile plus long que la stricte colonne de texte : les façades claires
        de l'image passent sous le chapô et le rendraient difficile à lire. */
@@ -2506,7 +2523,9 @@
   .local__ask { top: 1rem; bottom: auto; }
 }
 @media (min-width: 900px) {
-  .local__body { padding: 2.5rem clamp(2rem, 4vw, 3.5rem) 3rem; }
+  .local__band { height: calc(17 * var(--u)); }
+  .local h2 { font-size: calc(3.45 * var(--u)); }
+  .local__body { padding: 1.5rem var(--card-pad) 2.5rem; }
   .local__ask { right: 1.75rem; bottom: 1.75rem; font-size: 0.92rem; }
 }
 
@@ -2527,7 +2546,7 @@
   .vision__card::after { background: linear-gradient(180deg, transparent 0, rgba(6, 11, 19, 0.15) 100px, rgba(6, 11, 19, 0.88) 180px, rgba(6, 11, 19, 0.96) 100%); }
   .vision__lead { margin-top: 0.75rem; font-size: 0.875rem; }
   .vision__punch { margin: 0.8rem 0 1rem; font-size: 0.9rem; }
-  .final__box { width: min(100% - 2rem, 1160px); margin-inline: auto; }
+  .final__box { width: var(--wrap); margin-inline: auto; }
   .final__panel { padding: 1.5rem 1rem; border-radius: 18px; }
   .final .lead { margin-top: 0.8rem; font-size: 0.9rem; }
   .final .cta-row { margin-top: 1.1rem; }
@@ -2559,4 +2578,45 @@
     width: calc(100vw - 4rem);
     transform: scale(calc(1 + 0.04 * var(--expand, 0)));
   }
+}
+
+/* ── Grands écrans ───────────────────────────────────────────────────────
+   La grille est en pleine largeur : titres, textes et visuels grandissent avec
+   elle (--u), au lieu de flotter en petit dans de très larges cartes. Comme
+   --u plafonne sur la hauteur, chaque bloc tient toujours dans l'écran. */
+@media (min-width: 1200px) {
+  :root .hero__visual {
+    --scene-w: min(41vw, 88svh);
+    justify-self: end;
+    width: var(--scene-w);
+    margin-right: 1rem;
+    perspective: calc(2.4 * var(--scene-w));
+  }
+}
+@media (min-width: 1500px) {
+  :root .hero h1.hero__title { font-size: min(4.45 * var(--u), 11svh); }
+  :root :is(.hero, .projects__head) .lead { font-size: max(1.15rem, 1.3 * var(--u)); }
+  :root :is(.process, #comparatif, #faq, .audit) h2 { font-size: max(2.4rem, 2.9 * var(--u)); }
+  :root .final h2 { font-size: min(3.9 * var(--u), 8svh); }
+  :root .shopx h2 { font-size: calc(5.1 * var(--u)); }
+  :root .steps .step .step__fig { font-size: calc(3.9 * var(--u)); }
+  :root .step h3 { font-size: max(1.22rem, 1.4 * var(--u)); }
+  :root :is(.steps .step p:not(.step__fig), .compare td, .compare th, .faq__q, .audit__list li, .audit__scores li) { font-size: max(1rem, 1.12 * var(--u)); }
+  /* Champs et bouton : même corps et même retrait, donc même hauteur. */
+  :root .audit__fields :is(input, .btn) { height: 3.1em; padding-block: 0; font-size: max(1rem, 1.1 * var(--u)); }
+  :root .audit__list li { padding-left: 1.6em; }
+  :root .compare .is-highlight { font-size: max(1.05rem, 1.25 * var(--u)); }
+  :root :is(.shopx__lead, .vision__lead, .local__lead, .audit .lead, .final .lead) { font-size: max(1.08rem, 1.25 * var(--u)); }
+  :root .vision__punch { font-size: max(1.15rem, 1.35 * var(--u)); }
+  :root main .section__head { max-width: calc(48 * var(--u)); }
+  :root .final__inner { max-width: calc(36 * var(--u)); }
+  :root main .btn { padding: 0.85em 1.5em; font-size: max(1rem, 1.1 * var(--u)); }
+  :root .shopx__copy { max-width: calc(39 * var(--u)); }
+  :root .vision__text { max-width: calc(41 * var(--u)); }
+  :root .local__text { max-width: calc(52 * var(--u)); }
+  :root .vision__card { min-height: calc(43 * var(--u)); }
+  /* Le téléphone et ses notifications restent un seul objet. */
+  :root .shopx__visual { justify-self: center; width: calc(37 * var(--u)); min-height: calc(36 * var(--u)); }
+  :root .shopx__phone { width: calc(17.4 * var(--u)); }
+  :root .shopx__notif { width: calc(22 * var(--u)); }
 }

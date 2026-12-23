@@ -14,7 +14,11 @@
 
 /* Une seule colonne, assez large pour que le widget de créneaux garde sa
    disposition en semaine à l'étape 2. */
-.quote-flow { width: min(100% - 2rem, 880px); margin-inline: auto; }
+.quote-flow { width: var(--wrap); margin-inline: auto; }
+/* Huit colonnes sur douze, centrées. */
+@media (min-width: 1000px) {
+  .quote-flow { width: min((var(--wrap) + var(--grid-gap)) * 8 / 12 - var(--grid-gap), 900px); }
+}
 
 .quote-head { text-align: center; margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
 .quote-head h1.phrase { margin-inline: auto; font-size: clamp(1.5rem, 5.4vw, 3.2rem); }

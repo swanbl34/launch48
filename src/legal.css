@@ -170,3 +170,21 @@ body.legal-page {
   .legal-layout {
     gap: 1.35rem;
   }}
+
+/* Le titre reste à gauche pendant la lecture : 4 + 8 colonnes. */
+@media (min-width: 1000px) {
+  .legal-layout {
+    grid-template-columns: var(--cols);
+    gap: var(--grid-gap);
+    align-items: start;
+  }
+  .legal-card { grid-column: span 8; }
+  .legal-intro {
+    grid-column: span 4;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    padding: 1.75rem;
+  }
+  .legal-intro h1 { margin-top: 0; font-size: clamp(1.7rem, 2.7 * var(--u), 2.3rem); line-height: 1.1; }
+  .legal-intro p { font-size: 1rem; }
+}

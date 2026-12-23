@@ -24,8 +24,26 @@
   --radius-sm: 12px;
   --header-h: 68px;
   /* Rythme vertical : un seul jeu de valeurs pour toute la page. */
-  --space-section: clamp(3rem, 6.5vw, 5rem);
-  --space-block: clamp(1.5rem, 3.2vw, 2.25rem);
+  --space-section: clamp(3rem, 7.5vw, 7.5rem);
+  --space-block: clamp(1.5rem, 3.4vw, 3.25rem);
+  /* ── Grille ────────────────────────────────────────────────────────────
+     Une seule pour tout le site, en pleine largeur : 12 colonnes dans
+     --wrap, séparées par --grid-gap. Barre, sections, tuiles et footer ont les mêmes bords.
+     Découpage courant : 7 + 5, qui met chapôs et secondes colonnes sur le
+     même axe. */
+  --page-max: 100vw;
+  --page-margin: clamp(1.25rem, 4vw, 6rem);
+  --wrap: min(100% - 2 * var(--page-margin), var(--page-max));
+  --grid-gap: clamp(0.75rem, 1.6vw, 1.75rem);
+  --cols: repeat(12, minmax(0, 1fr));
+  /* Marge intérieure des grands encarts. */
+  --card-pad: clamp(1.5rem, min(4vw, 5.5svh), 3.5rem);
+  /* Unité des titres et des tuiles : elle suit la largeur de la grille, mais
+     s'arrête dès que la hauteur manque. C'est ce qui garantit qu'aucun bloc ne
+     dépasse l'écran : 48 unités (deux rangées de tuiles) = 74% de sa hauteur. */
+  --u: min((100vw - 2 * var(--page-margin)) / 97.2, 1.55svh);
+  /* Pages de lecture (articles, mentions, partenaires) : lignes plus courtes. */
+  --read: min(100% - 2 * var(--page-margin), 1320px);
   /* Hauteur du bandeau de réassurance, déduite de la hauteur du hero. */
   --band-h: 3.4rem;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -170,10 +188,23 @@ button, input { font: inherit; color: inherit; }
 
 /* ── Layout ──────────────────────────────────────────────────────────────── */
 .container {
-  width: min(100% - 2rem, 1160px);
+  width: var(--wrap);
   margin-inline: auto;
 }
-.container.narrow { width: min(100% - 2rem, 760px); }
+main.legal-main,
+body[data-page='blog-article'] main > .container,
+.partners-main > .container { width: var(--read); }
+/* Titre à gauche, contenu à droite, sur l'axe 5 + 7 (FAQ). */
+@media (min-width: 1000px) {
+  .container.split {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: var(--grid-gap);
+    align-items: start;
+  }
+  .container.split > :first-child { grid-column: span 5; padding-right: 2rem; }
+  .container.split > :last-child { grid-column: span 7; }
+}
 
 .section { padding-block: var(--space-section); position: relative; }
 
@@ -303,7 +334,10 @@ h2 + .lead { margin-top: 1.1rem; }
 }
 
 .header__inner {
-  --nav-w: min(100% - 1.5rem, 1160px);
+  /* Au repos la barre est invisible : elle déborde de son propre retrait pour
+     que le logo et le bouton tombent pile sur les bords de la grille. */
+  --nav-pad: 1.1rem;
+  --nav-w: calc(var(--wrap) + 2 * var(--nav-pad) + 2px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -311,16 +345,17 @@ h2 + .lead { margin-top: 1.1rem; }
   width: var(--nav-w);
   min-height: 56px;
   margin-inline: auto;
-  padding: 0.4rem 0.45rem 0.4rem 1.1rem;
+  padding: 0.4rem var(--nav-pad);
   border: 1px solid transparent;
   border-radius: 999px;
-  transition: width 0.45s var(--ease-soft), background-color 0.35s var(--ease),
+  transition: width 0.45s var(--ease-soft), padding 0.45s var(--ease-soft), background-color 0.35s var(--ease),
     border-color 0.35s var(--ease), box-shadow 0.35s var(--ease),
     backdrop-filter 0.35s var(--ease);
 }
 
 .header.is-scrolled .header__inner {
   --nav-w: min(100% - 1.5rem, 940px);
+  padding-right: 0.45rem;
   background: color-mix(in srgb, var(--bg-soft), transparent 24%);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -518,7 +553,7 @@ h2 + .lead { margin-top: 1.1rem; }
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: calc(var(--header-h) + 1.5rem) 0.9rem max(0.9rem, env(safe-area-inset-bottom));
+  padding: calc(var(--header-h) + 1.5rem) var(--page-margin) max(0.9rem, env(safe-area-inset-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--bg);
@@ -848,7 +883,7 @@ h1[data-reveal-words] { --reveal-base: 120ms; --reveal-step: 46ms; }
    des étiquettes de couleur cliquables, qui servent aussi de sommaire. */
 h1.phrase {
   max-width: 25em;
-  font-size: clamp(1.45rem, 7vw, 2.4rem);
+  font-size: clamp(1.4rem, 6.7vw, 2.4rem);
   font-weight: 700;
   line-height: 1.46;
   letter-spacing: -0.045em;
@@ -895,7 +930,7 @@ h2.phrase { font-weight: 700; line-height: 1.32; }
   a.phrase__tag:hover { rotate: 0deg; scale: 1.06; }
 }
 @media (min-width: 768px) {
-  h1.phrase { font-size: clamp(2.2rem, 4vw, 4.6rem); line-height: 1.44; }
+  h1.phrase { font-size: clamp(2.2rem, 3.8 * var(--u), 4.6rem); line-height: 1.44; }
 }
 
 /* Hauteur de scroll dédiée au bloc process (le sticky se joue dedans). */
@@ -917,7 +952,6 @@ h2.phrase { font-weight: 700; line-height: 1.32; }
 
 /* ── Très petits écrans ──────────────────────────────────────────────────── */
 @media (max-width: 420px) {
-  .header__inner { padding-left: 0.85rem; }
   /* Le bouton d'appel à l'action est exclu : il gère lui-même son remplissage,
      qui doit tomber à zéro quand il se replie en pastille. Cette règle, plus
      spécifique, l'en empêchait et la pastille restait un ovale. */
@@ -932,8 +966,8 @@ h2.phrase { font-weight: 700; line-height: 1.32; }
 @media (max-width: 767px) {
   :root {
     --header-h: 58px;
-    --space-section: clamp(2rem, 6vw, 2.5rem);
-    --space-block: 1.1rem;
+    --space-section: clamp(2.5rem, 10vw, 3.25rem);
+    --space-block: 1.35rem;
     --radius: 14px;
   }
 
@@ -945,7 +979,8 @@ h2.phrase { font-weight: 700; line-height: 1.32; }
   .section__head .lead { margin-top: 0.65rem; }
   .btn { min-height: 44px; padding: 0.6rem 1rem; font-size: 0.875rem; }
   .header { padding-top: 0.35rem; }
-  .header__inner { min-height: 52px; gap: 0.5rem; padding: 3px 4px 3px 0.8rem; }
+  .header__inner { min-height: 52px; gap: 0.5rem; --nav-pad: 0.8rem; padding-block: 3px; }
+  .header.is-scrolled .header__inner { padding-right: 4px; }
   .brand__logo { height: 1.2rem; }
   .header__actions { gap: 0.35rem; }
   .header__cta { min-width: 44px; padding-inline: 0; font-size: 0.78rem; }
@@ -1043,7 +1078,8 @@ h2.phrase { font-weight: 700; line-height: 1.32; }
   .nav:has(.is-open) .nav__pill { background: var(--text); }
 
   .header.is-open .header__inner {
-    --nav-w: min(100% - 1.5rem, 1160px);
+    --nav-w: calc(var(--wrap) + 2 * var(--nav-pad) + 2px);
+    padding-right: var(--nav-pad);
     border-color: var(--border);
     background: #0d1622;
   }
@@ -1064,9 +1100,10 @@ h2.phrase { font-weight: 700; line-height: 1.32; }
     left: 0;
     right: 0;
     display: block;
-    width: min(100% - 1.5rem, 1160px);
+    /* Même débord que la barre ouverte : les tuiles sont sur la grille. */
+    width: calc(var(--wrap) + 2 * 1.1rem + 2px);
     margin-inline: auto;
-    padding: 0.6rem;
+    padding: 1.1rem;
     border: 1px solid var(--border);
     border-radius: 28px;
     background: #0d1622;
@@ -1089,10 +1126,12 @@ h2.phrase { font-weight: 700; line-height: 1.32; }
   .brand__logo { height: 1.7rem; }
 
   .footer__top {
-    grid-template-columns: 1.6fr 1fr 1fr 1fr 1.2fr;
-    gap: 2.5rem;
+    grid-template-columns: var(--cols);
+    column-gap: var(--grid-gap);
   }
-  .footer__brand { grid-column: auto; }
+  .footer__top > * { grid-column: span 2; }
+  .footer__top > :is(.footer__brand, .footer__cta) { grid-column: span 3; }
+  .footer__brand { padding-right: 1.5rem; }
 
   .footer__bottom {
     grid-template-columns: auto 1fr;
